@@ -52,7 +52,7 @@ LSDB_HATS_URLS: dict[str, str] = {
     "gaia_dr4_vari_classifier_result": "https://data.lsdb.io/hats/gaia_dr4_vari_classifier_result",
     "gaia_dr4_xp_mean_spectrum": "https://data.lsdb.io/hats/gaia_dr4_xp_continuous_mean_spectrum",
     "legacysurvey_dr10_1": "https://data.lsdb.io/hats/legacysurvey_dr10.1",
-    "desi_dr1_zcat": "https://data.lsdb.io/hats/desi/desi_dr1_zcat_2026-10",
+    "desi_dr1_zcat": "https://data.lsdb.io/hats/desi/desi_dr1_zcat",
     "sdss_dr18_specphotoall": "https://data.lsdb.io/hats/sdss_dr18_specphotoall",
     "wise": "https://data.lsdb.io/hats/wise",
 }

@@ -1,20 +1,20 @@
 # BubbleTea DR4 — Multi-Stage Task Tracker
 
-## Stage 0: Clean Repository & Agreement (In Progress)
+## Stage 0: Clean Repository & Agreement (Done)
 - [x] Initialize clean git repo at `~/data/gaia/bubbletea_dr4/` and bulk storage at `~/data/gaia/storage/` (2026-12-07)
 - [x] Verify live Gaia DR4 access via LSDB HATS (`gaia_dr4`, `gaia_dr4_all_source`, `gaia_dr4_nss_*`) and authenticated ESA Gaia TAP (2026-12-07)
 - [x] Verify live Legacy Survey DR10.1 (`legacysurvey_dr10.1`, 60.7% sky + forced unWISE) and DESI DR1 / SDSS DR18 on LSDB HATS (2026-12-07)
 - [x] Draft comprehensive `docs/SPEC.md`, `CLAUDE.md`, `AGENTS.md`, `pyproject.toml`, and `docs/lessons.md` (2026-12-07)
 - [x] Set up `uv` environment (`uv sync`) and verify `lsdb` + ESA TAP smoke tests (2026-12-07: verified `gaia_dr4`, `gaia_dr4_all_source`, `legacysurvey_dr10_1`, M60-UCD1 DR4 row, and authenticated ESA DR4 TAP)
 - [x] Adopt `muse_fun` / `star_forming_clusters` ground rules: `note-style` v0.6 HTML portal (Sphinx + MyST + Furo, port `8772`), evidence ledger (`E000` + `records/`), 7-mode `integrity_checklist.md`, lock-safe SHA-256 `provenance.py`, and Crameri/LaTeX 1:1 print `plotting.py` with $\ge 9\,\mathrm{pt}$ font-floor gate (2026-12-07)
-- [ ] PI review & approval of `docs/SPEC.md` (thresholds, isolation definition, survey choices)
+- [x] PI review & approval of Stages 1–3 of `docs/SPEC.md` with 30 GB cumulative storage guardrail (2026-12-07)
 
-## Stage 1: DR4 Reference Benchmark & Physics Audit
-- [ ] Extract clean spectroscopically confirmed UCDs from legacy `ucd_reference_v2.db` (excluding unconfirmed candidates and BT-038 errors)
-- [ ] Cross-match confirmed UCDs to Gaia DR4 (`dr3_neighbourhood` + J2017.5 check), `gaia_dr4_all_source`, ESA TAP extragalactic/spurious tables, and Legacy Survey DR10.1
-- [ ] Build matched DR4 + Legacy DR10.1 contaminant controls (DESI/SDSS stars, DR4 NSS, DESI/SDSS QSOs, compact $z > 0.01$ galaxies)
-- [ ] Calibrate empirical DR4 stellar flux-excess locus $E_{\mathrm{star}}(G_{BP}-G_{RP}, G)$
-- [ ] Quantify and plot all DR4 physical indicators across UCDs vs. contaminants
+## Stage 1: DR4 Reference Benchmark & Physics Audit (Done)
+- [x] Extract clean spectroscopically confirmed UCDs from legacy `ucd_reference_v2.db` (excluding unconfirmed candidates and BT-038 errors; 663 clean confirmed UCDs) (2026-12-07)
+- [x] Cross-match confirmed UCDs to Gaia DR4 (`dr3_neighbourhood` + J2017.5 check), `gaia_dr4_all_source`, ESA TAP extragalactic/spurious tables, and Legacy Survey DR10.1 (285 unique DR4 UCDs within 1.0") (2026-12-07)
+- [x] Build matched DR4 + Legacy DR10.1 contaminant controls (1,500 DESI stars, 1,499 DR4 NSS, 1,500 DESI QSOs, 1,500 DESI $z > 0.01$ galaxies) (2026-12-07)
+- [x] Calibrate empirical DR4 stellar flux-excess locus $E_{\mathrm{star}}(G_{BP}-G_{RP}, G)$ across 49,990 clean stars (2026-12-07)
+- [x] Quantify and plot all DR4 physical indicators across UCDs vs. contaminants, publish Stage 1 report & update evidence ledger `E001`–`E005` (2026-12-07)
 
 ## Stage 2: First-Principles Selector Exploration & Ablation
 - [ ] Implement modular first-principles selector layers (L1 Gaia extension, L2 non-star/NSS/QSO, L3 Legacy+unWISE)

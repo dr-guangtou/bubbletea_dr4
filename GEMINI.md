@@ -131,6 +131,10 @@ massive galaxy halos.
   DR4 / Legacy Survey Parquet slices, FITS catalogs, cutouts, and caches
   outside Git under `~/data/gaia/storage/` (resolved via
   `bubbletea_dr4.config.STORAGE_DIR` / `BUBBLETEA_DR4_DATA`).
+- **Cumulative sandbox disk cap (30 GB)**: Monitor cumulative disk usage across
+  `~/data/gaia/` before and after every major data download. If total volume
+  exceeds **30 GB**, pause immediately and notify the PI before downloading
+  further data.
 - **End-to-end reproducibility**: Pin environments (`uv.lock`), record locked
   YAML run configs under `config/runs/<stage>/<run>.yaml`, commit compact
   quantitative evidence tables under `records/<stage>/`, and log SHA-256

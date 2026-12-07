@@ -448,6 +448,9 @@ research standards:
   * **External SHA-256 receipts:** Lock-safe provenance rows appended to
     `~/data/gaia/storage/manifests/provenance.csv` via
     `bubbletea_dr4.provenance.record_outputs()`.
+  * **Sandbox disk cap (30 GB):** Cumulative disk usage across `~/data/gaia/`
+    is monitored programmatically before and after major downloads; if total
+    volume exceeds **30 GB**, execution pauses immediately for PI review.
   * **Stage reports & integrity gate:** Dated stage reports under
     `docs/progress/reports/` indexed on `docs/progress/index.md`, decision
     records under `docs/decisions/`, and the 7-mode scientific integrity

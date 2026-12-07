@@ -1,0 +1,28 @@
+run_label: s01_v1
+stage: s01_benchmark
+description: >-
+  Stage 1 Gaia DR4 + Legacy Survey DR10.1 reference benchmark: clean spectroscopically
+  confirmed UCDs, empirical DR4 stellar flux-excess calibration, and four matched
+  contaminant control cohorts (DESI/SDSS stars, DR4 NSS, DESI/SDSS QSOs, compact z>0.01 galaxies).
+storage_cap_gb: 30.0
+gaia_match_radius_arcsec: 1.5
+legacy_match_radius_arcsec: 1.5
+stellar_locus:
+  n_target_stars: 50000
+  abs_gal_lat_min_deg: 30.0
+  g_mag_min: 13.0
+  g_mag_max: 21.0
+  gof_al_max: 2.0
+  require_sea_env_flag_zero: true
+  require_blended_zero: true
+controls:
+  g_mag_min: 14.5
+  g_mag_max: 21.5
+  abs_gal_lat_min_deg: 25.0
+  n_stars_target: 1500
+  n_nss_target: 1500
+  n_qsos_target: 1500
+  n_compact_galaxies_target: 1500
+  compact_galaxy_z_min: 0.01
+  compact_galaxy_shape_r_max_arcsec: 2.5
+  random_seed: 20261207
