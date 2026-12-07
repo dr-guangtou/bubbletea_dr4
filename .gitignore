@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+.ruff_cache/
+.pytest_cache/
+*.egg-info/
+
+# Data & large binaries (store bulk catalogs in ~/data/gaia/storage)
+data/raw/
+data/cache/
+*.fits
+*.fits.gz
+*.fits.fz
+*.parquet
+*.db
+*.sqlite
+*.sqlite3
+*.h5
+*.hdf5
+*.joblib
+*.pkl
+*.tar.gz
+*.zip
+
+# Secrets & cookies
+.env
+*cookie*.txt
+*credentials*
+
+# OS & editor
+.DS_Store
+.vscode/
+.idea/
+tmp/
