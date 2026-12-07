@@ -16,11 +16,11 @@
 - [x] Calibrate empirical DR4 stellar flux-excess locus $E_{\mathrm{star}}(G_{BP}-G_{RP}, G)$ across 49,990 clean stars (2026-12-07)
 - [x] Quantify and plot all DR4 physical indicators across UCDs vs. contaminants, publish Stage 1 report & update evidence ledger `E001`–`E005` (2026-12-07)
 
-## Stage 2: First-Principles Selector Exploration & Ablation
-- [ ] Implement modular first-principles selector layers (L1 Gaia extension, L2 non-star/NSS/QSO, L3 Legacy+unWISE)
-- [ ] Benchmark Options A/B/C/D (including `ipd_frac_high_gof`, `sea_env_flag`, and `spurious_signal` scan-angle correlation)
-- [ ] Positive-control stress test on Cen A (3.8 Mpc), Sombrero/M104 (9.6 Mpc), and M60 (16.7 Mpc)
-- [ ] Freeze versioned selector `v1` with documented completeness vs. $(G, R_e, D)$
+## Stage 2: First-Principles Selector Exploration & Ablation (Done)
+- [x] Implement modular first-principles selector layers (`src/bubbletea_dr4/selector.py`: L0, L1, L2, SEAPipe, `spurious_signal`, L3 Legacy+unWISE) (2026-12-07)
+- [x] Benchmark Options A/B/B*/C/D on deduplicated DR4 benchmark (`records/s02_selector/s02_ablation_summary.csv`, `fig01`–`fig02`) (2026-12-07)
+- [x] Positive-control stress test on Cen A (3.8 Mpc, $+14.4\sigma$), Sombrero/M104 (9.6 Mpc, $+10.5\sigma$), and M60 (16.7 Mpc, $+7.8\sigma$) (2026-12-07)
+- [x] Freeze versioned selector `config/runs/s02_selector/selector_v1.yaml` with documented completeness vs. $(G, \theta_e, R_e)$ and publish Stage 2 report (`E006`–`E009`) (2026-12-07)
 
 ## Stage 3: Local Volume Isolation Map & Sky Mask ($D < 18$ Mpc + Buffer)
 - [ ] Fetch and audit HECATE / NED-LVS + LVG + SGA-2020 + Kourkchi & Tully (2017)

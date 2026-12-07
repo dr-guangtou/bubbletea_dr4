@@ -1,0 +1,84 @@
+# Frozen Stage 2 First-Principles Selector Specification (selector_v1)
+# Grounded in Gaia DR4 hardware/window physics + local (z ~ 0) old-stellar-population SEDs.
+# Every threshold is justified by Stage 1 physical calibration (records/s01_benchmark/).
+
+selector_version: "selector_v1"
+date_frozen: "2026-12-07"
+recommended_option: "option_d"
+gaia_only_option: "option_c"
+
+l0_photometry:
+  g_mag_min: 14.0
+  g_mag_max: 21.5
+  bp_rp_min: 0.40
+  bp_rp_max: 2.00
+  rationale: >
+    Covers M_G ~ -14 at 4 Mpc down to M_G ~ -9.8 at 18 Mpc inside Gaia DR4's reliable
+    faint regime, bracketing metal-poor GCs to super-solar UCDs while rejecting extreme
+    blue QSOs/O-B stars and ultra-red M dwarfs.
+
+l1_gaia_extension:
+  gof_al_min: 3.0
+  aen_mas_min: 2.0
+  flux_excess_delta_min: 0.30
+  flux_excess_delta_max: 15.00
+  rationale: >
+    Requires both (1) >3-sigma AL PSF departure (or >2 mas astrometric excess noise) and
+    (2) BP/RP 3.5"x2.1" aperture excess Delta E* >= 0.30 above the calibrated 49,990-star
+    DR4 locus, capped at <= 15.0 to preserve large-theta_e nearby UCDs (theta_e ~ 0.35-0.55")
+    while still rejecting the most extended background galaxies.
+
+l2_non_star_nss:
+  veto_is_nss_any: true
+  astro_zero_sig_max: 5.0
+  pm_zero_sig_max: 5.0
+  parallax_sig_max: 5.0
+  allow_2p_sources: true
+  rationale: >
+    Zero-loss DR4 NSS veto (0/285 UCDs vs 99.7% DR4 NSS) paired with covariance-aware
+    5-sigma zero parallax/PM consistency for 6p sources (95th pctl of UCDs is 3.14-sigma
+    due to extended-source centroid jitter). 2p sources remain eligible to eliminate
+    DR3's 2p missingness bias.
+
+l1b_seapipe:
+  sea_power_ratio_min: 1.65
+  sea_power_ratio_max: 2.85
+  null_safe: true
+  rationale: >
+    New Gaia DR4 SEAPipe environmental power ratio separates UCDs (5th-95th pctl
+    1.72-2.71) from DESI stars (95th pctl 1.58), QSOs (90th pctl 1.67), and large
+    background galaxies (>2.85). Applied only when finite (65.3% UCD coverage).
+
+l1c_spurious_signal:
+  abs_phot_g_corr_exf_max: 0.85
+  abs_phot_g_corr_ipd_max: 0.90
+  null_safe: true
+  gaia_only_layer: true
+  rationale: >
+    New Gaia DR4 spurious_signal scan-angle correlation rejects resolved background
+    galaxies in Gaia-only searches (Option C). Deliberately omitted from Option D
+    where Legacy DR10.1 + unWISE already rejects >99% of background galaxies without
+    clipping nearby (<10 Mpc) bright UCDs whose angular size drives phot_g_corr_exf > 0.85.
+
+l3_legacy_wise:
+  legacy_sep_max_arcsec: 1.5
+  # Bitmask: 2 (BRIGHT), 4 (SATUR_G), 8 (SATUR_R), 16 (SATUR_Z), 2048 (MEDIUM), 4096 (GALAXY omitted!)
+  # Specifically forbid: BIT 1 (BRIGHT=2), BIT 2 (SATUR_G=4), BIT 3 (SATUR_R=8), BIT 4 (SATUR_Z=16),
+  # BIT 5 (ALLMASK_G=32), BIT 6 (ALLMASK_R=64), BIT 7 (ALLMASK_Z=128) -> 254.
+  # Deliberately EXCLUDES BIT 11 (MEDIUM), BIT 12 (GALAXY), BIT 13 (CLUSTER) so UCDs near hosts survive!
+  forbidden_maskbits_bitmask: 254
+  shape_r_max_arcsec: 0.80
+  g_minus_r_min: 0.35
+  g_minus_r_max: 0.90
+  g_minus_z_min: 0.60
+  g_minus_z_max: 1.55
+  z_minus_w1_ab_max: -0.15
+  z_minus_w1_stellar_override_max: -0.50
+  w2_snr_min_for_agn_veto: 5.0
+  w1_minus_w2_vega_max: 0.50
+  rationale: >
+    Requires compact ground-based Tractor size (SHAPE_R <= 0.80"; UCD 95th pctl 0.36"),
+    z~0 old-stellar-population optical colors (0.35 <= g-r <= 0.90, 0.60 <= g-z <= 1.55),
+    mid-IR z-W1 <= -0.15 AB (rejecting >97% QSOs and >75% compact z>0.01 galaxies), and
+    W1-W2 <= 0.50 Vega conditioned on W2 SNR >= 5 and z-W1 > -0.50 (or missing z-W1) so
+    6.5"-PSF unWISE W2 blends do not discard pure old-stellar UCDs.
