@@ -7,6 +7,10 @@ __pycache__/
 .pytest_cache/
 *.egg-info/
 
+# Sphinx HTML build output
+_build/
+docs/_build/
+
 # Data & large binaries (store bulk catalogs in ~/data/gaia/storage)
 data/raw/
 data/cache/

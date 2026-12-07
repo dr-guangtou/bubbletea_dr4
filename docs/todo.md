@@ -5,7 +5,8 @@
 - [x] Verify live Gaia DR4 access via LSDB HATS (`gaia_dr4`, `gaia_dr4_all_source`, `gaia_dr4_nss_*`) and authenticated ESA Gaia TAP (2026-12-07)
 - [x] Verify live Legacy Survey DR10.1 (`legacysurvey_dr10.1`, 60.7% sky + forced unWISE) and DESI DR1 / SDSS DR18 on LSDB HATS (2026-12-07)
 - [x] Draft comprehensive `docs/SPEC.md`, `CLAUDE.md`, `AGENTS.md`, `pyproject.toml`, and `docs/lessons.md` (2026-12-07)
-- [x] Set up `uv` environment (`uv sync --all-extras`) and verify `lsdb` + ESA TAP smoke tests (2026-12-07: verified `gaia_dr4`, `gaia_dr4_all_source`, `legacysurvey_dr10_1`, M60-UCD1 DR4 row, and authenticated ESA DR4 TAP)
+- [x] Set up `uv` environment (`uv sync`) and verify `lsdb` + ESA TAP smoke tests (2026-12-07: verified `gaia_dr4`, `gaia_dr4_all_source`, `legacysurvey_dr10_1`, M60-UCD1 DR4 row, and authenticated ESA DR4 TAP)
+- [x] Adopt `muse_fun` / `star_forming_clusters` ground rules: `note-style` v0.6 HTML portal (Sphinx + MyST + Furo, port `8772`), evidence ledger (`E000` + `records/`), 7-mode `integrity_checklist.md`, lock-safe SHA-256 `provenance.py`, and Crameri/LaTeX 1:1 print `plotting.py` with $\ge 9\,\mathrm{pt}$ font-floor gate (2026-12-07)
 - [ ] PI review & approval of `docs/SPEC.md` (thresholds, isolation definition, survey choices)
 
 ## Stage 1: DR4 Reference Benchmark & Physics Audit

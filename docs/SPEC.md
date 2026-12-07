@@ -262,7 +262,7 @@ has a clear physical meaning and tunable operating envelope:
 
 | Layer | Physical Question | Primary Observables (DR4 + Legacy/WISE) |
 |---|---|---|
-| **L0: Sky & Brightness Domain** | In clean extragalactic sky and bright enough for high-confidence DR4 extension? | Legacy DR10.1 footprint; $|b| > b_{\min}$ (default $25^\circ$, benchmarked); outside LMC/SMC/MW-GCs/Local-Group dwarfs; $14.5 \le G \le 20.5$ (pilot core $G \le 20.0$). |
+| **L0: Sky & Brightness Domain** | In clean extragalactic sky and bright enough for high-confidence DR4 extension? | Legacy DR10.1 footprint; $\lvert b \rvert > b_{\min}$ (default $25^\circ$, benchmarked); outside LMC/SMC/MW-GCs/Local-Group dwarfs; $14.5 \le G \le 20.5$ (pilot core $G \le 20.0$). |
 | **L1: Marginally Extended in Gaia DR4** | Inconsistent with a single Gaia PSF (180 mas) in at least two independent hardware channels? | Elevated `astrometric_gof_al` ($z_R$) + `astrometric_excess_noise` ($\epsilon_R$); elevated `ipd_frac_high_gof` and/or `sea_env_flag IN (2, 3)` and/or calibrated flux excess $\Delta E^*(G_{BP}-G_{RP}, G) > \Delta E_{\min}(G)$; while excluding obvious blends/doubles (`blended`, high `ipd_frac_multi_peak`, high `ipd_frac_odd_win`, duplicate pairs $< 0.12''$). |
 | **L2: Non-Star, Non-Binary, Non-QSO in Gaia DR4** | Inconsistent with a Galactic star, binary, or active QSO? | Not in DR4 NSS tables (`nss_*`); astrometry consistent with zero motion **after accounting for extended-source spurious astrometry** (joint test in $(\varpi/\sigma_\varpi, S_\mu, z_R)$ rather than a blind $3\sigma$ veto); not in `vari_agn`; check `spurious_signal` (`phot_g_corr_ipd`: scan-angle-locked variability favors static extension over intrinsic AGN variability!). |
 | **L3: Compact Passive Local-Volume SED in Legacy DR10.1 + unWISE** | Consistent with an old, compact ($R_e \sim 10$–$100$ pc), $D < 18$ Mpc stellar system rather than a $z > 0.05$ galaxy, QSO, or M dwarf? | Compact Tractor fit (`TYPE` in `{PSF, REX, DEV, SER}` with `SHAPE_R` $< r_{\max}$, low `FRACFLUX`, clean `MASKBITS`); old-population optical colors ($g-r, r-z, g-z$); non-AGN WISE $W1-W2$; local-$z$ locus in $(g-z)$ vs. $(z-W1)$ and $(r-z)$ vs. $(z-W1)$. |
@@ -279,7 +279,11 @@ has a clear physical meaning and tunable operating envelope:
   We will measure both in HECATE / NED-LVS and adopt the cleaner, higher-completeness
   proxy while preserving both columns.
 * **Isolation threshold ("lonely"):**
-  $$d_{\mathrm{proj}} > \max(200\;\mathrm{kpc},\; 1\,R_{\mathrm{vir}})$$
+
+$$
+d_{\mathrm{proj}} > \max(200\;\mathrm{kpc},\; 1\,R_{\mathrm{vir}})
+$$
+
   computed against **all** massive galaxies within $D \le 30$ Mpc (giving a
   12 Mpc safety buffer beyond 18 Mpc), where $R_{\mathrm{vir}}$ is derived
   consistently from stellar-to-halo mass relation (e.g., Behroozi/Moster
@@ -414,3 +418,51 @@ must pass explicit verification gates before proceeding.
 * **Honest failure accounting:** Known contaminants discovered during visual or
   spectroscopic follow-up remain logged in the candidate audit table (never
   silently deleted) so contamination rates are publishable.
+
+---
+
+## 7. Documentation, Evidence & Visualization Standards
+
+Adopted directly from the `muse_fun` and `star_forming_clusters` (`kcwi_fun`)
+research standards:
+
+* **HTML Documentation (`note-style` v0.6):**
+  * **Publisher stack:** Sphinx ($\ge 9.0$) + MyST Parser ($\ge 5.0$,
+    `dollarmath` + `colon_fence`) + customized Furo ($\ge 2025.12$) +
+    `sphinx-design` ($\ge 0.8$), bundled Source Sans 3 / Source Code Pro fonts
+    (`docs/_static/fonts/`), bundled MathJax 4.1.3 (`docs/_static/vendor/`),
+    dark-first theme with saved light/dark toggle, English-only content.
+  * **Layout & navigation:** Single entry point `_build/html/index.html`
+    (dedicated local preview port `8772`), at most 2-column card grids
+    (`::::{grid} 1 1 2 2`), compact tables with clickable `.record_badge` links
+    to `records/` (copied into `_build/html/records/` by `docs/conf.py`), and a
+    separate **Project Context** sidebar category (`SPEC`,
+    `integrity_checklist`, `todo`, `lessons`).
+  * **Build gate:** Every documentation commit must pass
+    `uv run --locked sphinx-build -E -W --keep-going -b html docs _build/html`
+    plus a post-build HTML math hygiene check.
+* **Progress, Provenance & Evidence Tracking:**
+  * **Evidence ledger (`docs/evidence/index.md`):** Numbered claims (`E000`+)
+    backed by committed CSV/JSON tables under `records/<stage>/` and locked
+    YAML run configs under `config/runs/<stage>/<run>.yaml`.
+  * **External SHA-256 receipts:** Lock-safe provenance rows appended to
+    `~/data/gaia/storage/manifests/provenance.csv` via
+    `bubbletea_dr4.provenance.record_outputs()`.
+  * **Stage reports & integrity gate:** Dated stage reports under
+    `docs/progress/reports/` indexed on `docs/progress/index.md`, decision
+    records under `docs/decisions/`, and the 7-mode scientific integrity
+    checklist in `docs/integrity_checklist.md`.
+* **Publication-Ready Visualization (`src/bubbletea_dr4/plotting.py`):**
+  * **PNG only** (never PDF), LaTeX fonts (`text.usetex=True`), Fabio Crameri
+    perceptually uniform scientific colormaps (`cmcrameri`), restrained
+    4-color colorblind-safe discrete palette with open/tinted markers,
+    frameless legends, and zero redundant suptitles.
+  * **Native 1:1 print scale:** Exact journal widths (*A&A* `88`/`180` mm or
+    *MNRAS* `3.35`/`7.00` in at `300 dpi`) with programmatic minimum font-size
+    enforcement ($\ge 9.0\,\mathrm{pt}$ via `audit_figure_fonts()`).
+  * **Domain rules:** North-up/East-left 2D cutouts with round angular+kpc
+    scale bars and percentile contrast (`robust_color_limits`), errorbar points
+    on 1D radial profiles, `steps-mid` step functions on observed spectra (XP,
+    DESI, SDSS), mandatory visual inspection via `read_file`, and large QA
+    galleries stored outside Git under `~/data/gaia/storage/qa/`.
+

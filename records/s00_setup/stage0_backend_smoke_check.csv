@@ -1,0 +1,8 @@
+check_date_utc,backend,dataset_or_target,status,rows_or_metric,n_columns,notes
+2026-12-07,lsdb_hats,gaia_dr4,ok,2000033276,123,epoch J2017.5; opened metadata in 9.22s
+2026-12-07,lsdb_hats,gaia_dr4_all_source,ok,2793009568,230,pre-merged astrometry+photometry+flags incl. sea_env_flag; opened in 9.90s
+2026-12-07,lsdb_hats,legacysurvey_dr10_1,ok,2827055986,227,moc_sky_fraction=0.60724 (~25050 deg2) incl. forced unWISE; opened in 27.36s
+2026-12-07,lsdb_hats,m60_ucd1_cone_20arcsec,ok,1,10,source_id=3927659910436411136; G=18.153; bp_rp=1.411; astrometric_gof_al=27.619; astrometric_excess_noise=2.246; ipd_frac_high_gof=0; blended=0
+2026-12-07,esa_gaia_tap,gaiadr4.gaia_source,ok,HTTP_200,6,authenticated via ESA_DATA_USER/ESA_DATA_PASS from ~/.zprofile
+2026-12-07,gaia_aip_tap,tap_schema.schemas,down,maintenance,0,maintenance notice page returned on 2026-12-07
+2026-12-07,noirlab_datalab_tap,tap_schema.schemas,timeout,15s_timeout,0,timed out at 15s on 2026-12-07

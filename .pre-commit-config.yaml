@@ -1,7 +1,19 @@
 repos:
-  - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.9.9
+  - repo: local
     hooks:
-      - id: ruff
-        args: [--fix]
-      - id: ruff-format
+      - id: ruff_check
+        name: Ruff check
+        entry: uv run --frozen ruff check --fix
+        language: system
+        types: [python]
+      - id: ruff_format
+        name: Ruff format
+        entry: uv run --frozen ruff format
+        language: system
+        types: [python]
+      - id: max_file_size_100mb
+        name: Reject files larger than 100 MB
+        entry: >-
+          python3 -c 'import os, sys; bad = [f for f in sys.argv[1:] if os.path.exists(f) and os.path.getsize(f) > 100 * 1024 * 1024]; sys.exit("Blocked files over 100 MB - " + ", ".join(bad)) if bad else None'
+        language: system
+        pass_filenames: true

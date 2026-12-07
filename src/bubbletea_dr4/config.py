@@ -6,11 +6,12 @@ import os
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
+CONFIG_DIR = PROJECT_ROOT / "config"
 DOCS_DIR = PROJECT_ROOT / "docs"
 FIGURES_DIR = PROJECT_ROOT / "figures"
-RESULTS_DIR = PROJECT_ROOT / "results"
+RECORDS_DIR = PROJECT_ROOT / "records"
 
-# External bulk data storage (outside git)
+# External bulk data storage (outside git; 100 MB hard repo limit)
 STORAGE_DIR = Path(
     os.environ.get("BUBBLETEA_DR4_DATA", str(Path.home() / "data" / "gaia" / "storage"))
 ).expanduser()
@@ -20,6 +21,8 @@ BENCHMARK_STORAGE_DIR = STORAGE_DIR / "benchmarks"
 CATALOG_STORAGE_DIR = STORAGE_DIR / "catalogs"
 CUTOUT_STORAGE_DIR = STORAGE_DIR / "cutouts"
 CACHE_STORAGE_DIR = STORAGE_DIR / "cache"
+MANIFESTS_STORAGE_DIR = STORAGE_DIR / "manifests"
+QA_STORAGE_DIR = STORAGE_DIR / "qa"
 
 # Read-only reference repositories on this machine (configurable via env vars)
 LEGACY_BUBBLETEA_DIR = Path(
