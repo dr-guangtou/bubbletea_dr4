@@ -1,0 +1,13 @@
+metric,value
+hecate_raw_d32mpc,11329.0
+kt2017_galaxies_total,15004.0
+kt2017_massive_groups_d30mpc,754.0
+harris_mw_gcs,147.0
+unified_massive_galaxies_d30mpc,1734.0
+unified_massive_galaxies_d18mpc,451.0
+unified_from_hecate,1385.0
+unified_added_from_kt2017,349.0
+median_r200_kpc_d30mpc,155.0105708236799
+median_theta_excl_deg_d18mpc,0.825346160712178
+verification_hosts_recovered_of_15,14.0
+verification_hosts_masked_of_15,15.0

@@ -90,39 +90,45 @@ Numbered architectural and scientific decision records starting with
 ::::{grid} 1 1 2 2
 :gutter: 3
 
-:::{grid-item-card} Stage 0: Sandbox, Access & Spec Agreement *(Active)*
+:::{grid-item-card} Stage 0: Sandbox, Access & Spec Agreement *(Done)*
 :link: decisions/d001_clean_dr4_sandbox_and_standards
 :link-type: doc
 
 Clean git repo, `note-style` v0.6 HTML portal, live LSDB HATS + authenticated
-ESA DR4 TAP verification, M60-UCD1 DR4 smoke check, and PI review of `SPEC.md`.
+ESA DR4 TAP verification, M60-UCD1 DR4 smoke check, and PI approval of Stages 1–3.
 :::
 
-:::{grid-item-card} Stage 1: DR4 Reference Benchmark & Physics Audit *(Pending)*
+:::{grid-item-card} Stage 1: DR4 Reference Benchmark & Physics Audit *(Done)*
+:link: progress/reports/2026-12-07_s01_dr4_benchmark
+:link-type: doc
 
-Map clean spectroscopically confirmed UCDs and matched star/NSS/QSO/galaxy
-controls into Gaia DR4 + Legacy DR10.1; calibrate the DR4 stellar flux-excess
-locus and measure every new DR4 extension indicator.
+285 unique spectroscopically confirmed DR4 UCDs vs. 5,999 matched controls;
+49,990-star DR4 flux-excess locus; SEAPipe (`AUC 0.99`), `spurious_signal`, and
+Legacy/unWISE physics audit (`E001`–`E005`).
 :::
 
-:::{grid-item-card} Stage 2: First-Principles Selector Ablation *(Pending)*
+:::{grid-item-card} Stage 2: First-Principles Selector & Controls *(Done)*
+:link: progress/reports/2026-12-07_s02_selector_and_controls
+:link-type: doc
 
-Compare physical Gaia DR4 + Legacy/unWISE selection strategies (Options A–D)
-and run positive-control stress tests on Cen A (3.8 Mpc), Sombrero (9.6 Mpc),
-and M60 (16.7 Mpc).
+Frozen `selector_v1` (`Option D`: 74.1% Legacy-covered recall, 0 NSS, 0 QSOs,
+98.1% compact-galaxy rejection) validated live on Cen A ($+14.4\sigma$),
+M104 ($+10.5\sigma$), and M60 ($+7.8\sigma$) (`E006`–`E009`).
 :::
 
-:::{grid-item-card} Stage 3: Local-Volume Isolation Map & Sky Mask *(Pending)*
+:::{grid-item-card} Stage 3: Local-Volume Isolation Map & Sky Mask *(Done)*
+:link: progress/reports/2026-12-07_s03_isolation_mask
+:link-type: doc
 
-Assemble the $D \le 30\,\mathrm{Mpc}$ massive-galaxy census ($> 0.1\,M_{\star,\mathrm{MW}}$
-or $0.1\,L_{K_s,\mathrm{MW}}$) and build the verified HEALPix lonely-sky mask
-excluding the MW disk, LMC/SMC, Local Group, and major clusters.
+1,734 massive galaxies + 754 groups ($D \le 30\,\mathrm{Mpc}$) on HEALPix order-8
+intersected with Legacy DR10.1 MOC: **14,850 deg²** clean lonely sky and
+$G$-stratified Stage 4 forecast (`E010`–`E012`).
 :::
 
-:::{grid-item-card} Stage 4: Pilot-to-Footprint Lonely UCD Search *(Pending)*
+:::{grid-item-card} Stage 4: Pilot-to-Footprint Lonely UCD Search *(Ready)*
 
-Validate on a 200–500 deg² high-latitude pilot patch, then scale via
-checkpointed HEALPix execution across the full unmasked Legacy DR10.1 footprint.
+Two-tier rollout ready for PI sign-off: full-footprint bright tier ($G \le 20.0$,
+~6,440 candidates) + 300–500 deg² full-depth ($G \le 21.5$) pilot $\to$ full footprint.
 :::
 
 :::{grid-item-card} Stage 5: Multi-Modal Verification & Publication *(Pending)*

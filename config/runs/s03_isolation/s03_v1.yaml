@@ -1,0 +1,77 @@
+# Stage 3 Local-Volume Isolation Census & Lonely-Sky HEALPix Mask Specification (s03_v1)
+run_id: "s03_v1"
+storage_cap_gb: 30.0
+
+healpix:
+  order: 8          # Nside = 256, Npix = 786,432 (~0.229 deg = 13.7 arcmin, 0.05246 deg^2 / pixel)
+  ordering: "NESTED"
+
+cosmology:
+  h0_km_s_mpc: 70.0
+  omega_m: 0.30
+
+# PI's isolation criterion (SPEC.md §5):
+# > max(200 kpc, 1 R_vir) from any galaxy with M_* >= 0.1 M_{*,MW} or L_Ks >= 0.1 L_{Ks,MW}
+# out to D <= 30 Mpc buffer (guarding the D < 18 Mpc target search volume).
+isolation:
+  target_volume_mpc: 18.0
+  buffer_distance_mpc: 30.0
+  sensitivity_buffers_mpc: [18.0, 25.0, 30.0]
+  mw_stellar_mass_msun: 5.0e10
+  mw_ks_lum_lsun: 5.0e10
+  mass_fraction_threshold: 0.10        # >= 5.0e9 Msun or >= 5.0e9 Lsun (log >= 9.70)
+  ks_mass_to_light_fallback: 0.80      # M_*/L_Ks when logMtot absent
+  min_exclusion_kpc: 200.0
+  rvir_multiplier_default: 1.0
+  rvir_multiplier_strict: 1.5
+  max_angular_radius_deg: 25.0         # cap for D < 0.5 Mpc Local Group systems
+  kt2017_group_log_mk_min: 11.5        # massive galaxy groups in Kourkchi & Tully (2017)
+
+foreground_masks:
+  galactic_plane_abs_b_deg: 25.0
+  lmc: {ra_deg: 80.894, dec_deg: -69.756, radius_deg: 15.0}
+  smc: {ra_deg: 13.158, dec_deg: -72.800, radius_deg: 10.0}
+  mw_gc_default_radius_deg: 0.50
+  mw_gc_giant_radius_deg: 1.50
+  mw_gc_giant_ids: ["NGC 5139", "NGC 104", "NGC 6656", "NGC 6205", "NGC 5904", "NGC 6752", "NGC 6397"]
+
+cluster_masks:
+  virgo_m87: {ra_deg: 187.7059, dec_deg: 12.3911, radius_deg: 12.0}
+  fornax_n1399: {ra_deg: 54.6209, dec_deg: -35.4507, radius_deg: 5.0}
+  cen_a_group: {ra_deg: 201.3651, dec_deg: -43.0191, radius_deg: 5.0}
+
+# Major Local Group dwarf galaxies (McConnachie 2012) explicitly masked in addition to M31/M33
+local_group_dwarfs:
+  - {name: "M31", ra_deg: 10.6847, dec_deg: 41.2687, radius_deg: 18.0}
+  - {name: "M33", ra_deg: 23.4621, dec_deg: 30.6602, radius_deg: 10.0}
+  - {name: "NGC 6822", ra_deg: 296.2358, dec_deg: -14.7892, radius_deg: 4.0}
+  - {name: "IC 1613", ra_deg: 16.1992, dec_deg: 2.1178, radius_deg: 3.0}
+  - {name: "WLM", ra_deg: 0.4925, dec_deg: -15.4608, radius_deg: 3.0}
+  - {name: "IC 10", ra_deg: 5.0721, dec_deg: 59.3039, radius_deg: 4.0}
+  - {name: "Sculptor dSph", ra_deg: 15.0392, dec_deg: -33.7092, radius_deg: 3.0}
+  - {name: "Fornax dSph", ra_deg: 39.9971, dec_deg: -34.4492, radius_deg: 3.0}
+  - {name: "Draco dSph", ra_deg: 260.0517, dec_deg: 57.9153, radius_deg: 2.5}
+  - {name: "Ursa Minor dSph", ra_deg: 227.2854, dec_deg: 67.2225, radius_deg: 2.5}
+  - {name: "Sextans dSph", ra_deg: 153.2625, dec_deg: -1.6147, radius_deg: 2.5}
+  - {name: "Carina dSph", ra_deg: 100.4029, dec_deg: -50.9661, radius_deg: 2.5}
+  - {name: "Leo I", ra_deg: 152.1171, dec_deg: 12.3064, radius_deg: 2.0}
+  - {name: "Leo II", ra_deg: 168.3700, dec_deg: 22.1517, radius_deg: 2.0}
+  - {name: "Sgr dSph core", ra_deg: 283.8313, dec_deg: -30.5453, radius_deg: 8.0}
+
+# Benchmark recovery checklist of famous nearby massive systems (D <= 25 Mpc)
+verification_hosts:
+  - {name: "M31", ra_deg: 10.6847, dec_deg: 41.2687}
+  - {name: "M33", ra_deg: 23.4621, dec_deg: 30.6602}
+  - {name: "NGC 253", ra_deg: 11.8880, dec_deg: -25.2882}
+  - {name: "M81", ra_deg: 148.8882, dec_deg: 69.0653}
+  - {name: "M82", ra_deg: 148.9685, dec_deg: 69.6797}
+  - {name: "Centaurus A", ra_deg: 201.3651, dec_deg: -43.0191}
+  - {name: "M83", ra_deg: 204.2538, dec_deg: -29.8658}
+  - {name: "M64", ra_deg: 194.1821, dec_deg: 21.6828}
+  - {name: "M101", ra_deg: 210.8023, dec_deg: 54.3489}
+  - {name: "M51", ra_deg: 202.4696, dec_deg: 47.1952}
+  - {name: "M104 (Sombrero)", ra_deg: 189.9976, dec_deg: -11.6231}
+  - {name: "NGC 3115", ra_deg: 151.3082, dec_deg: -7.7186}
+  - {name: "M87 (Virgo)", ra_deg: 187.7059, dec_deg: 12.3911}
+  - {name: "M60 (Virgo)", ra_deg: 190.9167, dec_deg: 11.5526}
+  - {name: "NGC 1399 (Fornax)", ra_deg: 54.6209, dec_deg: -35.4507}

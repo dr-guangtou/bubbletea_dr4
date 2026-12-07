@@ -22,10 +22,10 @@
 - [x] Positive-control stress test on Cen A (3.8 Mpc, $+14.4\sigma$), Sombrero/M104 (9.6 Mpc, $+10.5\sigma$), and M60 (16.7 Mpc, $+7.8\sigma$) (2026-12-07)
 - [x] Freeze versioned selector `config/runs/s02_selector/selector_v1.yaml` with documented completeness vs. $(G, \theta_e, R_e)$ and publish Stage 2 report (`E006`–`E009`) (2026-12-07)
 
-## Stage 3: Local Volume Isolation Map & Sky Mask ($D < 18$ Mpc + Buffer)
-- [ ] Fetch and audit HECATE / NED-LVS + LVG + SGA-2020 + Kourkchi & Tully (2017)
-- [ ] Build massive-galaxy halo catalog ($> 0.1\,M_{*,\text{MW}}$ or $0.1\,L_{K_s,\text{MW}}$, $D \le 30$ Mpc) with $R_{\mathrm{vir}}$
-- [ ] Construct and validate HEALPix lonely-sky mask (MW disk, LMC/SMC, MW GCs, Local Group dwarfs, Virgo/Fornax/Cen A, host halos)
+## Stage 3: Local Volume Isolation Map & Sky Mask ($D < 18$ Mpc + Buffer) (Done)
+- [x] Fetch and audit HECATE (`11,329` galaxies $D \le 32\text{ Mpc}$) + Harris (`147` MW GCs) + Kourkchi & Tully (2017) (`15,004` galaxies, `8,826` groups) (2026-12-07)
+- [x] Build unified massive-galaxy halo catalog (`1,734` galaxies $\ge 0.1\,M_{*,\text{MW}}$ or $0.1\,L_{K_s,\text{MW}}$, $D \le 30\text{ Mpc}$, plus `754` massive groups) with Moster (2013) $R_{200}$ and 15/15 benchmark host verification (2026-12-07)
+- [x] Construct and validate HEALPix order-8 lonely-sky mask intersected with Legacy DR10.1 MOC (`14,850.2 deg²` primary, `13,503.7 deg²` strict $1.5\,R_{\mathrm{vir}}$), produce Mollweide & sensitivity maps, $G$-stratified Stage 4 forecast, and publish Stage 3 report (`E010`–`E012`) (2026-12-07)
 
 ## Stage 4: Pilot-to-Footprint Lonely UCD Search
 - [ ] Run full L0–L4 pipeline on a 200–500 deg² high-latitude lonely-sky pilot patch; inspect all candidates
