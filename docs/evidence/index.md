@@ -573,4 +573,34 @@ $e = 0.090$) and triple-overlap candidate `1437517823030654336`.
 </div>
 </div>
 
+<div class="claim_card">
+<div class="claim_header">
+  <div class="claim_title_group">
+    <span class="claim_id">E020</span>
+    <span class="claim_title">Joint 0.36&ndash;5.0 &mu;m Gaia DR4 XP + Euclid + deblended SPHEREx spectrophotometry &amp; target ranking</span>
+  </div>
+  <span class="claim_status">Verified</span>
+</div>
+<div class="claim_body">
+
+Extracting `654` R7 SPHEREx DR1+QR3 (+ NEP Deep) cutouts across all `12` Gold + `1`
+Silver targets and `2` spectroscopic controls via `spherex_psb` joint neighbor-deblended
+ePSF forced photometry (`15–45` Euclid+Gaia neighbors, `SPHEREx(1.8 um)/Euclid H_E = 1.083`
+median) alongside `17 / 17` `gaiaxpy 3.0.0`-calibrated Gaia DR4 `MEAN_SPECTRUM_XP` spectra
+separates the Fornax UCD control (`z_NIR = 0.000`, `F(3.4)/F(1.5) = 0.44`) from the SDSS
+$z = 0.104$ compact elliptical (`z_NIR = 0.165`, `F(3.4)/F(1.5) = 0.75`). Deblended SPHEREx
+eliminates `3` T3 high-$z$ background galaxies (`1713086463794995584`, `1701979098547689216`,
+`4880361962533978752`, `z_NIR = 0.19–0.45`), proves AllWISE blending on **`4812772302714535040`**
+(`175 -> 31 uJy` at `3.4 um`, **`T1`**, `z_NIR = 0.020`, `STAR_K_EARLY`), and prioritizes
+**`5` top targets** (`4812772302714535040` + `1437517823030654336`, `4743221079791371392`,
+`4741697564696041984`, `1708309536744574592`) for 4–8 m spectroscopy.
+
+</div>
+<div class="claim_meta">
+  <span class="claim_meta_item"><span class="claim_meta_label">Record</span> <a class="record_badge" href="../records/s05_verification/s05d_gold_sed_and_spectroscopy_packet.csv" title="records/s05_verification/s05d_gold_sed_and_spectroscopy_packet.csv">s05d_spec_packet.csv</a></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Script</span> <code>run_s05d_spherex_photometry.py</code></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Script</span> <code>analyze_s05d_multiband_seds.py</code></span>
+</div>
+</div>
+
 </div>

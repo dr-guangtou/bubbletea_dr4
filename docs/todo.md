@@ -38,4 +38,6 @@
 - [x] Calibrate and run Gaia DR4 DataLink `EPOCH_ASTROMETRY` scan-angle vs. linear-PM test (`11/12` UCDs static vs. `0/12` stars/NSS; `34/45` bright candidates rejected) (`E017`) (2026-12-08)
 - [x] Inspect multi-scale Legacy Survey DR10 (`24"` + `120"`) and Euclid DR1 VIS cutouts for all `10` Gold + `1` Silver verified bright candidates (`E017`) (2026-12-08)
 - [x] Compute $D < 18\,\mathrm{Mpc}$ bright effective volume and Garwood 95% Poisson lonely-UCD space-density constraint (`E018`) (2026-12-08)
-- [ ] *(Next phase)* Spectroscopic follow-up of `10` Gold Euclid-verified lonely-UCD targets (and optional DR4 `EPOCH_ASTROMETRY` / `MEAN_SPECTRUM_XP` expansion on non-Euclid `v2_compact` survivors)
+- [x] Run Euclid-North $\times$ DESI DR1 $\times$ SDSS DR18 bright spectroscopic audit (`351.8 deg²`, `4` Northern Gold targets, `E019`) (2026-12-08)
+- [x] Run Gaia DR4 `MEAN_SPECTRUM_XP` + `spherex_psb` deblended `0.75–5.0 µm` point-source spectrophotometry and build ranked 4–8 m spectroscopic target packet (`E020`) (2026-12-08)
+- [ ] *(Next phase)* Obtain 4–8 m optical spectroscopy of the top `5` T1/T2 targets (`4812772302714535040`, `1437517823030654336`, `4743221079791371392`, `4741697564696041984`, `1708309536744574592`) and/or extend the Euclid DR1 search to the faint tier ($20.0 < G \le 21.5$)

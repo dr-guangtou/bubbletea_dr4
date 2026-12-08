@@ -120,3 +120,54 @@ We completed **Stage 5A** (Gaia DR4 DataLink `EPOCH_ASTROMETRY` calibration, Euc
 | −9.0 | 6.31 | 282.3 | 25.3 | $< 0.7687$ | $< 1.06 \times 10^{-2}$ |
 
 **Consequence:** With just `12` visually verified bright Gold targets across all `1,427.7 deg²` of strict Euclid DR1 lonely sky (`8` Southern + `4` Northern, led by `4812772302714535040` at $R_e = 0.127''$ in the South and `1708309536744574592` at $R_e = 0.114''$ in the North), a single night of 4–8 m optical spectroscopy either yields the first spectroscopically confirmed isolated local-Universe UCD closer than Virgo or immediately tightens the $D < 18\,\mathrm{Mpc}$ bright lonely-UCD bound to **`< 5.27 × 10^-3 Mpc^-3`** (`0.34×` local massive galaxies).
+
+---
+
+## 5. Stage 5D Joint `0.36–5.0 µm` Spectrophotometry (Gaia DR4 XP + Euclid + Deblended SPHEREx)
+
+**Objective:** Distinguish local ($z \approx 0$) old-stellar-population lonely UCDs from compact $z \sim 0.1$–$0.4$ early-type background galaxies ("red nuggets") prior to 4–8 m spectroscopic follow-up by combining continuous `0.36–1.00 µm` Gaia DR4 `MEAN_SPECTRUM_XP` spectra, optical/Euclid VIS+NISP photometry, and `0.75–5.0 µm` SPHEREx point-source spectrophotometry probing the rest-frame $1.6\,\mu\mathrm{m}$ H$^-$ bump and $2.29\,\mu\mathrm{m}$ CO drop.
+
+**Method:** Following `spherex_psb` (`scripts/s05_verification/run_s05d_spherex_photometry.py`), we retrieved R7 SPHEREx DR1+QR3 cutout bundles (`654 / 654` bundles, including SPHEREx NEP Deep Field exposures for `1437517823030654336`) across all `12` Gold + `1` Silver targets plus `2` spectroscopic controls (confirmed Fornax UCD `4860287422830497664` at $z = 0.0046$ and SDSS compact elliptical `1682168780937040128` at $z = 0.1038$). We executed joint weighted linear least-squares ePSF forced photometry (`POINT_SOURCE` target + `15–45` Euclid DR1 `dr1.mer_catalogue_wide_survey` and Gaia DR4 bright-star neighbors + `cwave2` background + official Solid Angle Pixel Map, no pixel clipping) and calibrated all `17 / 17` Gaia DR4 `MEAN_SPECTRUM_XP` VOTables via `gaiaxpy 3.0.0`. Using `scripts/s05_verification/analyze_s05d_multiband_seds.py`, we built an empirical rest-frame UCD template directly from the confirmed Fornax UCD and fit $z_{\mathrm{NIR}} \in [0.00, 0.45]$ across `1.1–4.8 µm`.
+
+```{figure} ../../../figures/s05_verification/fig06_s05d_spherex_xp_sed_atlas.png
+:width: 100%
+:align: center
+
+**Joint `0.36–5.0 µm` spectrophotometric SED atlas (`records/s05_verification/s05d_gold_sed_and_spectroscopy_packet.csv`).** Top-left and top-center show our two empirical spectroscopic anchors: confirmed Fornax UCD (`4860287422830497664`, $z=0.0046$, peaking at $1.6\,\mu\mathrm{m}$ and dropping steeply past $2.29\,\mu\mathrm{m}$) and SDSS compact elliptical (`1682168780937040128`, $z=0.1038$, elevated MIR tail). Remaining panels show our top-ranked Gold targets (`4812772302714535040` [T1], plus top T2 targets including SPHEREx NEP Deep target `1437517823030654336` and sharp North target `1708309536744574592`). Notice on `4812772302714535040` how joint SPHEREx deblending drops the true $3.4\,\mu\mathrm{m}$ flux to `31 uJy`, proving the AllWISE `175 uJy` excess was neighbor blending.
+```
+
+```{figure} ../../../figures/s05_verification/fig07_s05d_sed_redshift_diagnosis.png
+:width: 100%
+:align: center
+
+**SPHEREx deblended NIR/MIR redshift diagnostics and spectroscopic priority ranking.** *(a)* Deblended SPHEREx $F_\nu(3.4\,\mu\mathrm{m})/F_\nu(1.5\,\mu\mathrm{m})$ vs. $F_\nu(2.1\,\mu\mathrm{m})/F_\nu(1.5\,\mu\mathrm{m})$ with the empirical redshifted Fornax-UCD track ($z = 0 \to 0.4$). *(b)* Empirical NIR redshift $z_{\mathrm{NIR}}$ vs. deblended SPHEREx $m(1.5\,\mu\mathrm{m}) - m(3.4\,\mu\mathrm{m})$, isolating `4812772302714535040` (`S040`, T1) and the tight T2 cluster (`N336`, `S392`, `N592`, `S424`) from clearly redshifted T3 galaxies (`N584`, `N216`).
+```
+
+**Measurement:**
+- **External photometric cross-check:** Across isolated targets, deblended SPHEREx `1.8 µm` fluxes agree with Euclid NISP $H_E$ (`1.77 µm`) at a median ratio of **`1.083`** (`1.083` on the Fornax UCD control, `1.080` on the SDSS $z=0.104$ control, `1.01–1.12` on isolated Gold targets).
+- **Control validation:** The confirmed Fornax UCD control recovers `z_NIR = 0.000` (`F(2.1)/F(1.5) = 0.83`, `F(3.4)/F(1.5) = 0.44`), while the SDSS $z = 0.1038$ compact elliptical recovers `z_NIR = 0.165` (`dchi2 = 61.9`, `F(3.4)/F(1.5) = 0.75`).
+- **T1 prime candidate (`N = 1`):** **`4812772302714535040`** (`South`, $G = 19.75$, $R_e = 0.127''$, $e = 0.062$, Gaia XP `STAR_K` / `STAR_K_EARLY`) achieves **`z_NIR = 0.020`** (`dchi2 = 2.9`, consistent with $z = 0$ at $1.7\sigma$); SPHEREx neighbor deblending (`32` neighbors) lowers its $3.4\,\mu\mathrm{m}$ flux from AllWISE's blended `175 uJy` to **`31 uJy`**, confirming a steep local stellar MIR falloff.
+- **T3 clearly redshifted background galaxies eliminated pre-spectroscopy (`N = 3`):** **`1713086463794995584`** (`z_NIR = 0.45`, Gaia `z_UGC = 0.36`, `F(3.4)/F(1.5) = 1.18`), **`1701979098547689216`** (`z_NIR = 0.42`, `dchi2 = 188.8`, `F(3.4)/F(1.5) = 0.90`), and **`4880361962533978752`** (`z_NIR = 0.185`, `dchi2 = 85.3`, `F(2.1)/F(1.5) = 1.23`).
+- **T2 high-value intermediate targets (`N = 8` Gold + `1` Silver):** Led by **`1437517823030654336`** (`North` NEP Deep, `z_NIR = 0.090`, `F(2.1)/F(1.5) = 0.92`, `F(3.4)/F(1.5) = 0.41`), **`4743221079791371392`** (`South`, `z_NIR = 0.095`, `F(3.4)/F(1.5) = 0.33`), **`4741697564696041984`** (`South`, `e = 0.067`, `z_NIR = 0.100`), and **`1708309536744574592`** (`North`, $R_e = 0.114''$, `z_NIR = 0.115`, `F(3.4)/F(1.5) = 0.41`), all displaying steep $z \approx 0$-like MIR drops (`H_E - W1_AB = -0.85` to `-0.91`) with slightly redder `1.8 µm` peaks consistent with either metal-rich local UCDs or $z \approx 0.06$–$0.11$ compact ellipticals.
+
+### Ready-to-Observe Spectroscopic Target Packet (`records/s05_verification/s05d_gold_sed_and_spectroscopy_packet.csv`)
+
+| Rank | Gaia DR4 `source_id` | Hem. | RA, Dec (deg) | $G_{\mathrm{v3.5}}$ | $R_e$ (`"`) | $e$ | $F_{2.1}/F_{1.5}$ | $F_{3.4}/F_{1.5}$ | $z_{\mathrm{NIR}}$ | XP `OA` | Recommended Facility |
+| :---: | --- | :---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | :---: | --- |
+| **T1** | `4812772302714535040` | S | 77.698, −42.286 | 19.75 | **0.127** | **0.062** | 1.77* | 0.54 | **0.020** | `STAR_K` | Magellan / VLT / Gemini-S |
+| **T2** | `1437517823030654336` | N | 257.098, +60.172 | 19.87 | 0.223 | 0.132 | **0.92** | **0.41** | 0.090 | `STAR_K` | Keck / MMT / Gemini-N |
+| **T2** | `4743221079791371392` | S | 34.461, −54.262 | 19.80 | 0.231 | 0.149 | 1.01 | **0.33** | 0.095 | `STAR_K` | Magellan / VLT / Gemini-S |
+| **T2** | `4741697564696041984` | S | 39.417, −53.371 | 19.97 | 0.210 | **0.067** | 1.17 | 0.64 | 0.100 | `STAR_K` | Magellan / VLT / Gemini-S |
+| **T2** | `1708309536744574592` | N | 229.513, +78.094 | 19.71 | **0.114** | 0.090 | 1.19 | **0.41** | 0.115 | `STAR_K` | Keck / MMT / Gemini-N |
+| **T2** | `4733713911984999424` | S | 48.908, −55.519 | 19.90 | 0.289 | 0.134 | **0.99** | 0.51 | 0.125 | `STAR_K` | Magellan / VLT / Gemini-S |
+| **T2** | `4954972652633720832` | S | 28.623, −44.495 | 19.80 | 0.167 | 0.114 | 1.01 | 0.45 | 0.125 | `QSO_Z15` | Magellan / VLT / Gemini-S |
+| **T2** | `4872386788083378048` | S | 67.673, −32.109 | 19.83 | 0.307 | 0.113 | **0.93** | 0.60 | 0.135 | `QSO_Z15` | Magellan / VLT / Gemini-S |
+| **T2** | `4968227437105436288` | S | 33.276, −35.798 | 19.99 | 0.184 | 0.096 | 1.17 | 0.65 | 0.145 | `STAR_K` | Magellan / VLT / Gemini-S |
+| **T2** | `4755425482764342400` | S* | 46.348, −43.448 | 19.70 | 0.203 | **0.063** | 1.16 | 0.60 | 0.155 | `STAR_K` | Magellan / VLT / Gemini-S |
+| T3 | `4880361962533978752` | S | 75.178, −27.691 | 19.97 | 0.246 | 0.122 | 1.23 | 0.66 | 0.185 | `STAR_K` | Low priority ($z \sim 0.19$ gal) |
+| T3 | `1701979098547689216` | N | 228.557, +76.655 | 19.94 | 0.171 | 0.108 | 1.13 | 0.90 | 0.420 | — | Low priority ($z \sim 0.42$ gal) |
+| T3 | `1713086463794995584` | N | 206.430, +75.872 | 19.85 | 0.213 | 0.070 | 1.15 | 1.18 | 0.450 | `STAR_K` | Low priority (`z_UGC = 0.36`) |
+
+*Note: On `4812772302714535040`, $1.5\,\mu\mathrm{m}$ SPHEREx flux is partially over-subtracted by the nearby bright star $10''$ away; its `0.72–1.77 µm` Euclid NISP + `3.4–4.6 µm` deblended SPHEREx fluxes anchor `z_NIR = 0.020`. `S*` denotes Silver primary-isolation target `4755425482764342400` ($1.51\,R_{\mathrm{vir}}$ from NGC 1291).*
+
+**Consequence:** SPHEREx + Gaia DR4 XP spectrophotometry cleanly eliminates `3` high-$z$ background galaxies (`T3`) and prioritizes **`1` prime T1 candidate (`4812772302714535040`) plus `4` top T2 targets (`1437517823030654336`, `4743221079791371392`, `4741697564696041984`, `1708309536744574592`)** — only **`5` objects across `1,428 deg²`** — for immediate 4–8 m optical spectroscopic confirmation.
