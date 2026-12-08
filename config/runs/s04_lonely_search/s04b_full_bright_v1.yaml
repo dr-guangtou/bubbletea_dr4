@@ -1,0 +1,42 @@
+# Stage 4B: Full-Footprint Bright Lonely-UCD Search (14,850.2 deg^2, 14.0 <= G_v3.5 <= 20.0)
+run_id: s04b_full_bright_v1
+stage: s04_lonely_search
+description: >-
+  Resumable, order-2 HEALPix primary-key checkpointed Gaia DR4 + Legacy Survey DR10.1
+  blind search across all 14,850.2 deg^2 of primary lonely sky (d_proj > max(200 kpc, 1 R_vir)
+  from every D <= 30 Mpc galaxy with M_* >= 0.1 M_*,MW) at 14.0 <= G_v3.5 <= 20.0,
+  tagged with is_lonely_strict and in_euclid_dr1, with automatic Euclid DR1 Option E enrichment
+  inside the 1,182.0 deg^2 Euclid overlap and Layer L4 archival vetoes (DESI DR1, SDSS DR18,
+  SIMBAD, NED, massive-galaxy + SGA-2020 nearest-host audit).
+
+footprint:
+  isolation_mask_parquet: "isolation/s03_lonely_sky_mask_order8_v1.parquet"
+  euclid_moc_fits: "/Users/shuang/data/euclid/hats_cache/euclid_dr1_mer_wide_order9_moc.fits"
+  healpix_order_query: 2
+  max_concurrent_esa_queries: 3
+
+gaia_dr4_prefilter:
+  # Lossless single-table DR4 pre-filter (>2x safety margin verified on all 200 confirmed Option D UCDs)
+  g_mag_min: 13.90
+  g_mag_max: 20.05
+  raw_bp_rp_excess_min: 1.50
+  pmra_sig_max: 8.0
+  pmdec_sig_max: 8.0
+  parallax_sig_max: 7.0
+
+selection:
+  g_v35_min: 14.0
+  g_v35_max: 20.0
+  selector_config: "runs/s02_selector/selector_v1.yaml"
+  euclid_selector_config: "runs/s04_lonely_search/selector_euclid_v1.yaml"
+  legacy_match_radius_arcsec: 1.0
+  euclid_match_radius_arcsec: 0.70
+
+archival_vetoes:
+  desi_match_radius_arcsec: 1.5
+  desi_high_velocity_star_preserve_kms: 250.0
+  sdss_match_radius_arcsec: 2.0
+  simbad_match_radius_arcsec: 2.5
+  extragalactic_z_veto_min: 0.01
+  sga2020_fits: "/Users/shuang/Dropbox/work/data/sga2020/SGA-2020.fits"
+  storage_budget_gb: 30.0

@@ -1,0 +1,13 @@
+metric,value
+pilot_area_primary_deg2,327.2720657795294
+n_ord3_tiles,18.0
+n_dr4_precandidates_in_pilot,88730.0
+n_pass_dr4_opt_a_pre,66921.0
+n_pass_opt_a_plus_l3,1832.0
+n_pass_exact_option_d_all_g21_5,1805.0
+option_d_density_g21_5_deg2,5.5152889254408874
+n_pass_option_d_g20_0,103.0
+option_d_density_g20_0_deg2,0.3147228583492584
+n_pass_option_d_g20_5,310.0
+n_pass_option_d_strict_1p5rvir,1578.0
+n_pilot_calibration_stars,985.0

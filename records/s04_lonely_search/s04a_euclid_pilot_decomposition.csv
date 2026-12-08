@@ -1,0 +1,9 @@
+euclid_diagnostic_class,n_all_g21_5,frac_all_g21_5,n_bright_g20_0
+euclid_resolved_galaxy,984,0.5451523545706372,71
+option_e_ucd_candidate,383,0.21218836565096952,16
+euclid_point_star_or_qso,250,0.13850415512465375,1
+no_euclid_match,103,0.05706371191135734,9
+euclid_artifact_or_nir_only,40,0.0221606648199446,2
+euclid_displaced_moving_star,20,0.0110803324099723,3
+euclid_elongated_disk_or_blend,17,0.009418282548476454,1
+euclid_nisp_color_outlier,8,0.00443213296398892,0

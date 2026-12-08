@@ -1,0 +1,27 @@
+# Stage 4A: Euclid-South Lonely-Sky Pilot Configuration (s04a_euclid_pilot_v1)
+run_id: "s04a_euclid_pilot_v1"
+storage_cap_gb: 30.0
+
+pilot_box:
+  name: "ews_south_pilot_with_desi"
+  ra_min_deg: 45.0
+  ra_max_deg: 75.0
+  dec_min_deg: -45.0
+  dec_max_deg: -18.0
+  require_lonely_primary: true
+  require_euclid_mer_wide: true
+  euclid_moc_path: "~/data/euclid/hats_cache/euclid_dr1_mer_wide_order9_moc.fits"
+
+selection:
+  selector_config: "config/runs/s02_selector/selector_v1.yaml"
+  g_mag_max: 21.5
+  gaia_healpix_scan_order: 3        # ~53.7 deg^2 per primary-key source_id range scan
+  euclid_match_radius_arcsec: 0.70  # calibrated < 1% chance-match rate (euclid_fun lesson)
+  calibration_stars_target: 1500    # clean pilot stars for Euclid VIS locus & frame offset
+
+cutouts:
+  bright_g_max: 20.0                # fetch Euclid VIS+NISP + Legacy cutouts for ALL G <= 20.0
+  faint_top_n: 70                   # plus top 70 faint (20.0 < G <= 21.5) Option E candidates
+  euclid_half_size_arcsec: 12.0     # 24"x24" VIS (0.1"/px) & NISP cutout
+  legacy_close_arcsec: 24.0
+  legacy_wide_arcsec: 120.0

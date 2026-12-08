@@ -1,0 +1,11 @@
+metric,value
+primary_lonely_area_deg2,14850.20
+strict_lonely_area_deg2,13503.66
+n_order2_tiles_queried,119
+n_bright_l012_passers,137383
+n_bright_l3_passers,5302
+n_bright_option_d_primary,5134
+n_bright_option_d_strict,4593
+density_bright_option_d_deg2,0.3457
+n_bright_in_euclid_dr1,474
+n_bright_euclid_option_e,76

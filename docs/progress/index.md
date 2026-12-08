@@ -8,8 +8,9 @@ Current milestone status and chronological analysis reports for `bubbletea_dr4`.
 | **S01** | DR4 + Legacy DR10.1 spectroscopic UCD benchmark & new-feature physics audit | Done (2026-12-07) | {doc}`reports/2026-12-07_s01_dr4_benchmark`, `records/s01_benchmark/` |
 | **S02** | First-principles selector ablation (Options A–D) & Cen A / M104 / M60 stress tests | Done (2026-12-07) | {doc}`reports/2026-12-07_s02_selector_and_controls`, `selector_v1.yaml` |
 | **S03** | Local-volume massive-galaxy census ($D \le 30\,\mathrm{Mpc}$) & HEALPix lonely-sky mask | Done (2026-12-07) | {doc}`reports/2026-12-07_s03_isolation_mask`, `14,850 deg²` mask |
-| **S04** | 200–500 deg² pilot $\to$ full high-latitude Legacy DR10.1 lonely-UCD search | Ready for PI go-ahead | `records/s04_lonely_search/`, candidate catalog |
-| **S05** | DESI/SDSS/NED vetoes, DR4 `EPOCH_ASTROMETRY` + `XP` checks, cutouts & space density | Pending S04 | `records/s05_verification/`, publication figures |
+| **S04A** | 327.3 deg² Euclid-South pilot, real-sky Option D audit & Fornax-calibrated `Option E_core` | Done (2026-12-08) | {doc}`reports/2026-12-08_s04a_euclid_pilot`, `selector_euclid_v1.yaml` |
+| **S04B** | Full `14,850 deg²` bright ($G \le 20.0$) lonely-UCD search & Layer L4 archival vetoes | Done (2026-12-08) | {doc}`reports/2026-12-08_s04b_bright_allsky_search`, `3,031` L4 survivors (`14` Euclid `E_core`) |
+| **S05** | DR4 `EPOCH_ASTROMETRY`, multi-scale cutouts & $D < 18\,\mathrm{Mpc}$ space density | In progress | `records/s05_verification/`, Gold shortlist & density constraint |
 
 ## Milestone Reports
 
@@ -19,4 +20,6 @@ Current milestone status and chronological analysis reports for `bubbletea_dr4`.
 reports/2026-12-07_s01_dr4_benchmark
 reports/2026-12-07_s02_selector_and_controls
 reports/2026-12-07_s03_isolation_mask
+reports/2026-12-08_s04a_euclid_pilot
+reports/2026-12-08_s04b_bright_allsky_search
 ```

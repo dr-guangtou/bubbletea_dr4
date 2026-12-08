@@ -1,0 +1,7 @@
+l4_status,count,fraction
+unvetoed_candidate,3031,0.5903778730035061
+veto_desi_dr1_spec,1058,0.20607713283989093
+veto_simbad_known_contaminant,521,0.10148032723022984
+veto_euclid_vis_morphology_or_motion,338,0.065835605765485
+veto_sdss_dr18_spec,129,0.025126606934164394
+veto_sga2020_galaxy_superposition,57,0.011102454226723802

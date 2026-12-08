@@ -1,0 +1,43 @@
+# Stage 4A Euclid-Enhanced Selector Specification (Option E: selector_euclid_v1)
+# Builds strictly on top of frozen Gaia DR4 + Legacy DR10.1 Option D (selector_v1.yaml)
+# using verified Euclid DR1 VIS/NISP physics from euclid_fun (Fornax pilot + MER cookbook).
+
+selector_version: "selector_euclid_v1"
+base_selector: "config/runs/s02_selector/selector_v1.yaml"
+date_created: "2026-12-08"
+
+euclid_option_e:
+  match_radius_arcsec: 0.70            # < 1% chance-match rate (euclid_fun Stage 3)
+  require_vis_det: true                # VIS_DET == 1 (excludes spurious NIR-only detections)
+  spurious_prob_max: 0.20              # reject obvious VIS artifacts / cosmics
+  # Compactness relative to calibrated local 99% VIS stellar upper bound (MUMAX_MINUS_MAG):
+  # Stars sit at ~ -2.97 +/- 0.12 (99% pctl ~ -2.65); UCDs sit at -2.7 to -1.2 (r_h ~ 0.04-0.5").
+  # Background galaxies stretch to > -0.8.
+  mumax_above_star_p99_min: 0.00       # resolved above 99% of clean local stars
+  mumax_minus_mag_max: -0.90           # compact ceiling rejecting resolved z > 0.05 galaxies
+  # Roundness & size in Euclid VIS (0.1"/px, 0.20" FWHM)
+  ellipticity_max: 0.45                # UCDs are compact/round (q > 0.55; excludes edge-on disks)
+  sersic_re_max_arcsec: 0.55           # ~48 pc at 18 Mpc (null-safe when Sersic fails)
+  # 7.56-yr Gaia DR4 (J2017.5) -> Euclid DR1 (2025.06) astrometric displacement veto
+  # Applied ONLY to compact/marginally-resolved sources (mumax_minus_mag < -1.8) because
+  # extended galaxies naturally exhibit centroid offsets between Gaia and Euclid.
+  displacement_apply_mumax_max: -1.80
+  displacement_sig_max: 4.5            # catches faint moving 2p MW stars (~0.7 mas/yr precision)
+  # NISP T-PHOT passive old-stellar-population NIR color envelope (null-safe when finite)
+  ie_minus_ye_min: -0.10
+  ie_minus_ye_max: 0.90
+  ye_minus_je_min: -0.25
+  ye_minus_je_max: 0.55
+  je_minus_he_min: -0.25
+  je_minus_he_max: 0.55
+  # Gaia G - Euclid Kron I_E diagnostic (not hard-cut in broad Option E; enforced in Option E_core)
+  g_minus_ie_expected_range: [0.20, 1.80]
+
+# High-purity Option E_core calibrated directly on 65 spectroscopically confirmed Fornax UCDs
+# in Euclid DR1 MER-wide (retains 40/43 = 93.0% of Option E confirmed UCDs; rejects 14/14 DESI
+# z > 0.09 compact galaxies and drops 327 deg^2 pilot from 1,805 Option D -> 63 candidates!)
+euclid_option_e_core:
+  mumax_minus_mag_max: -1.60
+  sersic_re_max_arcsec: 0.35
+  g_minus_ie_max: 1.45
+  ellipticity_max: 0.25

@@ -1,0 +1,109 @@
+% Euclid DR1 Option E_core and Stage 5A physical verification cascade.
+% One message: How Option D lonely-sky survivors are audited with Euclid DR1 VIS/NISP,
+% archival spectroscopy (Layer L4), and Gaia DR4 DataLink EPOCH_ASTROMETRY to isolate Gold UCDs.
+\documentclass[border=6pt]{standalone}
+\input{flowchart_style}
+\begin{document}
+\begin{tikzpicture}[node distance=5.5mm]
+  \tikzset{main/.style={process, text width=7.2cm, minimum height=11.5mm},
+           side/.style={text width=5.4cm, minimum height=9.5mm}}
+
+  % Main vertical cascade
+  \node[input, text width=7.2cm, minimum height=11.5mm] (optd_in)
+    {\textbf{Option D lonely-sky survivors}\\
+     Gaia DR4 + Legacy DR10.1 (\texttt{selector\_v1});\\
+     pilot: 1,805 ($G \le 21.5$) / 103 ($G \le 20.0$)};
+
+  \node[main, below=of optd_in] (euclid_vis)
+    {\textbf{Euclid DR1 VIS resolution and motion}\\
+     $0.16''$ PSF \texttt{MUMAX\_MINUS\_MAG} above\\
+     99\% star locus ($-2.68$) and $|\Delta\theta| \le 4.5\sigma$};
+
+  \node[main, below=of euclid_vis] (euclid_core)
+    {\textbf{Option $\mathrm{E}_{\rm core}$ galaxy rejection}\\
+     $\texttt{MUMAX\_MINUS\_MAG} \le -1.60$, $R_e \le 0.35''$,\\
+     $G - I_E \le 1.45$, $e \le 0.25$, passive NISP};
+
+  \node[main, below=of euclid_core] (layer_l4)
+    {\textbf{Layer L4 archival and host vetoes}\\
+     DESI DR1, SDSS DR18, SIMBAD Harvard TAP,\\
+     and SGA-2020 ($d < 1.5\,R_{26}$) superposition check};
+
+  \node[main, below=of layer_l4] (epoch_astro)
+    {\textbf{DR4 DataLink \texttt{EPOCH\_ASTROMETRY}}\\
+     Refit AF1--AF9 transits: static $\cos 2\psi, \cos 3\psi$\\
+     model (M2) vs.\ 5p motion (M1/M3); $|\mathrm{PM}| \le 3.5\sigma$};
+
+  \node[output, text width=7.2cm, minimum height=11.5mm, below=of epoch_astro] (gold_out)
+    {\textbf{Ranked Gold / Silver lonely UCD shortlist}\\
+     Multi-scale Legacy + Euclid VIS/RGB cutout QA\\
+     and $D < 18\,\mathrm{Mpc}$ space-density constraint};
+
+  \foreach \a/\b in {optd_in/euclid_vis, euclid_vis/euclid_core, euclid_core/layer_l4, layer_l4/epoch_astro, epoch_astro/gold_out}
+    \draw[flow] (\a) -- (\b);
+
+  \foreach \n/\s in {1/euclid_vis, 2/euclid_core, 3/layer_l4, 4/epoch_astro}
+    \node[stepnumber] at (\s.north west) {\n};
+
+  % Left inputs / calibration anchors
+  \node[input, side, left=14mm of euclid_vis] (stars_cal)
+    {\textbf{864 local pilot stars}\\
+     Empirical VIS PSF locus and\\
+     $7.6 \times 6.4\,\mathrm{mas}$ frame scatter};
+
+  \node[check, side, left=14mm of euclid_core] (fornax_chk)
+    {\textbf{Check}: 65 confirmed Fornax\\
+     UCDs in Euclid DR1; 93.0\%\\
+     retention of Option E UCDs};
+
+  \node[input, side, left=14mm of layer_l4] (sga_in)
+    {\textbf{SGA-2020 and galaxy census}\\
+     383,620 large galaxies plus\\
+     1,734 $D \le 30\,\mathrm{Mpc}$ massive hosts};
+
+  \node[check, side, left=14mm of epoch_astro] (dl_chk)
+    {\textbf{Check}: 12 confirmed UCDs\\
+     vs.\ 12 DESI stars and DR4 NSS\\
+     binaries (AF1--AF9 only, no SM)};
+
+  \draw[flow] (stars_cal) -- (euclid_vis);
+  \draw[checkflow] (fornax_chk) -- (euclid_core);
+  \draw[flow] (sga_in) -- (layer_l4);
+  \draw[checkflow] (dl_chk) -- (epoch_astro);
+
+  % Right rejections / caveats (orange error/selection-filter role)
+  \node[errorpart, side, right=14mm of euclid_vis] (rej_star)
+    {\textbf{Rejects unresolved stars}\\
+     13.9\% VIS point sources and\\
+     1.1\% 7.56-yr moving stars};
+
+  \node[errorpart, side, right=14mm of euclid_core] (rej_gal)
+    {\textbf{Rejects $z > 0.08$ galaxies}\\
+     14/14 DESI $z > 0.09$ galaxies\\
+     cut; pilot $1{,}805 \to 63$ ($28.7\times$)};
+
+  \node[errorpart, side, right=14mm of layer_l4] (keep_highv)
+    {\textbf{Preserves local UCDs}\\
+     Keeps DESI \texttt{STAR} objects\\
+     at $v > 250\,\mathrm{km\,s^{-1}}$ for review};
+
+  \node[errorpart, side, right=14mm of gold_out] (vol_model)
+    {\textbf{Volume and Poisson bounds}\\
+     Effective $V_{\rm eff}(M_G)$ from Stage 2\\
+     $P_{\rm det}(G)$ and Garwood 95\% UL};
+
+  \draw[errorflow] (euclid_vis) -- (rej_star);
+  \draw[errorflow] (euclid_core) -- (rej_gal);
+  \draw[errorflow] (layer_l4) -- (keep_highv);
+  \draw[errorflow] (vol_model) -- (gold_out);
+
+  % Legend
+  \matrix[below=7mm of gold_out, column sep=3mm, nodes={font=\footnotesize}] {
+    \node[input, swatch] {}; & \node {Input}; &
+    \node[process, swatch] {}; & \node {Processing}; &
+    \node[errorpart, swatch] {}; & \node {Filter / error model}; &
+    \node[output, swatch] {}; & \node {Result}; &
+    \node[check, swatch] {}; & \node {Independent check}; \\
+  };
+\end{tikzpicture}
+\end{document}

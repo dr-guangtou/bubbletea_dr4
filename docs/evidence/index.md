@@ -357,5 +357,128 @@ two-tier Stage 4 rollout well within the 30 GB storage cap.
 
 </div>
 
-Stage 4–5 quantitative findings (`E013`+) will be appended here after PI sign-off
-to launch Stage 4.
+---
+
+## Stage 4A — Euclid-South Lonely-Sky Pilot & Option E_core Calibration
+
+<div class="claim_list">
+
+<div class="claim_card">
+<div class="claim_header">
+  <div class="claim_title_group">
+    <span class="claim_id">E013</span>
+    <span class="claim_title">Blind 327.3 deg&sup2; Euclid-South lonely-sky <code>Option D</code> yield</span>
+  </div>
+  <span class="claim_status">Verified</span>
+</div>
+<div class="claim_body">
+
+Running a 100%-lossless primary-key HEALPix order-3 Gaia DR4 scan (`source_id >> 53`,
+18 tiles, 12.2× faster than RA/Dec box scans) plus Legacy Survey DR10.1 across
+**`327.27 deg^2`** of `is_lonely_primary` $\cap$ Euclid DR1 MER-wide yields
+**`1,805` Option D survivors at $G_{\mathrm{v3.5}} \le 21.5$** (`5.52 deg^-2`,
+2.16× cleaner than the Stage 3 forecast of `11.92 deg^-2`) and **`103` bright
+survivors at $G_{\mathrm{v3.5}} \le 20.0$** (`0.315 deg^-2`).
+
+</div>
+<div class="claim_meta">
+  <span class="claim_meta_item"><span class="claim_meta_label">Record</span> <a class="record_badge" href="../records/s04_lonely_search/s04a_pilot_gaia_legacy_summary.csv" title="records/s04_lonely_search/s04a_pilot_gaia_legacy_summary.csv">s04a_pilot_summary.csv</a></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Config</span> <code>s04a_euclid_pilot_v1.yaml</code></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Script</span> <code>run_s04a_euclid_pilot.py</code></span>
+</div>
+</div>
+
+<div class="claim_card">
+<div class="claim_header">
+  <div class="claim_title_group">
+    <span class="claim_id">E014</span>
+    <span class="claim_title">Euclid DR1 VIS ground-truth purity decomposition of <code>Option D</code></span>
+  </div>
+  <span class="claim_status">Verified</span>
+</div>
+<div class="claim_body">
+
+Cross-matching all `1,805` Option D pilot survivors to Euclid DR1 MER-wide and
+`mer_morphology_wide_survey` (`1,702 / 1,805` matched = `94.3%`) calibrated
+against `864` local pilot stars (`MUMAX_MINUS_MAG` 99th percentile `-2.676`;
+7.56-yr Gaia→Euclid scatter `7.57 × 6.41 mas`) reveals that **`54.5%`** overall
+(`984 / 1,805`) and **`68.9%`** at $G \le 20.0$ (`71 / 103`) are compact
+background galaxies just below ground seeing, whereas bright unresolved
+stars/QSOs are only **`1.0%`** (`1 / 103`) and `0 / 14` DESI DR1 matches are
+stars or QSOs. Tightening Legacy `ls_shape_r <= 0.55"` rejects **`83.1%`** of
+bright Euclid-resolved background galaxies at **`94.3%`** confirmed UCD retention.
+
+</div>
+<div class="claim_meta">
+  <span class="claim_meta_item"><span class="claim_meta_label">Record</span> <a class="record_badge" href="../records/s04_lonely_search/s04a_euclid_pilot_decomposition.csv" title="records/s04_lonely_search/s04a_euclid_pilot_decomposition.csv">s04a_decomposition.csv</a></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Config</span> <code>selector_euclid_v1.yaml</code></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Script</span> <code>run_s04a_euclid_crossmatch.py</code></span>
+</div>
+</div>
+
+<div class="claim_card">
+<div class="claim_header">
+  <div class="claim_title_group">
+    <span class="claim_id">E015</span>
+    <span class="claim_title">Fornax-calibrated Euclid <code>Option E_core</code> (28.7&times; pilot purity gain)</span>
+  </div>
+  <span class="claim_status">Verified</span>
+</div>
+<div class="claim_body">
+
+Benchmarking Euclid DR1 directly on **`65` spectroscopically confirmed Fornax
+UCDs** (60 Gaia-extended) anchors **`Option E_core`**
+(`MUMAX_MINUS_MAG <= -1.60`, `sersic_re <= 0.35"`, `G - I_E <= 1.45`,
+`ellipticity <= 0.25`, `disp_sig <= 4.5`): it retains **`40 / 43` (`93.0%`)**
+of Option E confirmed UCDs while rejecting **`14 / 14` (`100%`)** DESI
+$z > 0.09$ background galaxies and cutting the `327.27 deg^2` pilot by **28.7×**
+(`1,805 -> 63` total, `0.193 deg^-2`; and **`3`** bright $G \le 20.0$ compact
+symmetric candidates, `0.0092 deg^-2`).
+
+</div>
+<div class="claim_meta">
+  <span class="claim_meta_item"><span class="claim_meta_label">Record</span> <a class="record_badge" href="../records/s04_lonely_search/s04a_fornax_ucd_euclid_benchmark.csv" title="records/s04_lonely_search/s04a_fornax_ucd_euclid_benchmark.csv">s04a_fornax_euclid.csv</a></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Record</span> <a class="record_badge" href="../records/s04_lonely_search/s04a_option_e_core_candidates_v1.csv" title="records/s04_lonely_search/s04a_option_e_core_candidates_v1.csv">s04a_opt_e_core.csv</a></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Config</span> <code>selector_euclid_v1.yaml</code></span>
+</div>
+</div>
+
+</div>
+
+---
+
+## Stage 4B — Full 14,850 deg² Bright Search & Layer L4 Archival Vetoes
+
+<div class="claim_list">
+
+<div class="claim_card">
+<div class="claim_header">
+  <div class="claim_title_group">
+    <span class="claim_id">E016</span>
+    <span class="claim_title">All-sky 14,850.2 deg&sup2; bright (<em>G</em> &le; 20.0) sweep &amp; Layer L4 archival veto audit</span>
+  </div>
+  <span class="claim_status">Verified</span>
+</div>
+<div class="claim_body">
+
+Scanning all `119 / 119` order-2 Gaia DR4 tiles (`source_id >> 55`) and `383 / 383`
+order-3 Legacy Survey DR10.1 tiles across **`14,850.2 deg^2`** of `is_lonely_primary`
+at $14.0 \le G_{\mathrm{v3.5}} \le 20.0$ yields **`5,134` exact `Option D` survivors**
+(`0.346 deg^-2`; `4,593` strict; `2,045` `v2_compact`). Cross-matching against DESI DR1
+confirms **`99.91%` QSO purity** (`1 / 1,075`) and **`98.2%` stellar purity**
+(`19 / 1,075`), while the full Layer L4 stack (DESI DR1 `1,058`, SIMBAD `521`,
+Euclid DR1 VIS `338`, SDSS DR18 `129`, SGA-2020 `57`) eliminates **`2,103 / 5,134`
+(`41.0%`)**, leaving **`3,031` unvetoed bright candidates** (`1,394` `v2_compact`) and
+exactly **`14` bright Euclid `Option E_core` ultra-compact candidates** across all
+`1,182.0 deg^2` of Euclid DR1 (`0.0118 deg^-2`).
+
+</div>
+<div class="claim_meta">
+  <span class="claim_meta_item"><span class="claim_meta_label">Record</span> <a class="record_badge" href="../records/s04_lonely_search/s04b_l4_veto_breakdown.csv" title="records/s04_lonely_search/s04b_l4_veto_breakdown.csv">s04b_l4_vetoes.csv</a></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Record</span> <a class="record_badge" href="../records/s04_lonely_search/s04b_bright_l4_survivors.csv" title="records/s04_lonely_search/s04b_bright_l4_survivors.csv">s04b_survivors.csv</a></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Config</span> <code>s04b_full_bright_v1.yaml</code></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Script</span> <code>run_s04b_archival_vetoes.py</code></span>
+</div>
+</div>
+
+</div>

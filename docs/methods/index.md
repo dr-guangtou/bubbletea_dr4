@@ -81,7 +81,38 @@ Gaia-only `Option C` using `spurious_signal` scan-angle ceilings. TikZ source:
 
 ---
 
-## 3. Reproducible Configuration & Figure Standards
+## 3. Euclid DR1 `Option E_core`, Layer L4 Vetoes & DR4 `EPOCH_ASTROMETRY`
+
+To quantify real-sky `Option D` purity and separate genuine $D < 18\,\mathrm{Mpc}$
+UCDs from compact $z > 0.08$ background galaxies and faint moving stars, Stages 4–5
+cascade `Option D` survivors through Euclid DR1 VIS/NISP (`selector_euclid_v1.yaml`),
+Layer L4 archival & SGA-2020 host vetoes, and Gaia DR4 DataLink `EPOCH_ASTROMETRY`:
+
+<figure class="flowchart_figure">
+<div class="flowchart_frame">
+
+![Euclid DR1 Option E_core, Layer L4 vetoes, and DR4 EPOCH_ASTROMETRY verification flowchart](../../figures/methods/selector_option_e_and_verification.png)
+
+</div>
+<figcaption>
+
+**Figure 3 — Euclid DR1 `Option E_core`, Layer L4 archival vetoes, and Gaia DR4
+`EPOCH_ASTROMETRY` verification cascade.** Calibrated directly on 864 local pilot
+stars and 65 spectroscopically confirmed Fornax UCDs in Euclid DR1 MER-wide,
+`Option E_core` retains 93.0% of Option E confirmed UCDs while rejecting 14/14
+DESI $z > 0.09$ compact galaxies and reducing pilot candidates by 28.7× ($1{,}805 \to 63$).
+Layer L4 cross-matches DESI DR1 (preserving $v > 250\,\mathrm{km\,s^{-1}}$ `STAR`
+entries), SDSS DR18, SIMBAD Harvard TAP, and SGA-2020 ($d < 1.5\,R_{26}$), followed
+by transit-level AF1–AF9 `EPOCH_ASTROMETRY` static-extension ($\cos 2\psi, \cos 3\psi$)
+vs.\ 5-parameter motion refitting. TikZ source:
+`docs/methods/flowcharts/selector_option_e_and_verification.tex`.
+
+</figcaption>
+</figure>
+
+---
+
+## 4. Reproducible Configuration & Figure Standards
 
 <div class="claim_list">
 
