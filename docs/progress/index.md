@@ -10,7 +10,7 @@ Current milestone status and chronological analysis reports for `bubbletea_dr4`.
 | **S03** | Local-volume massive-galaxy census ($D \le 30\,\mathrm{Mpc}$) & HEALPix lonely-sky mask | Done (2026-12-07) | {doc}`reports/2026-12-07_s03_isolation_mask`, `14,850 deg²` mask |
 | **S04A** | 327.3 deg² Euclid-South pilot, real-sky Option D audit & Fornax-calibrated `Option E_core` | Done (2026-12-08) | {doc}`reports/2026-12-08_s04a_euclid_pilot`, `selector_euclid_v1.yaml` |
 | **S04B** | Full `14,850 deg²` bright ($G \le 20.0$) lonely-UCD search & Layer L4 archival vetoes | Done (2026-12-08) | {doc}`reports/2026-12-08_s04b_bright_allsky_search`, `3,031` L4 survivors (`14` Euclid `E_core`) |
-| **S05** | DR4 `EPOCH_ASTROMETRY`, multi-scale cutouts & $D < 18\,\mathrm{Mpc}$ space density | In progress | `records/s05_verification/`, Gold shortlist & density constraint |
+| **S05** | DR4 `EPOCH_ASTROMETRY`, multi-scale cutouts & $D < 18\,\mathrm{Mpc}$ space density | Done (bright tier, 2026-12-08) | {doc}`reports/2026-12-08_s05_bright_verification_and_density`, `10` Gold targets & `n_lonely` bound |
 
 ## Milestone Reports
 
@@ -22,4 +22,5 @@ reports/2026-12-07_s02_selector_and_controls
 reports/2026-12-07_s03_isolation_mask
 reports/2026-12-08_s04a_euclid_pilot
 reports/2026-12-08_s04b_bright_allsky_search
+reports/2026-12-08_s05_bright_verification_and_density
 ```

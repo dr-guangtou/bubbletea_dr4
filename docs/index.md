@@ -125,17 +125,22 @@ intersected with Legacy DR10.1 MOC: **14,850 deg²** clean lonely sky and
 $G$-stratified Stage 4 forecast (`E010`–`E012`).
 :::
 
-:::{grid-item-card} Stage 4: Pilot-to-Footprint Lonely UCD Search *(Ready)*
+:::{grid-item-card} Stage 4A–4B: Euclid Pilot & All-Sky Bright Search *(Done)*
+:link: progress/reports/2026-12-08_s04b_bright_allsky_search
+:link-type: doc
 
-Two-tier rollout ready for PI sign-off: full-footprint bright tier ($G \le 20.0$,
-~6,440 candidates) + 300–500 deg² full-depth ($G \le 21.5$) pilot $\to$ full footprint.
+`327.3 deg²` Euclid-South pilot + Fornax-calibrated `Option E_core` (28.7× purity),
+plus full `14,850.2 deg²` bright ($G \le 20.0$) sweep (`5,134` Option D $\to$
+`3,031` L4 unvetoed; `14` Euclid `Option E_core`; `E013`–`E016`).
 :::
 
-:::{grid-item-card} Stage 5: Multi-Modal Verification & Publication *(Pending)*
+:::{grid-item-card} Stage 5: Bright DR4 Verification & Space Density *(Done — Bright Tier)*
+:link: progress/reports/2026-12-08_s05_bright_verification_and_density
+:link-type: doc
 
-DESI/SDSS/NED cross-checks, Gaia DR4 DataLink `EPOCH_ASTROMETRY` scan-angle
-tests, `MEAN_SPECTRUM_XP` SED checks, Legacy DR10/DR11 cutout vetting, and
-selection-function modeling $P_{\mathrm{det}}(M_V, R_e, D)$.
+Calibrated Gaia DR4 `EPOCH_ASTROMETRY` (`11/12` UCDs vs. `0/12` stars/NSS),
+multi-scale Legacy + Euclid VIS QA (**`10` Gold** + `1` Silver verified targets),
+and $D < 18\,\mathrm{Mpc}$ space-density constraint (`E017`–`E018`).
 :::
 
 ::::

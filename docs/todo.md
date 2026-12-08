@@ -27,14 +27,15 @@
 - [x] Build unified massive-galaxy halo catalog (`1,734` galaxies $\ge 0.1\,M_{*,\text{MW}}$ or $0.1\,L_{K_s,\text{MW}}$, $D \le 30\text{ Mpc}$, plus `754` massive groups) with Moster (2013) $R_{200}$ and 15/15 benchmark host verification (2026-12-07)
 - [x] Construct and validate HEALPix order-8 lonely-sky mask intersected with Legacy DR10.1 MOC (`14,850.2 deg²` primary, `13,503.7 deg²` strict $1.5\,R_{\mathrm{vir}}$), produce Mollweide & sensitivity maps, $G$-stratified Stage 4 forecast, and publish Stage 3 report (`E010`–`E012`) (2026-12-07)
 
-## Stage 4: Pilot-to-Footprint Lonely UCD Search
-- [ ] Run full L0–L4 pipeline on a 200–500 deg² high-latitude lonely-sky pilot patch; inspect all candidates
-- [ ] Refine any verified artifact filters (versioned as `v2` if changed)
-- [ ] Execute resumable, checkpointed search across full unmasked high-latitude Legacy Survey DR10.1 footprint
+## Stage 4: Pilot-to-Footprint Lonely UCD Search (Bright Tier + Euclid Pilot Done)
+- [x] Run full L0–L4 pipeline on `327.27 deg²` Euclid-South lonely-sky pilot (`1,805` Option D at $G \le 21.5$, `103` at $G \le 20.0$) and inspect cutouts (`E013`–`E014`) (2026-12-08)
+- [x] Calibrate Euclid DR1 `Option E_core` on `65` confirmed Fornax UCDs (`40/43` retention, `28.7×` pilot purity gain) and `selector_v2_compact` (`ls_shape_r <= 0.55"`) (`E015`) (2026-12-08)
+- [x] Execute resumable, checkpointed bright ($14.0 \le G_{\mathrm{v3.5}} \le 20.0$) search across full `14,850.2 deg²` lonely sky (`5,134` Option D $\to$ `3,031` L4 unvetoed; `14` Euclid `Option E_core` across `1,182.0 deg²`, `E016`) (2026-12-08)
+- [ ] *(Deferred pending PI review)* Execute full `14,850.2 deg²` faint-end ($20.0 < G \le 21.5$) sweep
 
-## Stage 5: Multi-Modal Verification & Publication Synthesis
-- [ ] Run automatic DESI DR1 / SDSS DR18 / NED / SIMBAD cross-checks on surviving candidates
-- [ ] Run Gaia DR4 DataLink `EPOCH_ASTROMETRY` scan-angle vs. linear-PM test on top candidates
-- [ ] Run Gaia DR4 `MEAN_SPECTRUM_XP` SED check on top candidates
-- [ ] Inspect multi-scale Legacy Survey DR10/DR11 (+ HST/Euclid/HSC where available) cutouts
-- [ ] Compute selection function $P_{\mathrm{det}}(M_V, R_e, D)$ and lonely-UCD space-density constraint
+## Stage 5: Multi-Modal Verification & Publication Synthesis (Bright Tier Done)
+- [x] Run automatic DESI DR1 / SIMBAD Harvard / SDSS DR18 / SGA-2020 / Euclid DR1 Layer L4 vetoes (`2,103 / 5,134` removed = `41.0%`) (2026-12-08)
+- [x] Calibrate and run Gaia DR4 DataLink `EPOCH_ASTROMETRY` scan-angle vs. linear-PM test (`11/12` UCDs static vs. `0/12` stars/NSS; `34/45` bright candidates rejected) (`E017`) (2026-12-08)
+- [x] Inspect multi-scale Legacy Survey DR10 (`24"` + `120"`) and Euclid DR1 VIS cutouts for all `10` Gold + `1` Silver verified bright candidates (`E017`) (2026-12-08)
+- [x] Compute $D < 18\,\mathrm{Mpc}$ bright effective volume and Garwood 95% Poisson lonely-UCD space-density constraint (`E018`) (2026-12-08)
+- [ ] *(Next phase)* Spectroscopic follow-up of `10` Gold Euclid-verified lonely-UCD targets (and optional DR4 `EPOCH_ASTROMETRY` / `MEAN_SPECTRUM_XP` expansion on non-Euclid `v2_compact` survivors)
