@@ -1,0 +1,109 @@
+% Pipeline overview of bubbletea_dr4: from Gaia DR4 and Legacy DR10.1 catalogs to verified lonely UCDs.
+% One message: How Gaia DR4, Legacy DR10.1 + unWISE, and the local-volume isolation mask combine to
+% select and verify lonely UCD candidates within D < 18 Mpc.
+\documentclass[border=6pt]{standalone}
+\input{flowchart_style}
+\begin{document}
+\begin{tikzpicture}[node distance=5.5mm]
+  \tikzset{main/.style={process, text width=6.9cm, minimum height=11.5mm},
+           side/.style={text width=5.2cm, minimum height=9.5mm}}
+
+  % Main pipeline chain (top to bottom)
+  \node[input, text width=6.9cm, minimum height=11.5mm] (gaia_raw)
+    {\textbf{Gaia DR4 sky catalogs}\\
+     LSDB HATS \texttt{gaia\_dr4} ($2.00\times 10^9$ rows) and\\
+     ESA TAP (\texttt{all\_source}, \texttt{spurious\_signal}, NSS)};
+
+  \node[main, below=of gaia_raw] (calibrate)
+    {\textbf{DR4 photometric and motion calibration}\\
+     Apply v3.5 zero points, parallax bias,\\
+     2D proper-motion $S_\mu$, and locus $\Delta E^*$};
+
+  \node[main, below=of calibrate] (select)
+    {\textbf{First-principles selector (\texttt{selector\_v1})}\\
+     Apply Gaia DR4 extension, zero-loss NSS\\
+     veto, and Legacy DR10.1 + unWISE cuts};
+
+  \node[main, below=of select] (isolate)
+    {\textbf{Local-volume isolation mask (Stage 3)}\\
+     Apply nested HEALPix order-8 mask:\\
+     $14{,}850\,\mathrm{deg}^2$ lonely sky in Legacy DR10.1};
+
+  \node[main, below=of isolate] (verify)
+    {\textbf{Multi-modal verification (Stages 4--5)}\\
+     Run DESI/SDSS/NED vetoes, DR4 \texttt{XP} SED,\\
+     \texttt{EPOCH\_ASTROMETRY} test, and cutouts};
+
+  \node[output, text width=6.9cm, minimum height=11.5mm, below=of verify] (catalog)
+    {\textbf{Verified lonely UCD catalog}\\
+     Ranked candidates and space-density\\
+     constraint for $D < 18\,\mathrm{Mpc}$};
+
+  \foreach \a/\b in {gaia_raw/calibrate, calibrate/select, select/isolate, isolate/verify, verify/catalog}
+    \draw[flow] (\a) -- (\b);
+
+  \foreach \n/\s in {1/calibrate, 2/select, 3/isolate, 4/verify}
+    \node[stepnumber] at (\s.north west) {\n};
+
+  % Inputs entering on the left at the exact step that consumes them
+  \node[input, side, left=14mm of calibrate] (locus_in)
+    {\textbf{DR4 calibration stars}\\
+     49,990 clean stars at $|b| > 30^\circ$\\
+     (\texttt{s01\_v1.yaml})};
+
+  \node[input, side, left=14mm of select] (legacy_in)
+    {\textbf{Legacy DR10.1 + unWISE}\\
+     Optical $g,r,z$, forced $W1,W2$,\\
+     and Tractor \texttt{SHAPE\_R} (60.7\% sky)};
+
+  \node[input, side, left=14mm of isolate] (gal_in)
+    {\textbf{Local-volume galaxy census}\\
+     1,734 massive galaxies ($\ge 0.1\,\mathrm{MW}$)\\
+     and 754 groups ($D \le 30\,\mathrm{Mpc}$)};
+
+  \node[input, side, left=14mm of verify] (spec_in)
+    {\textbf{Archival spectroscopy}\\
+     DESI DR1, SDSS DR18,\\
+     NED, and SIMBAD records};
+
+  \draw[flow] (locus_in) -- (calibrate);
+  \draw[flow] (legacy_in) -- (select);
+  \draw[flow] (gal_in) -- (isolate);
+  \draw[flow] (spec_in) -- (verify);
+
+  % Independent checks (purple dashed) and selection/uncertainty model (orange) on the right
+  \node[check, side, right=14mm of calibrate] (bench_chk)
+    {\textbf{Check}: 285 unique DR4 UCDs\\
+     vs.\ 5,999 DESI/NSS controls\\
+     (0\% UCDs in DR4 NSS)};
+
+  \node[check, side, right=14mm of select] (host_chk)
+    {\textbf{Check}: 3-host positive controls.\\
+     Cen A ($+14.4\sigma$), M104 ($+10.5\sigma$),\\
+     and M60 ($+7.8\sigma$)};
+
+  \node[check, side, right=14mm of isolate] (mask_chk)
+    {\textbf{Check}: 15 of 15 benchmark\\
+     massive hosts masked;\\
+     Legacy MOC agrees to 0.02\%};
+
+  \node[errorpart, side, right=14mm of catalog] (selfunc)
+    {\textbf{Selection and error model}\\
+     Stratified recall $P_{\mathrm{det}}(G,\theta_e,R_e)$\\
+     and Poisson area uncertainties};
+
+  \draw[checkflow] (bench_chk) -- (calibrate);
+  \draw[checkflow] (host_chk) -- (select);
+  \draw[checkflow] (mask_chk) -- (isolate);
+  \draw[errorflow] (selfunc) -- (catalog);
+
+  % Legend naming every role used above
+  \matrix[below=7mm of catalog, column sep=3mm, nodes={font=\footnotesize}] {
+    \node[input, swatch] {}; & \node {Input}; &
+    \node[process, swatch] {}; & \node {Processing}; &
+    \node[errorpart, swatch] {}; & \node {Error model}; &
+    \node[output, swatch] {}; & \node {Result}; &
+    \node[check, swatch] {}; & \node {Independent check}; \\
+  };
+\end{tikzpicture}
+\end{document}

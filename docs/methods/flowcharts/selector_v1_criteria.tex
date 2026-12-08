@@ -1,0 +1,103 @@
+% Algorithm flowchart of frozen first-principles selector_v1 (Option D, with Gaia-only Option C branch).
+% One message: Exact step-by-step physical selection thresholds of selector_v1 and their verified
+% recall and contaminant-rejection performance.
+\documentclass[border=6pt]{standalone}
+\input{flowchart_style}
+\begin{document}
+\begin{tikzpicture}[node distance=5.2mm]
+  \tikzset{algostep/.style={process, text width=9.2cm, minimum height=11mm},
+           side/.style={text width=4.9cm, minimum height=9.5mm}}
+
+  % Input source
+  \node[input, text width=9.2cm, minimum height=11mm] (src)
+    {\textbf{Gaia DR4 source with derived features}\\
+     Photometry (v3.5), astrometry, SEAPipe,\\
+     \texttt{spurious\_signal}, and Legacy DR10.1 + unWISE};
+
+  % Numbered physical selection layers (headings on line 1, capitalized descriptions below)
+  \node[algostep, below=of src] (l0)
+    {\textbf{Photometric domain (L0)}\\
+     Keep $14.0 \le G_{\mathrm{v3.5}} \le 21.5$, reliable $G$ photometry,\\
+     and $0.40 \le (G_{\mathrm{BP}} - G_{\mathrm{RP}})_{\mathrm{v3.5}} \le 2.00$};
+
+  \node[algostep, below=of l0] (l1)
+    {\textbf{Gaia DR4 extension (L1)}\\
+     Require $(z_R \ge 3.0 \text{ or } \epsilon_R \ge 2.0\,\mathrm{mas})$\\
+     and calibrated aperture excess $0.30 \le \Delta E^* \le 15.0$};
+
+  \node[algostep, below=of l1] (l2)
+    {\textbf{Non-NSS and zero motion (L2)}\\
+     Reject DR4 NSS (\texttt{is\_nss\_any}); require\\
+     $S_{\mathrm{astro}} \le 5.0$ for 6p sources (retain 2p sources)};
+
+  \node[algostep, below=of l2] (sea)
+    {\textbf{Null-safe SEAPipe corridor (L1b)}\\
+     Require $1.65 \le \texttt{sea\_power\_ratio} \le 2.85$\\
+     whenever \texttt{sea\_power\_ratio} is finite (else pass)};
+
+  \node[algostep, below=of sea] (l3ab)
+    {\textbf{Legacy DR10.1 morphology and SSP colors (L3a/b)}\\
+     Match $\le 1.5''$, clean \texttt{MASKBITS} ($\&\,254 = 0$), \texttt{SHAPE\_R} $\le 0.80''$,\\
+     $0.35 \le (g-r)_0 \le 0.90$, and $0.60 \le (g-z)_0 \le 1.55$};
+
+  \node[algostep, below=of l3ab] (l3c)
+    {\textbf{unWISE mid-IR AGN and galaxy veto (L3c)}\\
+     Require $(z - W1)_0 \le -0.15$ when finite; if $W2\ \mathrm{S/N} \ge 5$\\
+     and $(z-W1)_0 > -0.50$, require $(W1 - W2)_{\mathrm{Vega}} \le 0.50$};
+
+  % Final Option D result
+  \node[output, text width=9.2cm, minimum height=11.5mm, below=of l3c] (optd)
+    {\textbf{Frozen \texttt{selector\_v1} (Option D) candidate}\\
+     74.1\% Legacy UCD recall (80.3\% at $G \le 21.5$);\\
+     0\% NSS, 0\% QSOs, and 98.1\% compact-galaxy rejection};
+
+  \foreach \a/\b in {src/l0, l0/l1, l1/l2, l2/sea, sea/l3ab, l3ab/l3c, l3c/optd}
+    \draw[flow] (\a) -- (\b);
+
+  \foreach \n/\s in {1/l0, 2/l1, 3/l2, 4/sea, 5/l3ab, 6/l3c}
+    \node[stepnumber] at (\s.north west) {\n};
+
+  % Inputs entering from the left
+  \node[input, side, left=13mm of l1] (locus)
+    {\textbf{DR4 stellar locus}\\
+     Empirical median and $\sigma_{\mathrm{MAD}}$\\
+     from 49,990 clean stars};
+
+  \node[input, side, left=13mm of l3ab] (tractor)
+    {\textbf{Legacy DR10.1 Tractor}\\
+     Extinction-corrected fluxes,\\
+     \texttt{SHAPE\_R}, and \texttt{MASKBITS}};
+
+  \draw[flow] (locus) -- (l1);
+  \draw[flow] (tractor) -- (l3ab);
+
+  % Right column: checks and Gaia-only Option C branch
+  \node[check, side, right=20mm of l2] (chk_nss)
+    {\textbf{Check}: zero-loss binary veto.\\
+     0 of 285 UCDs flagged;\\
+     99.7\% of DR4 NSS rejected};
+
+  \node[output, side, right=20mm of sea] (optc)
+    {\textbf{Gaia-only Option C branch}\\
+     Add $|\texttt{phot\_g\_corr\_exf}| \le 0.85$\\
+     and $|\texttt{phot\_g\_corr\_ipd}| \le 0.90$\\
+     (76.5\% UCD recall)};
+
+  \node[check, side, right=20mm of l3c] (chk_bg)
+    {\textbf{Check}: isolated outer sky.\\
+     $10.7\text{--}12.4\,\mathrm{deg}^{-2}$ at $G \le 21.5$;\\
+     $0.43\,\mathrm{deg}^{-2}$ at $G \le 20.0$};
+
+  \draw[checkflow] (chk_nss) -- (l2);
+  \draw[flow] (sea.east) -- node[note, above, pos=0.50] {No Legacy} (optc.west);
+  \draw[checkflow] (chk_bg) -- (l3c);
+
+  % Legend naming every role used above
+  \matrix[below=6.5mm of optd, column sep=3.5mm, nodes={font=\footnotesize}] {
+    \node[input, swatch] {}; & \node {Input}; &
+    \node[process, swatch] {}; & \node {Selection step}; &
+    \node[output, swatch] {}; & \node {Output}; &
+    \node[check, swatch] {}; & \node {Independent check}; \\
+  };
+\end{tikzpicture}
+\end{document}

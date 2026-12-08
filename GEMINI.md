@@ -52,10 +52,19 @@ massive galaxy halos.
   - Record the adopted `note-style` version, publisher stack, and
     project-specific decisions in `docs/SPEC.md`. Preserve source provenance,
     stable document identifiers, and working links.
-  - In summary and evidence tables, keep tables compact and readable: never
-    dump long raw file paths into cells; render short clickable `.record_badge`
-    links (`<a class="record_badge" href="../records/..." title="records/...">short.csv</a>`)
-    with hover tooltips exposing the full relative path.
+  - In summary and evidence pages, **never place multi-sentence prose inside
+    narrow multi-column Markdown tables**: reserve tables strictly for compact
+    numeric comparisons or short key–value rows. Present prose-rich records
+    (such as the Evidence & Claims Ledger `E000`+, layered selection specs, and
+    the 7-mode integrity checklist) as structured full-width `.claim_card`
+    boxes with a crisp header strip, full-width body, and provenance footer
+    carrying short clickable `.record_badge` links
+    (`<a class="record_badge" href="../records/..." title="records/...">short.csv</a>`).
+  - **Methods & pipeline flowcharts**: Illustrate multi-stage workflows and
+    frozen selection criteria in `docs/methods/` with publication-grade TikZ
+    flowcharts following the `tikz-flowcharts` skill standard (`flowchart_style.tex`,
+    Okabe–Ito role colors, sentence-case text, hand-broken lines, bottom legend,
+    compiled to 300 dpi PNG and inspected at full size).
   - **Card grid readability & honest link styling**: Lay out `sphinx-design`
     summary and overview card grids as at most 2 columns (`::::{grid} 1 1 2 2`,
     `:gutter: 3`). Reserve link color and hover underline strictly for

@@ -260,14 +260,111 @@ Rather than fitting an opaque classifier on a tiny, biased literature sample,
 we construct an explicit, physics-driven **layered funnel** where every layer
 has a clear physical meaning and tunable operating envelope:
 
-| Layer | Physical Question | Primary Observables (DR4 + Legacy/WISE) |
-|---|---|---|
-| **L0: Sky & Brightness Domain** | In clean extragalactic sky and bright enough for high-confidence DR4 extension? | Legacy DR10.1 footprint; $\lvert b \rvert > b_{\min}$ (default $25^\circ$, benchmarked); outside LMC/SMC/MW-GCs/Local-Group dwarfs; $14.5 \le G \le 20.5$ (pilot core $G \le 20.0$). |
-| **L1: Marginally Extended in Gaia DR4** | Inconsistent with a single Gaia PSF (180 mas) in at least two independent hardware channels? | Elevated `astrometric_gof_al` ($z_R$) + `astrometric_excess_noise` ($\epsilon_R$); elevated `ipd_frac_high_gof` and/or `sea_env_flag IN (2, 3)` and/or calibrated flux excess $\Delta E^*(G_{BP}-G_{RP}, G) > \Delta E_{\min}(G)$; while excluding obvious blends/doubles (`blended`, high `ipd_frac_multi_peak`, high `ipd_frac_odd_win`, duplicate pairs $< 0.12''$). |
-| **L2: Non-Star, Non-Binary, Non-QSO in Gaia DR4** | Inconsistent with a Galactic star, binary, or active QSO? | Not in DR4 NSS tables (`nss_*`); astrometry consistent with zero motion **after accounting for extended-source spurious astrometry** (joint test in $(\varpi/\sigma_\varpi, S_\mu, z_R)$ rather than a blind $3\sigma$ veto); not in `vari_agn`; check `spurious_signal` (`phot_g_corr_ipd`: scan-angle-locked variability favors static extension over intrinsic AGN variability!). |
-| **L3: Compact Passive Local-Volume SED in Legacy DR10.1 + unWISE** | Consistent with an old, compact ($R_e \sim 10$–$100$ pc), $D < 18$ Mpc stellar system rather than a $z > 0.05$ galaxy, QSO, or M dwarf? | Compact Tractor fit (`TYPE` in `{PSF, REX, DEV, SER}` with `SHAPE_R` $< r_{\max}$, low `FRACFLUX`, clean `MASKBITS`); old-population optical colors ($g-r, r-z, g-z$); non-AGN WISE $W1-W2$; local-$z$ locus in $(g-z)$ vs. $(z-W1)$ and $(r-z)$ vs. $(z-W1)$. |
-| **L4: Spectroscopic & Archival Veto** | Already known to be a $z > 0.01$ galaxy, QSO, or Galactic star? | Cross-match DESI DR1, SDSS DR18, NED, SIMBAD. |
-| **L5: Deep DR4 DataLink & Cutout Verification** | Does the object survive epoch-level physics and visual scrutiny? | **DR4 `EPOCH_ASTROMETRY` scan-angle vs. linear-PM test**; **DR4 `MEAN_SPECTRUM_XP`** stellar-population SED check; multi-scale Legacy DR10/DR11 (+ HST/Euclid/HSC if available) cutout & curve-of-growth audit. |
+<div class="claim_list">
+
+<div class="claim_card">
+<div class="claim_header">
+  <div class="claim_title_group">
+    <span class="claim_id">L0</span>
+    <span class="claim_title">Sky &amp; Brightness Domain</span>
+  </div>
+  <span class="claim_status">Domain gate</span>
+</div>
+<div class="claim_body">
+
+**Physical question:** Is the source in clean extragalactic sky and bright enough for high-confidence Gaia DR4 extension?
+
+**Primary observables:** Legacy DR10.1 footprint; $\lvert b \rvert > b_{\min}$ (default $25^\circ$, benchmarked); outside LMC/SMC/MW-GCs/Local-Group dwarfs; $14.0 \le G_{\mathrm{v3.5}} \le 21.5$ (bright lonely tier $G \le 20.0$), reliable $G$ photometry, and $0.40 \le (G_{\mathrm{BP}} - G_{\mathrm{RP}})_{\mathrm{v3.5}} \le 2.00$.
+
+</div>
+</div>
+
+<div class="claim_card">
+<div class="claim_header">
+  <div class="claim_title_group">
+    <span class="claim_id">L1</span>
+    <span class="claim_title">Marginally Extended in Gaia DR4</span>
+  </div>
+  <span class="claim_status">Hardware physics</span>
+</div>
+<div class="claim_body">
+
+**Physical question:** Is the source inconsistent with a single Gaia PSF ($180\,\mathrm{mas}$) across independent hardware channels without being a large resolved galaxy?
+
+**Primary observables:** Elevated `astrometric_gof_al` ($z_R \ge 3.0$) or `astrometric_excess_noise` ($\epsilon_R \ge 2.0\,\mathrm{mas}$); calibrated BP/RP-vs-$G$ flux-excess corridor $0.30 \le \Delta E^*(G_{\mathrm{BP}}-G_{\mathrm{RP}}) \le 15.0$; null-safe DR4 SEAPipe corridor $1.65 \le \texttt{sea\_power\_ratio} \le 2.85$; and (in Gaia-only Option C) scan-angle ceiling $\lvert \texttt{phot\_g\_corr\_exf} \rvert \le 0.85$.
+
+</div>
+</div>
+
+<div class="claim_card">
+<div class="claim_header">
+  <div class="claim_title_group">
+    <span class="claim_id">L2</span>
+    <span class="claim_title">Non-Star, Non-Binary, Non-QSO in Gaia DR4</span>
+  </div>
+  <span class="claim_status">Astrometric veto</span>
+</div>
+<div class="claim_body">
+
+**Physical question:** Is the source inconsistent with a Galactic star, unresolved binary, or active QSO?
+
+**Primary observables:** Zero-loss DR4 Non-Single Star veto (`is_nss_any == False`); covariance-aware zero-motion consistency $S_{\mathrm{astro}} \le 5.0$ for six-parameter sources (retaining 2p sources to eliminate DR3's missingness bias); and variability/AGN diagnostics (`vari_agn`, `spurious_signal`).
+
+</div>
+</div>
+
+<div class="claim_card">
+<div class="claim_header">
+  <div class="claim_title_group">
+    <span class="claim_id">L3</span>
+    <span class="claim_title">Compact Passive Local-Volume SED in Legacy DR10.1 + unWISE</span>
+  </div>
+  <span class="claim_status">Optical–IR gate</span>
+</div>
+<div class="claim_body">
+
+**Physical question:** Is the source consistent with an old, compact ($R_e \sim 10\text{--}100\,\mathrm{pc}$), $D < 18\,\mathrm{Mpc}$ stellar system rather than a $z > 0.01$ galaxy, QSO, or M dwarf?
+
+**Primary observables:** Legacy DR10.1 match ($\le 1.5''$), clean non-saturated `MASKBITS` (`& 254 == 0`, preserving host-galaxy bit 12), compact Tractor fit (`SHAPE_R <= 0.80"`), old-population optical colors ($0.35 \le (g-r)_0 \le 0.90$, $0.60 \le (g-z)_0 \le 1.55$), mid-IR $(z - W1)_0 \le -0.15\,\mathrm{AB}$, and $(W1 - W2)_{\mathrm{Vega}} \le 0.50$ conditioned on `W2` $\mathrm{S/N} \ge 5$ and $(z - W1)_0 > -0.50$.
+
+</div>
+</div>
+
+<div class="claim_card">
+<div class="claim_header">
+  <div class="claim_title_group">
+    <span class="claim_id">L4</span>
+    <span class="claim_title">Spectroscopic &amp; Archival Veto</span>
+  </div>
+  <span class="claim_status">Stage 4–5</span>
+</div>
+<div class="claim_body">
+
+**Physical question:** Is the candidate already confirmed as a $z > 0.01$ background galaxy, QSO, or Galactic star?
+
+**Primary observables:** Automated cross-match against DESI DR1, SDSS DR18, NED, and SIMBAD (preserving DESI `SPECTYPE=STAR` objects with extragalactic $v > 250\,\mathrm{km\,s^{-1}}$ for manual inspection because Redrock can misclassify local GCs/UCDs as K stars).
+
+</div>
+</div>
+
+<div class="claim_card">
+<div class="claim_header">
+  <div class="claim_title_group">
+    <span class="claim_id">L5</span>
+    <span class="claim_title">Deep DR4 DataLink &amp; Cutout Verification</span>
+  </div>
+  <span class="claim_status">Stage 5</span>
+</div>
+<div class="claim_body">
+
+**Physical question:** Does the candidate survive epoch-level Gaia DR4 physics and multi-scale imaging inspection?
+
+**Primary observables:** DR4 `EPOCH_ASTROMETRY` scan-angle vs. linear-proper-motion test; DR4 `MEAN_SPECTRUM_XP` stellar-population SED check; and multi-scale Legacy DR10/DR11 (+ HST/Euclid/HSC where available) cutout and curve-of-growth audit.
+
+</div>
+</div>
+
+</div>
 
 ### 4.3 Science Case 1 ("Lonely" UCDs) — Isolation & Sky Mask
 

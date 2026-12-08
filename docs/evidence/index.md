@@ -6,38 +6,356 @@ SHA-256 artifact (`~/data/gaia/storage/manifests/provenance.csv`), locked YAML
 run config, and integrity stress-test status. Hover over any record badge to
 view its full repository path, or click to inspect the CSV.
 
+---
+
 ## Stage 0 — Infrastructure & Live DR4 Access Baseline
 
-| Claim ID | Quantitative finding | Record | Config & script | Status |
-| --- | --- | --- | --- | --- |
-| `E000` | Live 2026-12-07 backend verification confirms LSDB HATS `gaia_dr4` (2.00B rows, 123 cols), `gaia_dr4_all_source` (2.79B pre-merged rows, 230 cols incl. `sea_env_flag`), and `legacysurvey_dr10.1` (2.83B rows, 60.7% sky, 227 cols incl. forced unWISE), plus authenticated ESA DR4 TAP (`HTTP 200`); M60-UCD1 (`3927659910436411136`, $G = 18.15$) measures `astrometric_gof_al = 27.62`, `astrometric_excess_noise = 2.25 mas`, and `ipd_frac_high_gof = 0` | <a class="record_badge" href="../records/s00_setup/stage0_backend_smoke_check.csv" title="records/s00_setup/stage0_backend_smoke_check.csv">stage0_smoke.csv</a> | `scripts/core/smoke_test_access.py` | Verified |
+<div class="claim_list">
+
+<div class="claim_card">
+<div class="claim_header">
+  <div class="claim_title_group">
+    <span class="claim_id">E000</span>
+    <span class="claim_title">Live Gaia DR4 &amp; Legacy Survey DR10.1 backend baseline</span>
+  </div>
+  <span class="claim_status">Verified</span>
+</div>
+<div class="claim_body">
+
+Live 2026-12-07 backend verification confirms LSDB HATS `gaia_dr4` (2.00B rows,
+123 cols), `gaia_dr4_all_source` (2.79B pre-merged rows, 230 cols including
+`sea_env_flag`), and `legacysurvey_dr10.1` (2.83B rows, 60.7% sky, 227 cols
+including forced unWISE), plus authenticated ESA DR4 TAP (`HTTP 200`).
+Benchmark target M60-UCD1 (`3927659910436411136`, $G = 18.15$) measures
+`astrometric_gof_al = 27.62`, `astrometric_excess_noise = 2.25 mas`, and
+`ipd_frac_high_gof = 0`.
+
+</div>
+<div class="claim_meta">
+  <span class="claim_meta_item"><span class="claim_meta_label">Record</span> <a class="record_badge" href="../records/s00_setup/stage0_backend_smoke_check.csv" title="records/s00_setup/stage0_backend_smoke_check.csv">stage0_smoke.csv</a></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Script</span> <code>scripts/core/smoke_test_access.py</code></span>
+</div>
+</div>
+
+</div>
+
+---
 
 ## Stage 1 — Gaia DR4 + Legacy DR10.1 Reference Benchmark
 
-| Claim ID | Quantitative finding | Record | Config & script | Status |
-| --- | --- | --- | --- | --- |
-| `E001` | Strict spectroscopic label hygiene yields 663 clean confirmed UCDs (4 BT-038 promoted; 13 Voggel candidates, 258 Voggel stars/rejects, and 4 Gaia conflicts removed), matching 346 Gaia DR4 rows / 291 unique `source_id`s / **285 unique high-precision DR4 UCDs** ($\le 1.0''$; 54 duplicate Virgo pairs removed) with 88.4% six-parameter astrometry | <a class="record_badge" href="../records/s01_benchmark/s01_confirmed_ucd_dr4_summary.csv" title="records/s01_benchmark/s01_confirmed_ucd_dr4_summary.csv">s01_ucd_summary.csv</a> | `s01_v1.yaml` / `build_confirmed_ucd_dr4.py` | Verified |
-| `E002` | Empirical Gaia DR4 stellar photometric flux-excess locus calibrated across 49,990 clean $\lvert b \rvert > 30^\circ$ stars spans median $(F_{\mathrm{BP}} + F_{\mathrm{RP}}) / F_G = 1.188$ to $1.673$ (cubic RMS `0.0125`); confirmed UCDs sit at median $\Delta E^* = +1.624$ ($+82.83\sigma$), cleanly above stars ($-0.0003$), NSS ($+0.0002$), and QSOs ($+0.060$) and below compact $z > 0.01$ galaxies ($+7.283$) | <a class="record_badge" href="../records/s01_benchmark/s01_dr4_stellar_flux_excess_locus.csv" title="records/s01_benchmark/s01_dr4_stellar_flux_excess_locus.csv">s01_locus.csv</a> | `s01_v1.yaml` / `build_controls_and_locus.py` | Verified |
-| `E003` | Gaia DR4 Non-Single Star (`is_nss_any`) flags **0 / 285 (0.0%)** unique confirmed UCDs while flagging 99.7% of the DR4 NSS cohort and 2.5% of DESI stars — providing a zero-loss binary-star veto | <a class="record_badge" href="../records/s01_benchmark/s01_cohort_feature_summary.csv" title="records/s01_benchmark/s01_cohort_feature_summary.csv">s01_cohorts.csv</a> | `s01_v1.yaml` / `build_controls_and_locus.py` | Verified |
-| `E004` | New Gaia DR4 SEAPipe `sea_power_ratio` achieves single-feature ROC AUC **0.9887** (vs. DESI stars), **0.9944** (vs. DR4 NSS), **0.9632** (vs. DESI QSOs), and **0.7911** (lower than compact $z>0.01$ galaxies; 65.3% UCD coverage), while DR4 `spurious_signal.phot_g_corr_exf` separates UCDs from compact galaxies with AUC **0.8120** (90.9% UCD coverage) | <a class="record_badge" href="../records/s01_benchmark/s01_dr4_feature_separation.csv" title="records/s01_benchmark/s01_dr4_feature_separation.csv">s01_feature_auc.csv</a> | `s01_v1.yaml` / `analyze_s01_dr4_physics.py` | Verified |
-| `E005` | Legacy Survey DR10.1 + forced unWISE $(z - W1)_0$ separates confirmed UCDs (median $-0.906$) from DESI QSOs (AUC **0.9845**) and compact $z>0.01$ galaxies (AUC **0.9445**), while $(g - z)_0$ achieves AUC **0.8979** against compact galaxies; `ipd_frac_high_gof > 0` triggers only 25.1% of UCDs and must not be a hard cut | <a class="record_badge" href="../records/s01_benchmark/s01_dr4_feature_separation.csv" title="records/s01_benchmark/s01_dr4_feature_separation.csv">s01_feature_auc.csv</a> | `s01_v1.yaml` / `analyze_s01_dr4_physics.py` | Verified |
+<div class="claim_list">
+
+<div class="claim_card">
+<div class="claim_header">
+  <div class="claim_title_group">
+    <span class="claim_id">E001</span>
+    <span class="claim_title">Strictly confirmed spectroscopic UCD sample migrated to Gaia DR4</span>
+  </div>
+  <span class="claim_status">Verified</span>
+</div>
+<div class="claim_body">
+
+Strict spectroscopic label hygiene yields **663 clean confirmed UCDs** (4 BT-038
+promoted; 13 unconfirmed Voggel candidates, 258 Voggel stars/rejects, and 4 Gaia
+conflicts removed), matching 346 Gaia DR4 rows / 291 unique `source_id`s /
+**285 unique high-precision DR4 UCDs** ($\le 1.0''$; 54 duplicate Virgo pairs
+removed) with **88.4% six-parameter astrometry**.
+
+</div>
+<div class="claim_meta">
+  <span class="claim_meta_item"><span class="claim_meta_label">Record</span> <a class="record_badge" href="../records/s01_benchmark/s01_confirmed_ucd_dr4_summary.csv" title="records/s01_benchmark/s01_confirmed_ucd_dr4_summary.csv">s01_ucd_summary.csv</a></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Config</span> <code>s01_v1.yaml</code></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Script</span> <code>build_confirmed_ucd_dr4.py</code></span>
+</div>
+</div>
+
+<div class="claim_card">
+<div class="claim_header">
+  <div class="claim_title_group">
+    <span class="claim_id">E002</span>
+    <span class="claim_title">Empirical Gaia DR4 stellar photometric flux-excess locus</span>
+  </div>
+  <span class="claim_status">Verified</span>
+</div>
+<div class="claim_body">
+
+Calibrated across **49,990 clean high-latitude stars** ($\lvert b \rvert > 30^\circ$),
+the Gaia DR4 stellar locus spans median $(F_{\mathrm{BP}} + F_{\mathrm{RP}}) / F_G = 1.188$
+to $1.673$ (cubic-fit RMS `0.0125`). Confirmed UCDs sit at median
+$\Delta E^* = +1.624$ ($+82.83\sigma$), cleanly above DESI stars ($-0.0003$),
+DR4 NSS ($+0.0002$), and DESI QSOs ($+0.060$), and well below compact
+$z > 0.01$ galaxies ($+7.283$).
+
+</div>
+<div class="claim_meta">
+  <span class="claim_meta_item"><span class="claim_meta_label">Record</span> <a class="record_badge" href="../records/s01_benchmark/s01_dr4_stellar_flux_excess_locus.csv" title="records/s01_benchmark/s01_dr4_stellar_flux_excess_locus.csv">s01_locus.csv</a></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Config</span> <code>s01_v1.yaml</code></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Script</span> <code>build_controls_and_locus.py</code></span>
+</div>
+</div>
+
+<div class="claim_card">
+<div class="claim_header">
+  <div class="claim_title_group">
+    <span class="claim_id">E003</span>
+    <span class="claim_title">Zero-loss binary-star veto from Gaia DR4 Non-Single Stars (NSS)</span>
+  </div>
+  <span class="claim_status">Verified</span>
+</div>
+<div class="claim_body">
+
+Gaia DR4 Non-Single Star membership (`is_nss_any`) flags **0 / 285 (0.0%)**
+unique confirmed UCDs while flagging **99.7%** of the DR4 NSS control cohort
+(`two_body_orbit`, `acceleration_astro`, and `resolved_pair`) and **2.5%** of
+DESI stars — providing a zero-loss binary-star veto.
+
+</div>
+<div class="claim_meta">
+  <span class="claim_meta_item"><span class="claim_meta_label">Record</span> <a class="record_badge" href="../records/s01_benchmark/s01_cohort_feature_summary.csv" title="records/s01_benchmark/s01_cohort_feature_summary.csv">s01_cohorts.csv</a></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Config</span> <code>s01_v1.yaml</code></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Script</span> <code>build_controls_and_locus.py</code></span>
+</div>
+</div>
+
+<div class="claim_card">
+<div class="claim_header">
+  <div class="claim_title_group">
+    <span class="claim_id">E004</span>
+    <span class="claim_title">New Gaia DR4 SEAPipe and scan-angle (<code>spurious_signal</code>) diagnostics</span>
+  </div>
+  <span class="claim_status">Verified</span>
+</div>
+<div class="claim_body">
+
+New Gaia DR4 SEAPipe `sea_power_ratio` achieves single-feature ROC AUC
+**0.9887** vs. DESI stars, **0.9944** vs. DR4 NSS, **0.9632** vs. DESI QSOs,
+and **0.7911** (lower than compact $z > 0.01$ galaxies; 65.3% UCD coverage).
+Independently, DR4 `spurious_signal.phot_g_corr_exf` separates UCDs from
+compact background galaxies with AUC **0.8120** (90.9% UCD coverage).
+
+</div>
+<div class="claim_meta">
+  <span class="claim_meta_item"><span class="claim_meta_label">Record</span> <a class="record_badge" href="../records/s01_benchmark/s01_dr4_feature_separation.csv" title="records/s01_benchmark/s01_dr4_feature_separation.csv">s01_feature_auc.csv</a></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Config</span> <code>s01_v1.yaml</code></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Script</span> <code>analyze_s01_dr4_physics.py</code></span>
+</div>
+</div>
+
+<div class="claim_card">
+<div class="claim_header">
+  <div class="claim_title_group">
+    <span class="claim_id">E005</span>
+    <span class="claim_title">Legacy DR10.1 + unWISE optical–NIR separation &amp; IPD pitfall</span>
+  </div>
+  <span class="claim_status">Verified</span>
+</div>
+<div class="claim_body">
+
+Legacy Survey DR10.1 + forced unWISE $(z - W1)_0$ separates confirmed UCDs
+(median $-0.906$) from DESI QSOs (AUC **0.9845**) and compact $z > 0.01$
+galaxies (AUC **0.9445**), while $(g - z)_0$ achieves AUC **0.8979** against
+compact galaxies. By contrast, `ipd_frac_high_gof > 0` triggers only 25.1% of
+confirmed UCDs (lower than DESI stars at 27.9%) and must not be used as a hard
+selection cut.
+
+</div>
+<div class="claim_meta">
+  <span class="claim_meta_item"><span class="claim_meta_label">Record</span> <a class="record_badge" href="../records/s01_benchmark/s01_dr4_feature_separation.csv" title="records/s01_benchmark/s01_dr4_feature_separation.csv">s01_feature_auc.csv</a></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Config</span> <code>s01_v1.yaml</code></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Script</span> <code>analyze_s01_dr4_physics.py</code></span>
+</div>
+</div>
+
+</div>
+
+---
 
 ## Stage 2 — First-Principles Selector & Live Host Positive Controls
 
-| Claim ID | Quantitative finding | Record | Config & script | Status |
-| --- | --- | --- | --- | --- |
-| `E006` | Frozen first-principles `selector_v1` (`Option D`) achieves **70.2% overall recall** (`200 / 285`; **74.1%** within Legacy DR10.1 coverage) while rejecting **100.00% of DR4 NSS** (`0 / 1,499`), **100.00% of DESI QSOs** (`0 / 1,500`), **98.06% of compact $z>0.01$ galaxies** (`26 / 1,341`), and **99.73% of DESI stars** (`4 / 1,500`, of which 3 are real M64 halo clusters/UCDs misclassified as K stars by Redrock) | <a class="record_badge" href="../records/s02_selector/s02_ablation_summary.csv" title="records/s02_selector/s02_ablation_summary.csv">s02_ablation.csv</a> | `selector_v1.yaml` / `run_ablation_benchmark.py` | Verified |
-| `E007` | Hard-requiring `sea_env_flag in {2,3}` (`Option B*`) drops UCD recall from 79.6% to 49.1%, while adding `phot_g_corr_exf <= 0.85` (`Option C`) clips large-$\theta_e > 0.35''$ UCDs (0% vs. 67% in `Option D`) and bright Cen A UCDs; keeping `phot_g_corr_exf` Gaia-only and conditioning `W1-W2` on $(z-W1)_0 > -0.50$ preserves both nearby bright UCDs and >98% galaxy rejection | <a class="record_badge" href="../records/s02_selector/s02_recall_stratified.csv" title="records/s02_selector/s02_recall_stratified.csv">s02_recall_strat.csv</a> | `selector_v1.yaml` / `run_ablation_benchmark.py` | Verified |
-| `E008` | Live Gaia DR4 + Legacy DR10.1 positive-control stress tests yield significant Option D radial excesses on **Centaurus A** ($3.8\,\mathrm{Mpc}$: $+253.2$, **$+14.4\sigma$**, 9/9 Legacy-covered known UCDs recovered), **Sombrero / M104** ($9.6\,\mathrm{Mpc}$: $+129.1$, **$+10.5\sigma$**), and **M60** ($16.7\,\mathrm{Mpc}$: $+98.2$, **$+7.8\sigma$**, 4/6 known UCDs), beating Option A in S/N on all three hosts | <a class="record_badge" href="../records/s02_selector/s02_host_controls_summary.csv" title="records/s02_selector/s02_host_controls_summary.csv">s02_host_controls.csv</a> | `selector_v1.yaml` / `run_host_positive_controls.py` | Verified |
-| `E009` | Option D slashes isolated outer-ring candidate density by 16–22× relative to Option A (`201–234 deg^-2` $\to$ **`10.7–12.4 deg^-2`** around M104 and Cen A), whereas M60's Virgo outer ring stays elevated at `97.1 deg^-2` due to intracluster GCs/UCDs — empirically validating cluster masking in Stage 3 and establishing the Stage 4 sky-density forecast | <a class="record_badge" href="../records/s02_selector/s02_host_radial_profiles.csv" title="records/s02_selector/s02_host_radial_profiles.csv">s02_radial_profiles.csv</a> | `selector_v1.yaml` / `run_host_positive_controls.py` | Verified |
+<div class="claim_list">
+
+<div class="claim_card">
+<div class="claim_header">
+  <div class="claim_title_group">
+    <span class="claim_id">E006</span>
+    <span class="claim_title">Frozen first-principles <code>selector_v1</code> (<code>Option D</code>) benchmark performance</span>
+  </div>
+  <span class="claim_status">Verified</span>
+</div>
+<div class="claim_body">
+
+Frozen first-principles `selector_v1` (`Option D`) achieves **70.2% overall
+recall** (`200 / 285`; **74.1%** within Legacy DR10.1 coverage and **80.3%**
+among $G \le 21.5$ UCDs) while rejecting **100.00% of DR4 NSS** (`0 / 1,499`),
+**100.00% of DESI QSOs** (`0 / 1,500`), **98.06% of compact $z > 0.01$ galaxies**
+(`26 / 1,341`), and **99.73% of DESI stars** (`4 / 1,500`, of which 3 are real
+Messier 64 halo clusters/UCDs at $v \approx 340\text{--}500\,\mathrm{km\,s^{-1}}$
+misclassified as K stars by Redrock).
+
+</div>
+<div class="claim_meta">
+  <span class="claim_meta_item"><span class="claim_meta_label">Record</span> <a class="record_badge" href="../records/s02_selector/s02_ablation_summary.csv" title="records/s02_selector/s02_ablation_summary.csv">s02_ablation.csv</a></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Config</span> <code>selector_v1.yaml</code></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Script</span> <code>run_ablation_benchmark.py</code></span>
+</div>
+</div>
+
+<div class="claim_card">
+<div class="claim_header">
+  <div class="claim_title_group">
+    <span class="claim_id">E007</span>
+    <span class="claim_title">Stratified recall safeguards for nearby bright and large-angular-size UCDs</span>
+  </div>
+  <span class="claim_status">Verified</span>
+</div>
+<div class="claim_body">
+
+Hard-requiring `sea_env_flag in {2, 3}` (`Option B*`) drops UCD recall from
+79.6% to 49.1%, while adding `phot_g_corr_exf <= 0.85` (`Option C`) clips
+large-$\theta_e > 0.35''$ UCDs (0% vs. 67% in `Option D`) and bright Centaurus A
+UCDs. Keeping `phot_g_corr_exf` strictly in the Gaia-only `Option C` branch and
+conditioning the unWISE $W1 - W2$ AGN veto on $(z - W1)_0 > -0.50$ preserves
+both nearby bright UCDs and $> 98\%$ background-galaxy rejection.
+
+</div>
+<div class="claim_meta">
+  <span class="claim_meta_item"><span class="claim_meta_label">Record</span> <a class="record_badge" href="../records/s02_selector/s02_recall_stratified.csv" title="records/s02_selector/s02_recall_stratified.csv">s02_recall_strat.csv</a></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Config</span> <code>selector_v1.yaml</code></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Script</span> <code>run_ablation_benchmark.py</code></span>
+</div>
+</div>
+
+<div class="claim_card">
+<div class="claim_header">
+  <div class="claim_title_group">
+    <span class="claim_id">E008</span>
+    <span class="claim_title">Live Gaia DR4 + Legacy DR10.1 positive controls across 3.8–16.7 Mpc</span>
+  </div>
+  <span class="claim_status">Verified</span>
+</div>
+<div class="claim_body">
+
+End-to-end live sky stress tests yield high-significance Option D radial
+excesses on all three target hosts — **Centaurus A** ($3.8\,\mathrm{Mpc}$:
+$+253.2$, **$+14.4\sigma$**, 9/9 Legacy-covered known UCDs recovered),
+**Sombrero / M104** ($9.6\,\mathrm{Mpc}$: $+129.1$, **$+10.5\sigma$**), and
+**M60** ($16.7\,\mathrm{Mpc}$: $+98.2$, **$+7.8\sigma$**, 4/6 known UCDs) —
+outperforming Gaia-only Option A in signal-to-noise on every host.
+
+</div>
+<div class="claim_meta">
+  <span class="claim_meta_item"><span class="claim_meta_label">Record</span> <a class="record_badge" href="../records/s02_selector/s02_host_controls_summary.csv" title="records/s02_selector/s02_host_controls_summary.csv">s02_host_controls.csv</a></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Config</span> <code>selector_v1.yaml</code></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Script</span> <code>run_host_positive_controls.py</code></span>
+</div>
+</div>
+
+<div class="claim_card">
+<div class="claim_header">
+  <div class="claim_title_group">
+    <span class="claim_id">E009</span>
+    <span class="claim_title">16–22× outer-background suppression and Virgo intracluster signal</span>
+  </div>
+  <span class="claim_status">Verified</span>
+</div>
+<div class="claim_body">
+
+Option D slashes isolated outer-ring candidate density by **16–22×** relative to
+Option A (`201–234 deg^-2` $\to$ **`10.7–12.4 deg^-2`** around M104 and
+Centaurus A), whereas M60's Virgo outer ring remains elevated at
+`97.1 deg^-2` due to real intracluster GCs/UCDs — empirically validating cluster
+masking in Stage 3 and anchoring the Stage 4 candidate-volume forecast.
+
+</div>
+<div class="claim_meta">
+  <span class="claim_meta_item"><span class="claim_meta_label">Record</span> <a class="record_badge" href="../records/s02_selector/s02_host_radial_profiles.csv" title="records/s02_selector/s02_host_radial_profiles.csv">s02_radial_profiles.csv</a></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Config</span> <code>selector_v1.yaml</code></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Script</span> <code>run_host_positive_controls.py</code></span>
+</div>
+</div>
+
+</div>
+
+---
 
 ## Stage 3 — Local-Volume Isolation Census & Lonely-Sky Mask
 
-| Claim ID | Quantitative finding | Record | Config & script | Status |
-| --- | --- | --- | --- | --- |
-| `E010` | Unified local-volume massive-galaxy census ($D \le 30\,\mathrm{Mpc}$, $\ge 0.1\,M_{\star,\mathrm{MW}}$ or $0.1\,L_{K_s,\mathrm{MW}}$) combining HECATE (1,385) and Kourkchi & Tully 2017 (+349 unique) yields **1,734 massive galaxies** (451 within $18\,\mathrm{Mpc}$) plus **754 massive groups** ($\log M_K \ge 11.5$); 15/15 benchmark nearby massive systems are verified masked | <a class="record_badge" href="../records/s03_isolation/s03_verification_hosts.csv" title="records/s03_isolation/s03_verification_hosts.csv">s03_verif_hosts.csv</a> | `s03_v1.yaml` / `build_local_volume_mask.py` | Verified |
-| `E011` | Nested HEALPix order-8 lonely-sky mask intersected with the exact Legacy DR10.1 MOC ($22{,}722.9\,\mathrm{deg}^2$) leaves **`14,850.2 deg^2`** of primary unmasked lonely sky ($D \le 30\,\mathrm{Mpc}, 1\,R_{\mathrm{vir}}$; 65.4% of Legacy DR10.1) and **`13,503.7 deg^2`** under the strict $1.5\,R_{\mathrm{vir}}$ variant | <a class="record_badge" href="../records/s03_isolation/s03_sky_mask_budget.csv" title="records/s03_isolation/s03_sky_mask_budget.csv">s03_mask_budget.csv</a> | `s03_v1.yaml` / `build_local_volume_mask.py` | Verified |
-| `E012` | $G$-stratified isolated outer-ring Option D density (`4.61 deg^2` around Cen A + M104) predicts **~6,440** pre-veto candidates across all `14,850 deg^2` at $G \le 20.0$ (`0.43 deg^-2`), **~16,100** at $G \le 20.5$, and **~177,000** at $G \le 21.5$ (`11.92 deg^-2`), establishing a tractable two-tier Stage 4 search within the 30 GB storage budget | <a class="record_badge" href="../records/s03_isolation/s03_stage4_volume_forecast.csv" title="records/s03_isolation/s03_stage4_volume_forecast.csv">s03_s4_forecast.csv</a> | `s03_v1.yaml` / `build_local_volume_mask.py` | Verified |
+<div class="claim_list">
+
+<div class="claim_card">
+<div class="claim_header">
+  <div class="claim_title_group">
+    <span class="claim_id">E010</span>
+    <span class="claim_title">Unified <em>D</em> &le; 30 Mpc massive-galaxy and group census</span>
+  </div>
+  <span class="claim_status">Verified</span>
+</div>
+<div class="claim_body">
+
+Combining HECATE v1.1 (1,385 massive galaxies) with Kourkchi &amp; Tully (2017)
+(+349 unique galaxies) yields **1,734 massive galaxies**
+($\ge 0.1\,M_{\star,\mathrm{MW}}$ or $\ge 0.1\,L_{K_s,\mathrm{MW}}$,
+$D \le 30\,\mathrm{Mpc}$; 451 within $18\,\mathrm{Mpc}$) plus **754 massive
+groups** ($\log M_K \ge 11.5$). All **15 / 15** benchmark nearby massive systems
+are verified masked.
+
+</div>
+<div class="claim_meta">
+  <span class="claim_meta_item"><span class="claim_meta_label">Record</span> <a class="record_badge" href="../records/s03_isolation/s03_verification_hosts.csv" title="records/s03_isolation/s03_verification_hosts.csv">s03_verif_hosts.csv</a></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Config</span> <code>s03_v1.yaml</code></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Script</span> <code>build_local_volume_mask.py</code></span>
+</div>
+</div>
+
+<div class="claim_card">
+<div class="claim_header">
+  <div class="claim_title_group">
+    <span class="claim_id">E011</span>
+    <span class="claim_title">HEALPix order-8 lonely-sky area inside Legacy Survey DR10.1</span>
+  </div>
+  <span class="claim_status">Verified</span>
+</div>
+<div class="claim_body">
+
+Intersecting the nested HEALPix order-8 exclusion bitmask with the exact Legacy
+Survey DR10.1 MOC ($22{,}722.9\,\mathrm{deg}^2$, 0.02% raster agreement) leaves
+**`14,850.2 deg^2`** of primary unmasked lonely sky ($D \le 30\,\mathrm{Mpc}$,
+$1.0\,R_{\mathrm{vir}}$; 65.4% of Legacy DR10.1) and **`13,503.7 deg^2`** under
+the strict $1.5\,R_{\mathrm{vir}}$ variant.
+
+</div>
+<div class="claim_meta">
+  <span class="claim_meta_item"><span class="claim_meta_label">Record</span> <a class="record_badge" href="../records/s03_isolation/s03_sky_mask_budget.csv" title="records/s03_isolation/s03_sky_mask_budget.csv">s03_mask_budget.csv</a></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Config</span> <code>s03_v1.yaml</code></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Script</span> <code>build_local_volume_mask.py</code></span>
+</div>
+</div>
+
+<div class="claim_card">
+<div class="claim_header">
+  <div class="claim_title_group">
+    <span class="claim_id">E012</span>
+    <span class="claim_title"><em>G</em>-stratified Stage 4 candidate-volume forecast</span>
+  </div>
+  <span class="claim_status">Verified</span>
+</div>
+<div class="claim_body">
+
+Isolated outer-ring Option D surface density across `4.61 deg^2` around
+Centaurus A and M104 predicts **~6,439** pre-veto candidates across all
+`14,850 deg^2` at $G \le 20.0$ (`0.43 deg^-2`), **~16,097** at $G \le 20.5$,
+and **~177,065** at $G \le 21.5$ (`11.92 deg^-2`), establishing a tractable
+two-tier Stage 4 rollout well within the 30 GB storage cap.
+
+</div>
+<div class="claim_meta">
+  <span class="claim_meta_item"><span class="claim_meta_label">Record</span> <a class="record_badge" href="../records/s03_isolation/s03_stage4_volume_forecast.csv" title="records/s03_isolation/s03_stage4_volume_forecast.csv">s03_s4_forecast.csv</a></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Config</span> <code>s03_v1.yaml</code></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Script</span> <code>build_local_volume_mask.py</code></span>
+</div>
+</div>
+
+</div>
 
 Stage 4–5 quantitative findings (`E013`+) will be appended here after PI sign-off
 to launch Stage 4.
