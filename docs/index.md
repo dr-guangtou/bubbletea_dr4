@@ -139,8 +139,8 @@ plus full `14,850.2 deg²` bright ($G \le 20.0$) sweep (`5,134` Option D $\to$
 :link-type: doc
 
 Calibrated Gaia DR4 `EPOCH_ASTROMETRY` (`11/12` UCDs vs. `0/12` stars/NSS),
-multi-scale Legacy + Euclid VIS QA (**`10` Gold** + `1` Silver verified targets),
-and $D < 18\,\mathrm{Mpc}$ space-density constraint (`E017`–`E018`).
+Euclid-North $\times$ DESI $\times$ SDSS audit (`351.8 deg²`), **`12` Gold**
+(`8` S + `4` N, `e <= 0.18`), and All-Euclid space-density constraint (`E017`–`E019`).
 :::
 
 ::::

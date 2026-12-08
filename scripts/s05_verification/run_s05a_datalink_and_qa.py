@@ -467,6 +467,7 @@ def main() -> None:
             else False
         )
         euc_re = float(getattr(r, "euclid_sersic_re_arcsec", np.nan))
+        euc_ell = float(getattr(r, "euclid_ellipticity", np.nan))
         ls_r = float(getattr(r, "ls_shape_r", 0.0) or 0.0)
         ls_t = str(getattr(r, "ls_type", ""))
         strict = bool(getattr(r, "is_lonely_strict", False))
@@ -493,6 +494,9 @@ def main() -> None:
         elif in_euc and np.isfinite(euc_re) and (euc_re < 0.05):
             tiers.append("Rejected")
             reasons.append(f"euclid_vis_point_source_star(re={euc_re:.3f})")
+        elif in_euc and np.isfinite(euc_ell) and (euc_ell > 0.18):
+            tiers.append("Rejected")
+            reasons.append(f"euclid_vis_elongated_galaxy(e={euc_ell:.3f}>0.18)")
         elif (ls_t in {"EXP", "SER"} and ls_r > 0.55) and (not euc_core):
             tiers.append("Rejected")
             reasons.append(f"legacy_extended_disk_or_galaxy(type={ls_t},r={ls_r:.2f})")

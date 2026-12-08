@@ -34,10 +34,11 @@ euclid_option_e:
   g_minus_ie_expected_range: [0.20, 1.80]
 
 # High-purity Option E_core calibrated directly on 65 spectroscopically confirmed Fornax UCDs
-# in Euclid DR1 MER-wide (retains 40/43 = 93.0% of Option E confirmed UCDs; rejects 14/14 DESI
-# z > 0.09 compact galaxies and drops 327 deg^2 pilot from 1,805 Option D -> 63 candidates!)
+# in Euclid DR1 MER-wide (44/44 Option E confirmed UCDs have ellipticity <= 0.167, median 0.063;
+# retains 40/43 = 93.0% of Option E confirmed UCDs; rejects 14/14 DESI z > 0.09 galaxies and
+# elongated higher-z compact galaxies such as 4875395468510753280 at e = 0.202).
 euclid_option_e_core:
   mumax_minus_mag_max: -1.60
   sersic_re_max_arcsec: 0.35
   g_minus_ie_max: 1.45
-  ellipticity_max: 0.25
+  ellipticity_max: 0.18

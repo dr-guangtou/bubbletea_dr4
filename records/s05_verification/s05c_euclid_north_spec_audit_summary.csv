@@ -1,0 +1,13 @@
+region,selection_stage,n_total,n_spec_matched,n_spec_galaxy_z_ge_001,n_spec_galaxy_lowz,n_spec_star,n_spec_qso,n_l4_unvetoed,median_spec_z_gal
+euclid_north_all_352deg2,gaia_l012_bright,2877,971,880,1,3,87,1245,0.08998874
+euclid_north_all_352deg2,euclid_mer_matched,2600,889,807,0,2,80,1114,0.0903971
+euclid_north_all_352deg2,euclid_option_e,113,24,15,0,1,8,83,0.159292911296392
+euclid_north_all_352deg2,euclid_option_e_core_e018,42,5,2,0,1,2,34,0.12980189607692239
+euclid_x_desi_296deg2,gaia_l012_bright,2477,965,876,1,3,85,998,0.09020323
+euclid_x_desi_296deg2,euclid_mer_matched,2233,884,803,0,2,79,886,0.09057870959849994
+euclid_x_desi_296deg2,euclid_option_e,93,24,15,0,1,8,65,0.159292911296392
+euclid_x_desi_296deg2,euclid_option_e_core_e018,36,5,2,0,1,2,29,0.12980189607692239
+triple_euclid_desi_sdss_98deg2,gaia_l012_bright,864,542,494,1,2,45,222,0.09020323
+triple_euclid_desi_sdss_98deg2,euclid_mer_matched,766,492,449,0,1,42,191,0.09050531
+triple_euclid_desi_sdss_98deg2,euclid_option_e,30,10,6,0,0,4,20,0.12820079186236927
+triple_euclid_desi_sdss_98deg2,euclid_option_e_core_e018,7,1,1,0,0,0,6,0.1037892

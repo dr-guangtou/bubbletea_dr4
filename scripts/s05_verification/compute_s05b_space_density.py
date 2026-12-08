@@ -89,26 +89,28 @@ def measure_stage2_recall_curve() -> tuple[np.ndarray, np.ndarray, float]:
     return np.asarray(g_mid, dtype=np.float64), np.asarray(rec, dtype=np.float64), p_bright
 
 
-def measure_euclid_overlap_areas() -> tuple[float, float]:
-    """Compute exact Euclid DR1 MER MOC overlap with Stage 3 primary & strict lonely sky."""
+def measure_euclid_overlap_areas() -> tuple[float, float, float, float]:
+    """Compute exact Euclid DR1 MER MOC overlap with Stage 3 South (DR10.1) & North lonely sky."""
     cfg_path = CONFIG_DIR / "runs" / "s04_lonely_search" / "s04b_full_bright_v1.yaml"
     cfg = yaml.safe_load(cfg_path.read_text(encoding="utf-8"))
     moc_mer = MOC.from_fits(Path(cfg["footprint"]["euclid_moc_fits"]).expanduser())
     mask = pd.read_parquet(STORAGE_DIR / "isolation" / "s03_lonely_sky_mask_order8_v1.parquet")
-    prim = mask[mask["is_lonely_primary"]].copy()
     in_euc = np.asarray(
         moc_mer.contains_lonlat(
-            prim["ra_deg"].to_numpy(dtype=np.float64) * u.deg,
-            prim["dec_deg"].to_numpy(dtype=np.float64) * u.deg,
+            mask["ra_deg"].to_numpy(dtype=np.float64) * u.deg,
+            mask["dec_deg"].to_numpy(dtype=np.float64) * u.deg,
         ),
         dtype=bool,
     )
     pix_deg2 = SKY_DEG2 / float(12 * (4**8))
-    area_euc_prim = float(in_euc.sum()) * pix_deg2
-    area_euc_strict = (
-        float((in_euc & prim["is_lonely_strict"].to_numpy(dtype=bool)).sum()) * pix_deg2
-    )
-    return area_euc_prim, area_euc_strict
+    em = mask[in_euc]
+    south_p = em[em["is_lonely_primary"]]
+    north_p = em[(em["dec_deg"] >= 30.0) & (em["mask_bits_d30_1rvir"] == 0)]
+    area_south_prim = float(len(south_p)) * pix_deg2
+    area_south_strict = float(south_p["is_lonely_strict"].sum()) * pix_deg2
+    area_north_prim = float(len(north_p)) * pix_deg2
+    area_north_strict = float((north_p["mask_bits_d30_1p5rvir"] == 0).sum()) * pix_deg2
+    return area_south_prim, area_south_strict, area_north_prim, area_north_strict
 
 
 def effective_volume_mpc3(
@@ -150,7 +152,9 @@ def main() -> None:
     area_strict = float(
         s3_cov.loc[s3_cov["variant_id"] == "sens_d30_1p5rvir", "legacy_area_deg2"].iloc[0]
     )
-    area_euc_prim, area_euc_strict = measure_euclid_overlap_areas()
+    area_s_prim, area_s_strict, area_n_prim, area_n_strict = measure_euclid_overlap_areas()
+    area_euc_prim = area_s_prim + area_n_prim
+    area_euc_strict = area_s_strict + area_n_strict
 
     # 2. Empirical end-to-end recall factors from Stage 2, Stage 4A Fornax, Stage 5A calibration
     g_mid, rec_g, p_bright = measure_stage2_recall_curve()
@@ -168,16 +172,27 @@ def main() -> None:
     )
     eff_euc_total = eff_e_core * eff_epoch
 
-    # 3. Exhaustive Euclid-overlap verified yields from Stage 5A
+    # 3. Exhaustive All-Euclid (South + North) verified yields from Stage 5A & 5C (e <= 0.18)
     s5_csv = rec_dir / "s05a_bright_lonely_shortlist.csv"
     s5 = pd.read_csv(s5_csv)
     euc_s5 = s5[s5["in_euclid_dr1"].fillna(False)]
-    n_gold_euc_strict = int(((euc_s5["s05_tier"] == "Gold") & (euc_s5["is_lonely_strict"])).sum())
-    n_gs_euc_primary = int(euc_s5["s05_tier"].isin(["Gold", "Silver"]).sum())
+    n_gold_south = int(((euc_s5["s05_tier"] == "Gold") & (euc_s5["is_lonely_strict"])).sum())
+    n_gs_south = int(euc_s5["s05_tier"].isin(["Gold", "Silver"]).sum())
+
+    s5c_csv = rec_dir / "s05c_euclid_north_option_e_core_candidates.csv"
+    if s5c_csv.exists():
+        s5c = pd.read_csv(s5c_csv)
+        n_gold_north = int(((s5c["s05c_tier"] == "Gold") & (s5c["is_lonely_strict_north"])).sum())
+        n_gs_north = int(s5c["s05c_tier"].isin(["Gold", "Silver"]).sum())
+    else:
+        n_gold_north, n_gs_north = 0, 0
+    n_gold_euc_strict = n_gold_south + n_gold_north
+    n_gs_euc_primary = n_gs_south + n_gs_north
 
     logger.info(
         "Empirical recall: Option D (G<=20)=%.1f%%, Option E_core=%.1f%%, EPOCH=%.1f%% | "
-        "Areas: full=%.1f/%.1f deg^2, Euclid=%.1f/%.1f deg^2 | Euclid Gold=%d (strict), G+S=%d (prim)",
+        "Areas: full=%.1f/%.1f deg^2, All-Euclid=%.1f/%.1f deg^2 (S=%.1f + N=%.1f strict) | "
+        "All-Euclid Gold=%d (S=%d + N=%d), G+S=%d",
         100.0 * p_bright,
         100.0 * eff_e_core,
         100.0 * eff_epoch,
@@ -185,7 +200,11 @@ def main() -> None:
         area_strict,
         area_euc_prim,
         area_euc_strict,
+        area_s_strict,
+        area_n_strict,
         n_gold_euc_strict,
+        n_gold_south,
+        n_gold_north,
         n_gs_euc_primary,
     )
 
@@ -234,7 +253,8 @@ def main() -> None:
     out_csv = rec_dir / "s05b_space_density_constraints.csv"
     res_df.to_csv(out_csv, index=False)
     logger.info(
-        "Space-density constraints (M_G, D_lim, V_eff_full, V_eff_euc, UL95_euc_Gold, UL95_full_N0):\n%s",
+        "Space-density constraints "
+        "(M_G, D_lim, V_eff_full, V_eff_euc, UL95_euc_Gold, UL95_full_N0):\n%s",
         res_df[
             [
                 "m_g_abs",
@@ -291,7 +311,7 @@ def main() -> None:
         color=PALETTE["vermilion"],
         lw=1.6,
         ls="-.",
-        label=f"Euclid strict ({area_euc_strict:,.0f} $\\mathrm{{deg}}^2$)",
+        label=f"All-Euclid strict ({area_euc_strict:,.0f} $\\mathrm{{deg}}^2$)",
     )
     ax.axvline(-11.28, color=PALETTE["ochre"], ls=":", lw=1.1)
     ax.text(
@@ -322,7 +342,7 @@ def main() -> None:
         ul95_g / np.maximum(veff_euc_s_f, 1e-3),
         color=PALETTE["vermilion"],
         lw=1.9,
-        label=f"Euclid 95\\% UL: Gold ($N={n_gold_euc_strict}$)",
+        label=f"All-Euclid 95\\% UL: Gold ($N={n_gold_euc_strict}$)",
     )
     ax.plot(
         mg_fine,

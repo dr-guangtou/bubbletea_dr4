@@ -485,7 +485,7 @@ exactly **`14` bright Euclid `Option E_core` ultra-compact candidates** across a
 
 ---
 
-## Stage 5 — Deep DR4 `EPOCH_ASTROMETRY`, Cutout QA & Local Space Density
+## Stage 5 — Deep DR4 `EPOCH_ASTROMETRY`, Euclid-North Spec Audit & Space Density
 
 <div class="claim_list">
 
@@ -493,7 +493,7 @@ exactly **`14` bright Euclid `Option E_core` ultra-compact candidates** across a
 <div class="claim_header">
   <div class="claim_title_group">
     <span class="claim_id">E017</span>
-    <span class="claim_title">Gaia DR4 <code>EPOCH_ASTROMETRY</code> calibration &amp; 10 visually verified bright Gold candidates</span>
+    <span class="claim_title">Gaia DR4 <code>EPOCH_ASTROMETRY</code> calibration &amp; 8 Euclid-South Gold targets (<em>e</em> &le; 0.18)</span>
   </div>
   <span class="claim_status">Verified</span>
 </div>
@@ -502,13 +502,12 @@ exactly **`14` bright Euclid `Option E_core` ultra-compact candidates** across a
 Fitting AF1–AF9 along-scan DR4 `EPOCH_ASTROMETRY` transits with static scan-angle
 harmonics ($M_2$) vs. combined 5-parameter motion ($M_3$) retains **`11 / 12` (`91.7%`)**
 confirmed UCDs (`pm_m3 <= 0.63 mas/yr`, `harm2 <= 0.86 mas`) while rejecting **`12 / 12`
-(`100.0%`)** matched DESI stars and DR4 NSS binaries. Applied to the top `45` unvetoed
-Stage 4B bright survivors, Stage 5A rejects **`34 / 45` (`75.6%`)** — including `12 / 12`
-bright non-Euclid `PSF` binaries and Euclid binary `4769076061359407872` — and yields
-**`10` visually verified Gold** (strict $1.5\,R_{\mathrm{vir}}$) plus **`1` Silver**
-(`4755425482764342400`) dead-static, resolved compact Euclid VIS targets ($R_e =
-0.127''$–$0.307''$, `pm_m3 = 0.05–0.37 mas/yr`, `67–135` transits), led by M60-UCD1-like
-compact spheroid `4812772302714535040` ($G = 19.75$, $R_e = 0.127''$, $e = 0.062$).
+(`100.0%`)** matched DESI stars and DR4 NSS binaries. Tightening `Option E_core` to
+`euclid_ellipticity <= 0.18` (zero loss on all `44 / 44` confirmed Fornax UCDs, max `0.167`)
+cleanly removes elongated compact galaxies (`4875395468510753280` at `e = 0.202`,
+`4714046706978779008` at `e = 0.192`), rejecting **`36 / 45` (`80.0%`)** bright Stage 4B
+survivors and leaving **`8` visually verified Euclid-South Gold** + `1` Silver targets
+led by `4812772302714535040` ($G = 19.75$, $R_e = 0.127''$, $e = 0.062$).
 
 </div>
 <div class="claim_meta">
@@ -522,26 +521,55 @@ compact spheroid `4812772302714535040` ($G = 19.75$, $R_e = 0.127''$, $e = 0.062
 <div class="claim_header">
   <div class="claim_title_group">
     <span class="claim_id">E018</span>
-    <span class="claim_title">Exhaustive <em>D</em> &lt; 18 Mpc bright lonely-UCD space-density constraint</span>
+    <span class="claim_title">Exhaustive All-Euclid (1,428 deg&sup2;) <em>D</em> &lt; 18 Mpc bright space-density constraint</span>
   </div>
   <span class="claim_status">Verified</span>
 </div>
 <div class="claim_body">
 
 Combining exact HEALPix order-8 lonely-sky areas (`14,850.2 deg^2` full primary;
-`1,113.2 deg^2` Euclid strict) with empirical bright recall (`80.0%` Option D $\times$
-`93.2%` Fornax `Option E_core` $\times$ `91.7%` `EPOCH_ASTROMETRY`) yields an exhaustive
-Euclid strict effective volume of **`443.4 Mpc^3`** at $M_G = -11.5$ ($D < 18\,\mathrm{Mpc}$)
-and a pre-spectroscopy Garwood 95% upper limit of **`n_lonely < 0.0383 Mpc^-3`**
-(`N = 10` Gold; `< 6.76 × 10^-3 Mpc^-3` if 10-target spectroscopy confirms $N = 0$).
-Across the full `14,850.2 deg^2` bright volume (**`6,348.1 Mpc^3`** at $M_G = -11.5$),
-the 95% sensitivity floor reaches **`< 4.72 × 10^-4 Mpc^-3`** (`3.1%` of local
-$M_* \ge 0.1\,M_{*,\mathrm{MW}}$ galaxies).
+`1,427.7 deg^2` All-Euclid strict = `1,113.2` South + `314.5` North) with empirical
+bright recall (`80.0%` Option D $\times$ `93.2%` Fornax `Option E_core` $\times$ `91.7%`
+`EPOCH_ASTROMETRY`) yields an exhaustive All-Euclid strict effective volume of
+**`568.7 Mpc^3`** at $M_G = -11.5$ ($D < 18\,\mathrm{Mpc}$) and a pre-spectroscopy
+Garwood 95% upper limit of **`n_lonely < 0.0342 Mpc^-3`** (`N = 12` Gold = `8` South +
+`4` North; `< 5.27 × 10^-3 Mpc^-3` if spectroscopy confirms $N = 0$). Across the full
+`14,850.2 deg^2` bright volume (**`6,348.1 Mpc^3`**), the 95% sensitivity floor reaches
+**`< 4.72 × 10^-4 Mpc^-3`** (`3.1%` of local $M_* \ge 0.1\,M_{*,\mathrm{MW}}$ galaxies).
 
 </div>
 <div class="claim_meta">
   <span class="claim_meta_item"><span class="claim_meta_label">Record</span> <a class="record_badge" href="../records/s05_verification/s05b_space_density_constraints.csv" title="records/s05_verification/s05b_space_density_constraints.csv">s05b_density.csv</a></span>
   <span class="claim_meta_item"><span class="claim_meta_label">Script</span> <code>compute_s05b_space_density.py</code></span>
+</div>
+</div>
+
+<div class="claim_card">
+<div class="claim_header">
+  <div class="claim_title_group">
+    <span class="claim_id">E019</span>
+    <span class="claim_title">Euclid-North &times; DESI DR1 &times; SDSS DR18 spectroscopic audit (351.8 deg&sup2;, 4 Gold targets)</span>
+  </div>
+  <span class="claim_status">Verified</span>
+</div>
+<div class="claim_body">
+
+Auditing the `351.8 deg^2` Northern Euclid DR1 lonely-sky cap (`296.0 deg^2` DESI DR1;
+`97.7 deg^2` Euclid $\cap$ DESI $\cap$ SDSS triple overlap with `62.7%` spectroscopic
+completeness) yields `2,877` bright Gaia L0–L2 passers (`2,600` Euclid MER matches,
+`971` DESI/SDSS spectra, median galaxy $z = 0.090$). Tightened `Option E_core`
+(`e <= 0.18`) cuts `2,877 -> 42` (`123×` reduction in the triple overlap: `864 -> 7`),
+and applying Stage 2 Layer L1 (`phot_variable_flag != "VARIABLE"` + `classprob_dsc_combmod_quasar
+< 0.50`, confirmed `15 / 15` by AllWISE `W1 - W2 > 0.50`) plus `EPOCH_ASTROMETRY` removes
+`38 / 42` (`90.5%`), leaving **`4` visually verified Northern Gold** targets (`0.0127 deg^-2`,
+passive `W1 - W2 = +0.01` to `+0.45`), led by `1708309536744574592` ($R_e = 0.114''$,
+$e = 0.090$) and triple-overlap candidate `1437517823030654336`.
+
+</div>
+<div class="claim_meta">
+  <span class="claim_meta_item"><span class="claim_meta_label">Record</span> <a class="record_badge" href="../records/s05_verification/s05c_euclid_north_spec_audit_summary.csv" title="records/s05_verification/s05c_euclid_north_spec_audit_summary.csv">s05c_north_spec.csv</a></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Record</span> <a class="record_badge" href="../records/s05_verification/s05c_euclid_north_option_e_core_candidates.csv" title="records/s05_verification/s05c_euclid_north_option_e_core_candidates.csv">s05c_north_ecore.csv</a></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Script</span> <code>run_s05c_euclid_north_spec_audit.py</code></span>
 </div>
 </div>
 
