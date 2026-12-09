@@ -5,12 +5,17 @@ description = "General-purpose Gaia DR4 + imaging framework for searching and ch
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "astrophot>=1.0.0",
     "astropy>=6.1",
     "cmcrameri>=1.9",
+    "dust-extinction>=1.7",
+    "eazy>=0.8.7",
+    "imcascade>=1.1",
     "lsdb>=0.5",
     "matplotlib>=3.9",
     "numpy>=2.0",
     "pandas>=2.2",
+    "photutils>=3.1.1",
     "pyarrow>=18.0",
     "pyyaml>=6.0",
     "requests>=2.32",

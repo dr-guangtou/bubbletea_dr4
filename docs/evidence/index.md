@@ -604,3 +604,71 @@ eliminates `3` T3 high-$z$ background galaxies (`1713086463794995584`, `17019790
 </div>
 
 </div>
+
+---
+
+## Stage 6 (Phase 1) — Photo-$z$ $P(z)$ Calibration & Euclid DR1 PHZ/RGS Audit
+
+<div class="claim_list">
+
+<div class="claim_card">
+<div class="claim_header">
+  <div class="claim_title_group">
+    <span class="claim_id">E021</span>
+    <span class="claim_title">Exact 102-ch SPHEREx LVF EAZY photo-$z$ calibration &amp; Euclid DR1 PHZ/RGS failure modes at $z &lt; 0.3$</span>
+  </div>
+  <span class="claim_status">Verified</span>
+</div>
+<div class="claim_body">
+
+Constructing `557` exact EAZY filter curves (`102` Gaussian SPHEREx DR1 LVF channels from
+`dr1_spectral_channels_spx_cal-sch-v2-2026-229.fits` + SVO Euclid `VIS/Y/J/H` + DECam/PS1 +
+unblended WISE) and benchmarking against `200` local `sdss48k` ($z = 0.03\text{–}0.06$), `9`
+DESI/SDSS compact galaxies ($z = 0.063\text{–}0.292$), `8` Fornax UCDs, and `6` Milky Way K/M
+stars shows: **(i)** SPHEREx-only `EAZY` on `sdss48k` achieves bias `-0.0002`,
+**$\sigma_{\mathrm{NMAD}} = 0.0054$** (`0.0046` passive), `2.5%` outliers, and `70% / 91%`
+empirical 68%/95% coverage ($\gamma = 1.00$); **(ii)** on faint `G ~ 19.3–20.0` compact galaxies,
+`EAZY_102ch_flat` reaches **$\sigma_{\mathrm{NMAD}} = 0.0109$** (`0%` $>0.15$ outliers, `67% / 89%`
+coverage), outperforming `no-SPHEREx` (`0.0223`), `15-bin` SPHEREx (`0.0349`), and `Euclid DR1 PHZ`
+(`0.0524`, which also biases stars/UCDs to `z ~ 0.16–0.31`); **(iii)** enabling EAZY's $H$-band
+luminosity prior doubles bias on Fornax UCDs (`+0.035 -> +0.062`); and **(iv)** Euclid DR1 `SPE`
+grism redshifts fail catastrophically at $z < 0.3$ (misidentifying `39.4σ` Pa$\beta$ at $z = 0.104$
+as $z = 1.155$ H$\alpha$ with `spe_z_prob = 0.9997`).
+
+</div>
+<div class="claim_meta">
+  <span class="claim_meta_item"><span class="claim_meta_label">Record</span> <a class="record_badge" href="../records/s06_photoz_structure/s06b_photoz_ablation_metrics.csv" title="records/s06_photoz_structure/s06b_photoz_ablation_metrics.csv">s06b_ablation.csv</a></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Script</span> <code>build_s06b_filter_curves.py</code></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Script</span> <code>run_s06b_eazy_photoz.py</code></span>
+</div>
+</div>
+
+<div class="claim_card">
+<div class="claim_header">
+  <div class="claim_title_group">
+    <span class="claim_id">E022</span>
+    <span class="claim_title">Calibrated full-SED $P(z)$ &amp; BT-Settl star diagnostics for the 12 Gold + 1 Silver candidates</span>
+  </div>
+  <span class="claim_status">Verified</span>
+</div>
+<div class="claim_body">
+
+Applying calibrated flat-prior `EAZY_102ch_flat` + `120` BT-Settl/PHOENIX stellar models across
+all `12` bright Gold + `1` Silver lonely-sky candidates reveals **`0 / 13`** with a dominant local
+posterior ($P(D < 30\,\mathrm{Mpc}) > 20\%$): **`1437517823030654336`** (`z = 0.137 ± 0.025`,
+`P(<0.007) = 1.1%`, `P(<0.02) = 3.6%`) and **`4872386788083378048`** (`z = 0.086 ± 0.018`,
+`P(<0.02) = 1.6%`) retain the highest low-$z$ tails, **`8–9`** compact ($R_e = 0.11''\text{–}0.29''$)
+targets at $z = 0.086\text{–}0.26$ (`dchi2_star_minus_gal = +50 to +179`) emerge as strong low-$z$
+compact-relic ("red nugget") candidates, and Stage 5D's **`4812772302714535040`** shows a steep
+DECam `g - r = +0.86` break yielding `z = 0.356 ± 0.038` (`Euclid PHZ = 0.34`) with star-like
+`dchi2_star_minus_gal = +9.3` (making Session 2's Euclid VIS 2-D PSF modeling decisive).
+
+</div>
+<div class="claim_meta">
+  <span class="claim_meta_item"><span class="claim_meta_label">Record</span> <a class="record_badge" href="../records/s06_photoz_structure/s06b_gold_calibrated_pz.csv" title="records/s06_photoz_structure/s06b_gold_calibrated_pz.csv">s06b_gold_pz.csv</a></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Script</span> <code>run_s06b_eazy_photoz.py</code></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Script</span> <code>make_s06_phase1_figures.py</code></span>
+</div>
+</div>
+
+</div>
