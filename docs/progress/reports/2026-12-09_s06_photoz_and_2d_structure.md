@@ -1,8 +1,8 @@
-# Stage 6 (Phase 1) — Photo-$z$ $P(z)$ Calibration, Euclid PHZ/RGS Audit & Multi-Template EAZY Ablation
+# Stage 6 — Photo-$z$ $P(z)$ Calibration, Dual-PSF Euclid VIS 2-D Modeling & $(M_V, R_e, z)$ Space
 
 **Date:** 2026-12-09  
 **Branch:** `stage6_photoz_and_2d_structure`  
-**Phase Scope:** Phase 1 of Stage 6 (Photo-$z$ reliability, exact filter curves, $P(z)$ statistical calibration, and Euclid DR1 PHZ/RGS grism audit). Phase 2 (Euclid VIS 2-D PSF-convolved `AstroPhot` + `imcascade` MGE modeling and $(M_V, R_e, z)$ phase space) is staged cleanly for Session 2.
+**Scope:** Complete Stage 6 — **Phase 1** (exact 102-ch SPHEREx LVF filter curves, calibrated multi-template EAZY $P(z)$ trustworthiness, and Euclid DR1 `PHZ`/`RGS` grism audit) and **Phase 2** (dual-PSF Euclid DR1 MER VIS 2-D structural modeling with `AstroPhot` + `imcascade` MGE, empirical resolution floor, and continuous $(M_V, R_e, z)$ classification of local UCDs vs. low-$z$ compact-relic / "red nugget" galaxies).
 
 ---
 
@@ -92,6 +92,78 @@ Full-SED (`0.4–5.0` µm) multi-template fitting (`records/s06_photoz_structure
 | `1701979098547689216` | Gold N | `18.68` | `0.171"` | `0.469 ± 0.012` | `0.0%` | `0.0%` | `0.0%` | `0.27` | `+461.8` | High-$z$ ($z \sim 0.47$) background galaxy |
 | `1713086463794995584` | Gold N | `18.84` | `0.213"` | `0.654 ± 0.021` | `0.0%` | `0.0%` | `0.0%` | `0.35` | `+351.3` | High-$z$ ($z \sim 0.65$) background galaxy |
 
-### Critical Revision to Stage 5D & Bridge to Session 2 (Phase 2)
-1. **Re-assessment of `4812772302714535040`:** In Stage 5D (NIR-only `1.1–4.8` µm fit), `4812772302714535040` scored $z_{\mathrm{NIR}} = 0.020$ because its deblended MIR flux drops steeply (`31` µJy at `3.4` µm). Including optical DECam `griz` exposes a steep `g - r = +0.86` break followed by a flat `r - z = +0.21`, placing the galaxy fit at $z = 0.356 \pm 0.038$ (matching Euclid `PHZ = 0.34`), **while simultaneously giving $\Delta\chi^2_{\mathrm{star}-\mathrm{gal}} = +9.3$**—the ONLY Gold candidate falling right in the Milky Way K-star zone (Fig. 2d)! Session 2's PSF-convolved 2-D Euclid VIS structural fit (`GRID-PSF` + empirical in-tile Gaia-star PSF) will decisively test whether `4812772302714535040` is truly resolved ($R_e = 0.127''$) or a static cool star/unresolved binary!
-2. **Emergence of a Strong Low-$z$ Compact-Relic ("Red Nugget") Population:** Across `1,428` deg² of Euclid lonely sky, **zero** bright ($G \le 20.0$) candidates exhibit a dominant local-Universe posterior ($P(D < 30\,\mathrm{Mpc}) > 20\%$), reinforcing a stringent upper limit on bright lonely UCDs—while **`8–9` round ($e \le 0.15$), ultra-compact ($R_e \approx 0.11''\text{–}0.29''$) galaxies at $z_{\mathrm{phot}} = 0.086\text{–}0.26$** (`1437517823030654336`, `4872386788083378048`, `4743221079791371392`, `4741697564696041984`, `4733713911984999424`, `1708309536744574592`, `4968227437105436288`) map directly onto the **compact massive / relic galaxy** scale ($R_e \sim 0.4\text{–}1.3$ kpc, $M_I \sim -19.5$ to $-21.0$) to be quantified rigorously in Session 2's $(M_V, R_e, z)$ analysis!
+### Critical Revision to Stage 5D & Bridge to Phase 2
+1. **Re-assessment of `4812772302714535040`:** In Stage 5D (NIR-only `1.1–4.8` µm fit), `4812772302714535040` scored $z_{\mathrm{NIR}} = 0.020$ because its deblended MIR flux drops steeply (`31` µJy at `3.4` µm). Including optical DECam `griz` exposes a steep `g - r = +0.86` break followed by a flat `r - z = +0.21`, placing the galaxy fit at $z = 0.356 \pm 0.038$ (matching Euclid `PHZ = 0.34`), **while simultaneously giving $\Delta\chi^2_{\mathrm{star}-\mathrm{gal}} = +9.3$**—the ONLY Gold candidate falling right in the Milky Way K-star zone (Fig. 2d). Phase 2's PSF-convolved 2-D Euclid VIS structural fit below decisively tests whether `4812772302714535040` is a resolved galaxy or an unresolved cool star.
+2. **Emergence of a Strong Low-$z$ Compact-Relic ("Red Nugget") Population:** Across `1,428` deg² of Euclid lonely sky, **zero** bright ($G \le 20.0$) candidates exhibit a dominant local-Universe posterior ($P(D < 30\,\mathrm{Mpc}) > 20\%$), reinforcing a stringent upper limit on bright lonely UCDs—while **`10` round ($e \le 0.18$), ultra-compact galaxies at $z_{\mathrm{phot}} = 0.086\text{–}0.258$** map directly onto the massive compact / relic galaxy scale quantified in Sections 5–6 below.
+
+---
+
+## 5. Dual-PSF Euclid DR1 VIS 2-D Structural Modeling & Resolution Floor (Phase 2)
+
+To measure calibrated angular half-light radii $R_e$ and test resolvability directly on Euclid DR1 MER VIS mosaics (`0.1"/px`) without relying solely on MER catalog parameters, we downloaded compact `101 × 101 px` multi-extension VIS bundles (`SCI`, `RMS`, `FLAG`, `PSF_GRID`, and `PSF_STAR`) for all **`36 / 36`** master objects (`fetch_s06c_euclid_vis_and_psfs.py`, `< 15 MB` total on disk via HTTP `Range` partial reads of the 1.47 GB `GRID-PSF-VIS` tiles). For `34 / 36` objects, we median-stacked `2–22` isolated unsaturated MER stars (`18.5 <= I_E <= 21.0`, `point_like_prob >= 0.90`) from the same tile (`PSF_STAR`), using a global median empirical star PSF fallback for the remaining `2`.
+
+Every object was fit on the full unmasked `51 × 51 px` (`5.1" × 5.1"`) stamp—masking only true MER invalid/bad/saturated pixels (`(FLAG & 0x0F) != 0`; high informational bits `18/23/24` are set on `>65%` of good sky pixels!) plus SEP-segmented unrelated neighbors—with **both** `GRID-PSF-VIS` and empirical `PSF_STAR` across four models (`run_s06c_2d_structure_fits.py`):
+1. **`AstroPhot` `PointSource`:** 0-size PSF null hypothesis ($k = 3$).
+2. **`AstroPhot` low-$n$ Sérsic ($0.5 \le n \le 1.5$):** PSF-convolved elliptical Sérsic ($k = 7$).
+3. **`AstroPhot` free-$n$ Sérsic ($0.5 \le n \le 6.0$):** tests concentrated spheroid cusps.
+4. **`imcascade` 6-Gaussian MGE:** concentric non-parametric Multi-Gaussian Expansion with a 3-Gaussian PSF decomposition (`R_e,MGE`).
+
+```{figure} ../../../figures/s06_photoz_structure/fig04_s06c_euclid_vis_2d_fits.png
+:width: 100%
+:align: center
+
+**Figure 4:** Euclid DR1 MER VIS (`0.1"/px`) 2-D structural modeling atlas and resolution-floor calibration. *Top rows (4×4):* VIS data (`3.1"`), `AstroPhot` low-$n$ Sérsic model, normalized `(Data − Model)/σ` residual, and 1-D azimuthal surface-brightness profile comparing VIS data (black points) against PSF (purple dotted), low-$n$ Sérsic (orange), and `imcascade` 6-Gaussian MGE (green dashed) for Fornax UCD `48602..7664`, Milky Way star `48732..3824`, Gold South `48127..5040`, and Gold North `14375..4336`. While the Milky Way star tracks the empirical PSF down to $2\times 10^{-3} I_0$, both `48127..5040` and `14375..4336` display unmistakable `10×`-above-PSF extended halos out to $r = 1.15''$ nailed by `imcascade` MGE. *(e)* 48-trial synthetic PSF-convolved injection recovery ($I_E = 18.6, 19.5$) overlaid with the `6` real Milky Way stars (purple diamonds), calibrating the empirical VIS resolution floor at $R_{e,\min} \approx 0.06''$–$0.065''$. *(f)* `AstroPhot` low-$n$ Sérsic vs. `imcascade` MGE sizes across all `36` objects, highlighting the empirical `+7.5%` PSF width systematic (`STAR = 0.208"` vs. `GRID = 0.194"`).
+```
+
+### Key 2-D Modeling & PSF Calibration Findings (`records/s06_photoz_structure/s06c_euclid_vis_2d_summary.csv`)
+- **Direct Measurement of the DR1 `GRID-PSF-VIS` Width Systematic:** Across `34` tiles with in-tile empirical stars, the median official `GRID-PSF-VIS` FWHM is **`0.1936"`**, whereas the median empirical in-tile `STAR-PSF` FWHM is **`0.2081"`** (**`+0.0145"` / `+7.5%` wider**), directly confirming Euclid DR1 PSF under-sizing (`euclid_fun/kb/05_psf.md`). Using empirical `STAR-PSF` as primary and `|R_e(GRID) − R_e(STAR)|` as an explicit PSF systematic prevents false star resolution.
+- **Empirical VIS Resolution Floor ($R_{e,\min} \approx 0.060''\text{–}0.065''$):**
+  - On our `48`-trial synthetic PSF-convolved injection grid (`I_E = 18.6, 19.5`), models with $R_{e,\mathrm{true}} \le 0.04''$ give $\Delta\mathrm{BIC} < 0$ (unresolved), the onset of clean resolvability occurs at **$R_{e,\mathrm{true}} = 0.06''$** (`Re_low_n = 0.060"–0.062"`, `dBIC = +36 to +113`), and $R_{e,\mathrm{true}} = 0.08''\text{–}0.35''$ is recovered to **`< 1.5%` accuracy** by both `AstroPhot` and `imcascade` MGE (`0.120"`, `0.198"`, `0.345"`).
+  - All **`6 / 6` real Milky Way K/M stars** (`100%` specificity) are classified **`Unresolved_StarLike`** with `re_adopted = 0.028"–0.037"` (`star_re_low_n = 0.020"–0.038"`, `star_re_mge = 0.035"`, `star_dbic_mge = -4,654 to -11,837`).
+  - **`9 / 9` DESI/SDSS compact galaxies** (`100%` sensitivity) and **`6 / 8` Fornax UCDs** (`+1` `Marginally_Resolved` at `0.063"`; only the faintest $I_E = 19.99$ `0.051"` UCD falls below the `0.06"` floor) are recovered as resolved.
+- **All `13 / 13` Bright Gold + Silver Lonely-Sky Targets Are Unmistakably Resolved—Including `4812772302714535040`:**
+  - Every Gold + Silver target has **`star_dbic_low_n = +27,626 to +269,937`** and **`star_dbic_mge = +54,027 to +350,111`** (`14×` to `138×` above the brightest MW star's sub-pixel PSF mismatch, and opposite sign to stars' `-4,654` to `-11,837` MGE $\Delta\mathrm{BIC}$).
+  - Crucially, **`4812772302714535040`** (`Gold_South`) is **NOT** an isolated Milky Way star: its 1-D radial profile (Fig. 4, row 3) displays a sharp compact core (`R_e,MGE = 0.050"`) surrounded by a real **`10×`-above-PSF extended envelope out to $r = 1.15''$** (`star_re_low_n = 0.207"`, `free_n = 0.174"` at $n = 6.0$, `re_adopted = 0.129" ± 0.079"` matching MER's `0.127"`, `dBIC_mge = +54,027`)—the signature of a nucleated compact $z \approx 0.36$ galaxy (or bright foreground star projected onto a faint background halo).
+  - Furthermore, pairing `AstroPhot` low-$n$ Sérsic with non-parametric `imcascade` MGE proves that real compact early-type galaxies and UCDs have steep concentrated profiles ($n_{\mathrm{free}} \approx 2.5\text{–}6.0$): forcing $n \le 1.5$ systematically leaves bullseye core/wing residuals (Fig. 4, col. 3), whereas 6-Gaussian MGE tracks the VIS light profile over three decades in surface brightness (`r = 0.05"–1.15"`). Adopting `re_adopted = 0.5 * (Re_low_n + Re_MGE)` with model systematic `|Re_low_n − Re_MGE|` brackets both core and halo scales conservatively.
+
+---
+
+## 6. Unified $(M_V, R_e\,\mathrm{[pc]}, z)$ Phase Space: Local UCDs vs. Low-$z$ Compact-Relic ("Red Nugget") Galaxies
+
+Propagating each object's calibrated `EAZY_102ch_flat` $P(z)$ (`501` grid points), adopted VIS half-light radius $R_e'' \pm \sigma_{R_e}$, and dereddened observed optical+Euclid SED into rest-frame absolute magnitude $M_V(z) = m_{\mathrm{AB}}(0.550(1+z)\,\mu\mathrm{m}) - \mathrm{DM}(z) + 2.5\log_{10}(1+z)$ and physical radius $R_e(z) = \theta_e D_A(z)$ (`analyze_s06d_mag_size_redshift.py`) maps all `36` objects continuously across mutually exclusive physical regimes: **GCs/UCDs** ($D < 30\,\mathrm{Mpc}$, $5 \le R_e \le 150\,\mathrm{pc}$, $-14.5 \le M_V \le -8.0$), **Compact Ellipticals (cE)** ($100 \le R_e \le 700\,\mathrm{pc}$, $-18.5 < M_V < -14.0$), **Massive Compact / Relic Galaxies ("Red Nuggets")** ($z \ge 0.03$, $250 \le R_e \le 2{,}000\,\mathrm{pc}$, $M_V \le -18.5$), and **Normal Early-Type Galaxies** ($R_e > 2{,}000\,\mathrm{pc}$, $M_V \le -18.5$).
+
+```{figure} ../../../figures/s06_photoz_structure/fig05_s06d_mag_size_redshift_space.png
+:width: 100%
+:align: center
+
+**Figure 5:** Unified $(M_V, R_e\,\mathrm{[pc]}, z)$ phase-space census (`records/s06_photoz_structure/s06d_unified_ucd_and_relic_assessment.csv`). *(a)* Rest-frame $M_V$ vs. physical $R_e(z)$ showing literature physical regimes (shaded boxes), confirmed Fornax UCDs at $D = 20\,\mathrm{Mpc}$ (blue circles, landing cleanly in the GC/UCD box), DESI/SDSS compact galaxies at $z_{\mathrm{spec}}$ (orange squares), and the calibrated 68% (thick) and 95% (thin) $P(z)$ trajectories of all `12` Gold + `1` Silver lonely-sky targets (stars at $z_{\mathrm{med}}$, circles at upper 95% end $z_{975}$, open diamonds if forced to $D = 18\,\mathrm{Mpc}$). *(b)* Mutually exclusive posterior probability mass per target across the four physical regimes, alongside $z_{\mathrm{med}}$ and $R_e(z_{\mathrm{med}})$.
+```
+
+### Complete Unified Assessment of All 12 Gold + 1 Silver Lonely-Sky Targets (`records/s06_photoz_structure/s06d_unified_ucd_and_relic_assessment.csv`)
+
+| Gaia DR4 `source_id` | Group | VIS $R_e''$ (`low_n` / `MGE`) | $z_{\mathrm{med}}$ ($z_{975}$) | If $D = 18$ Mpc ($M_V$, $R_e$) | At $z_{\mathrm{med}}$ ($M_V$, $R_e$) | At upper $z_{975}$ ($M_V$, $R_e$) | $P_{\mathrm{UCD}}$ | $P_{\mathrm{Relic}}$ | Unified physical class |
+| --- | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | --- |
+| `4872386788083378048` | Gold S | `0.223"` (`0.223`/`0.223`) | `0.086` (`0.161`) | `-12.52`, `19 pc` | **`-19.32`, `370 pc`** | `-20.84`, `638 pc` | `0.36%` | **`90.2%`** | Low-$z$ compact relic / cE-transition |
+| `4743221079791371392` | Gold S | `0.203"` (`0.219`/`0.187`) | `0.116` (`0.160`) | `-12.27`, `18 pc` | **`-19.84`, `441 pc`** | `-20.63`, `577 pc` | `0.12%` | **`96.9%`** | Low-$z$ compact relic ("red nugget") |
+| `4755425482764342400` | Silver S | `0.190"` (`0.222`/`0.158`) | `0.127` (`0.221`) | `-12.30`, `17 pc` | **`-20.10`, `448 pc`** | `-21.46`, `700 pc` | `0.00%` | **`86.0%`** | Low-$z$ compact relic ("red nugget") |
+| `1437517823030654336` | Gold N | `0.144"` (`0.218`/`0.071`) | `0.137` (`0.185`) | `-12.54`, `13 pc` | **`-20.26`, `363 pc`** | `-20.92`, `462 pc` | **`0.92%`** | **`91.0%`** | Top low-$z$ tail; else ultra-compact relic |
+| `4741697564696041984` | Gold S | `0.202"` (`0.222`/`0.183`) | `0.143` (`0.195`) | `-12.17`, `18 pc` | **`-20.30`, `525 pc`** | `-21.07`, `675 pc` | `0.01%` | **`98.1%`** | Low-$z$ compact relic ("red nugget") |
+| `4733713911984999424` | Gold S | `0.186"` (`0.212`/`0.160`) | `0.162` (`0.198`) | `-12.07`, `16 pc` | **`-20.59`, `537 pc`** | `-21.11`, `629 pc` | `0.02%` | **`99.8%`** | Low-$z$ compact relic ("red nugget") |
+| `1708309536744574592` | Gold N | `0.140"` (`0.204`/`0.077`) | `0.178` (`0.231`) | `-12.05`, `12 pc` | **`-20.70`, `436 pc`** | `-21.35`, `533 pc` | `0.00%` | **`99.9%`** | Ultra-compact relic ("red nugget") |
+| `4968227437105436288` | Gold S | `0.180"` (`0.213`/`0.146`) | `0.211` (`0.293`) | `-12.05`, `16 pc` | **`-21.21`, `639 pc`** | `-22.06`, `811 pc` | `0.00%` | **`100.0%`** | Massive compact relic ("red nugget") |
+| `4954972652633720832` | Gold S | `0.178"` (`0.211`/`0.145`) | `0.220` (`0.315`) | `-12.33`, `16 pc` | **`-21.41`, `655 pc`** | `-22.30`, `848 pc` | `0.01%` | **`99.8%`** | Massive compact relic ("red nugget") |
+| `4880361962533978752` | Gold S | `0.251"` (`0.245`/`0.257`) | `0.258` (`0.318`) | `-12.15`, `22 pc` | **`-21.84`, `1039 pc`** | `-22.38`, `1202 pc` | `0.00%` | **`100.0%`** | Massive compact relic (`1.0 kpc`) |
+| `4812772302714535040` | Gold S | `0.129"` (`0.207`/`0.050`) | `0.356` (`0.409`) | `-11.85`, `11 pc` | `-22.23`, `663 pc` | `-22.55`, `723 pc` | `0.00%` | `100.0%` | Resolved core+halo ($z \approx 0.36$; star $\Delta\chi^2=+9.3$) |
+| `1701979098547689216` | Gold N | `0.157"` (`0.209`/`0.106`) | `0.469` (`0.499`) | `-11.73`, `14 pc` | `-23.16`, `957 pc` | `-23.30`, `990 pc` | `0.00%` | `100.0%` | Intermediate-$z$ luminous compact gal |
+| `1713086463794995584` | Gold N | `0.128"` (`0.204`/`0.052`) | `0.654` (`0.695`) | `-11.57`, `11 pc` | `-23.93`, `918 pc` | `-24.11`, `941 pc` | `0.00%` | `100.0%` | High-$z$ luminous compact core |
+
+---
+
+## 7. Synthesis & Scientific Takeaway
+
+1. **Stringent Evidence Against Bright ($G \le 20.0$) Lonely Local UCDs Across `1,428 deg²`:** While our pipeline cleanly recovers all `4` clean bright Fornax UCD controls as `Prime_Local_UCD` ($M_V = -11.6$ to $-12.6$, $R_e = 6\text{–}26\,\mathrm{pc}$ at $20\,\mathrm{Mpc}$), **`0 / 13`** bright Euclid lonely-sky candidates retain a dominant local-Universe posterior (`max P_UCD = 0.92%` on `1437517823030654336`, `0.36%` on `4872386788083378048`). Even without new slit spectroscopy, full-SED calibrated $P(z)$ pushes the expected lonely bright UCD count in `1,428 deg²` (`568.7 Mpc³` effective volume at $M_G = -11.5$) toward zero (`n_lonely < 5.27 × 10^-3 Mpc^-3` at 95% CL if spectroscopy confirms $N = 0$).
+2. **A High-Purity Low-$z$ Massive Compact / Relic Galaxy ("Red Nugget") Discovery Channel:** Directly addressing the second half of our Stage 6 question, **every single one of the `10` resolved $z = 0.086\text{–}0.258$ Gold+Silver targets (`9` Gold + `1` Silver) sits squarely inside the massive compact / relic galaxy locus—not only at $z_{\mathrm{med}}$ ($M_V = -19.3$ to $-21.8$, $R_e = 363\text{–}1{,}039\,\mathrm{pc}$), but EVEN at the upper 95% redshift limit $z_{975} = 0.16\text{–}0.32$ ($M_V = -20.6$ to $-22.4$, $R_e = 462\text{–}1{,}202\,\mathrm{pc}$), with `prob_normal_etg = 0.00%` for all `13 / 13` targets!** Because Gaia DR4's `ipd_frac_multi_peak` + Euclid `Option E_core` (`Re <= 0.35"`, `e <= 0.18`) selects round `0.13"–0.25"` spheroids with passive `0.4–5.0` µm SEDs, the exact same pipeline acts as a precision **isolated low-$z$ "red nugget" finder** across Euclid + SPHEREx!
+3. **Recommended Next Steps (for PI Decision):**
+   - **Option A — Faint-Tier ($20.0 < G \le 21.5$) Euclid DR1 + SPHEREx Lonely-UCD Search (`1,428 deg²`):** Push `1.5 mag` deeper (`~8×` larger effective local volume for $M_G = -10.5$ to $-11.5$ UCDs, where real lonely stripped nuclei are expected to be far more abundant!).
+   - **Option B — Dual-Science 4–8 m Optical Spectroscopy Packet:** Package the top `6` low-$z$ targets (`1437517823030654336`, `4872386788083378048`, `4743221079791371392`, `4741697564696041984`, `1708309536744574592`, plus `4812772302714535040`) for single-night 4–8 m slit spectroscopy (measuring exact $z_{\mathrm{spec}}$, velocity dispersion $\sigma_v$, and stellar population age/metallicity to test both the residual `0.9%` UCD tail and the "red nugget" relic hypothesis).
+   - **Option C — Expand the Compact-Relic Census Across All `1,428 deg²` of Euclid DR1 × SPHEREx:** Systematically harvest the isolated low-$z$ massive compact galaxy population ($M_V \le -19$, $R_e < 1.2\,\mathrm{kpc}$, $z < 0.25$) using the calibrated Stage 6 EAZY + VIS 2-D pipeline.

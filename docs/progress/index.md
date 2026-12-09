@@ -11,7 +11,7 @@ Current milestone status and chronological analysis reports for `bubbletea_dr4`.
 | **S04A** | 327.3 deg² Euclid-South pilot, real-sky Option D audit & Fornax-calibrated `Option E_core` | Done (2026-12-08) | {doc}`reports/2026-12-08_s04a_euclid_pilot`, `selector_euclid_v1.yaml` |
 | **S04B** | Full `14,850 deg²` bright ($G \le 20.0$) lonely-UCD search & Layer L4 archival vetoes | Done (2026-12-08) | {doc}`reports/2026-12-08_s04b_bright_allsky_search`, `3,031` L4 survivors (`14` Euclid `E_core`) |
 | **S05** | DR4 `EPOCH_ASTROMETRY`, Euclid-North DESI+SDSS audit & $D < 18\,\mathrm{Mpc}$ density | Done (bright tier, 2026-12-08) | {doc}`reports/2026-12-08_s05_bright_verification_and_density`, `12` Gold (`8` S + `4` N) & `n_lonely` |
-| **S06** | Calibrated EAZY+SPHEREx $P(z)$, Euclid PHZ/RGS audit (Phase 1) & 2-D VIS $(M, R_e, z)$ (Phase 2) | Phase 1 Done (2026-12-09) | {doc}`reports/2026-12-09_s06_photoz_and_2d_structure`, `E021`–`E022` |
+| **S06** | Calibrated EAZY+SPHEREx $P(z)$, Euclid PHZ/RGS audit, dual-PSF VIS 2-D fits & $(M_V, R_e, z)$ space | Done (2026-12-09) | {doc}`reports/2026-12-09_s06_photoz_and_2d_structure`, `E021`–`E024` |
 
 ## Milestone Reports
 

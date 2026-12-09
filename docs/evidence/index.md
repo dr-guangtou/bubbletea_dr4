@@ -607,7 +607,7 @@ eliminates `3` T3 high-$z$ background galaxies (`1713086463794995584`, `17019790
 
 ---
 
-## Stage 6 (Phase 1) — Photo-$z$ $P(z)$ Calibration & Euclid DR1 PHZ/RGS Audit
+## Stage 6 — Photo-$z$ $P(z)$ Calibration, Dual-PSF Euclid VIS 2-D Modeling & $(M_V, R_e, z)$ Space
 
 <div class="claim_list">
 
@@ -668,6 +668,67 @@ DECam `g - r = +0.86` break yielding `z = 0.356 ± 0.038` (`Euclid PHZ = 0.34`) 
   <span class="claim_meta_item"><span class="claim_meta_label">Record</span> <a class="record_badge" href="../records/s06_photoz_structure/s06b_gold_calibrated_pz.csv" title="records/s06_photoz_structure/s06b_gold_calibrated_pz.csv">s06b_gold_pz.csv</a></span>
   <span class="claim_meta_item"><span class="claim_meta_label">Script</span> <code>run_s06b_eazy_photoz.py</code></span>
   <span class="claim_meta_item"><span class="claim_meta_label">Script</span> <code>make_s06_phase1_figures.py</code></span>
+</div>
+</div>
+
+<div class="claim_card">
+<div class="claim_header">
+  <div class="claim_title_group">
+    <span class="claim_id">E023</span>
+    <span class="claim_title">Dual-PSF Euclid DR1 VIS 2-D structural modeling, +7.5% PSF systematic &amp; 0.06&Prime; resolution floor</span>
+  </div>
+  <span class="claim_status">Verified</span>
+</div>
+<div class="claim_body">
+
+Fitting all `36 / 36` master objects on full unmasked `51 × 51 px` (`5.1" × 5.1"`, masking only
+bad MER `FLAG` bits `0..3`) Euclid DR1 VIS stamps with both official `GRID-PSF-VIS` (HTTP Range
+reads) and in-tile empirical `STAR-PSF` stacks (`34 / 36` tiles) using `AstroPhot` (`PointSource`,
+low-$n$ Sérsic $0.5 \le n \le 1.5$, free-$n$ Sérsic) plus `imcascade` 6-Gaussian MGE establishes:
+**(i)** DR1 `GRID-PSF-VIS` is systematically narrower than real in-tile stars (**`0.1936"` vs.
+`0.2081"` median FWHM**, `+7.5%` empirical widening); **(ii)** a `48`-trial synthetic injection
+grid + `6 / 6` real Milky Way K/M stars (`100%` `Unresolved_StarLike`, `re_adopted = 0.028"–0.037"`,
+`dBIC_mge = -4,654 to -11,837`) calibrate the VIS resolution floor at **$R_{e,\min} \approx
+0.060''\text{–}0.065''$** (`< 1.5%` recovery bias for $0.08''\text{–}0.35''$); and **(iii)** all
+**`13 / 13` bright Gold + Silver candidates are unmistakably resolved** (`dBIC_low_n = +27,626 to
++269,937`, `dBIC_mge = +54,027 to +350,111`), including **`4812772302714535040`** (`Re_adopted =
+0.129"`, showing a compact `0.050"` MGE core surrounded by a `10×`-above-PSF halo to $r = 1.15''$).
+
+</div>
+<div class="claim_meta">
+  <span class="claim_meta_item"><span class="claim_meta_label">Record</span> <a class="record_badge" href="../records/s06_photoz_structure/s06c_euclid_vis_2d_summary.csv" title="records/s06_photoz_structure/s06c_euclid_vis_2d_summary.csv">s06c_vis_2d.csv</a></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Script</span> <code>fetch_s06c_euclid_vis_and_psfs.py</code></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Script</span> <code>run_s06c_2d_structure_fits.py</code></span>
+</div>
+</div>
+
+<div class="claim_card">
+<div class="claim_header">
+  <div class="claim_title_group">
+    <span class="claim_id">E024</span>
+    <span class="claim_title">Unified $(M_V, R_e\,\mathrm{[pc]}, z)$ census: 0 / 13 local UCDs vs. 10 low-$z$ compact-relic ("red nugget") candidates</span>
+  </div>
+  <span class="claim_status">Verified</span>
+</div>
+<div class="claim_body">
+
+Propagating calibrated `EAZY_102ch_flat` $P(z)$, dual-PSF VIS sizes $R_e'' \pm \sigma_{R_e}$, and
+bandwidth-stretched rest-frame $M_V(z)$ into continuous $(M_V, R_e\,\mathrm{[pc]}, z)$ trajectories
+recovers **`4 / 4`** clean bright Fornax UCD controls as `Prime_Local_UCD` ($M_V = -11.6$ to $-12.6$,
+$R_e = 6\text{–}26\,\mathrm{pc}$ at $20\,\mathrm{Mpc}$) and **`6 / 6`** Milky Way stars as
+`Unresolved_Star_or_PSF`, while revealing **`0 / 13`** bright Gold + Silver lonely-sky candidates
+with a dominant local-UCD posterior (`max P_UCD = 0.92%` on `1437517823030654336`). Simultaneously,
+**`10` resolved $z = 0.086\text{–}0.258$ targets (`9` Gold + `1` Silver)** fall squarely inside the
+massive compact / relic galaxy ("red nugget") locus (`P_Relic = 86.0%–100.0%`, `P_ETG = 0.00%`) both
+at $z_{\mathrm{med}}$ (**$M_V = -19.3$ to $-21.8$, $R_e = 363\text{–}1{,}039\,\mathrm{pc}$**) and at
+the upper 95% redshift limit $z_{975} = 0.16\text{–}0.32$ (**$M_V = -20.6$ to $-22.4$, $R_e =
+462\text{–}1{,}202\,\mathrm{pc}$**).
+
+</div>
+<div class="claim_meta">
+  <span class="claim_meta_item"><span class="claim_meta_label">Record</span> <a class="record_badge" href="../records/s06_photoz_structure/s06d_unified_ucd_and_relic_assessment.csv" title="records/s06_photoz_structure/s06d_unified_ucd_and_relic_assessment.csv">s06d_mag_size.csv</a></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Script</span> <code>analyze_s06d_mag_size_redshift.py</code></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Script</span> <code>make_s06_phase2_figures.py</code></span>
 </div>
 </div>
 
