@@ -649,7 +649,7 @@ def make_fig05_mag_size_redshift_space() -> None:
     ax_b.set_yticklabels(ylabels, fontsize=9.0)
     ax_b.set_xlim(0.0, 1.72)
     ax_b.set_xticks([0.0, 0.25, 0.50, 0.75, 1.00])
-    ax_b.set_xlabel(r"Posterior mass in $(M_V, R_e)$ regime")
+    ax_b.set_xlabel(r"Posterior probability in $(M_V, R_e)$ regime")
     ax_b.legend(
         loc="lower center",
         bbox_to_anchor=(0.45, 1.01),
