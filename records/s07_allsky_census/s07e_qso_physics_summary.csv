@@ -1,0 +1,6 @@
+cohort,n_sources,g_mag_med,bp_rp_med,z_spec_med,z_spec_iqr,gof_al_med,aen_mas_med,flux_excess_delta_med,phot_variable_score_med,frac_ls_extended_pct,ls_shape_r_med_arcsec,frac_ls_blended_gt015_pct,w1_minus_w2_vega_med,frac_w12_gt050_pct
+Stage1_Training_DESI_QSOs,1500,20.157,0.648,1.529,1.053-2.081,0.26,0.0,0.06,1.0,8.7,0.0,0.7,1.089,96.6
+Phase7E_All_Surviving_QSOs,1280,20.179,1.255,0.264,0.190-0.375,7.46,3.02,1.709,1.0,78.8,0.397,2.3,0.803,92.1
+Phase7E_LowZ_Host_Seyfert1_z<=0.6,1146,20.103,1.265,0.248,0.182-0.331,7.41,2.89,1.814,1.0,88.2,0.465,2.0,0.797,93.0
+Phase7E_MidHighZ_PSF_QSO_z>0.6,134,21.064,1.131,1.573,0.970-2.261,8.4,5.69,0.513,0.034,11.4,0.0,4.8,0.92,85.7
+Stage1_Confirmed_UCDs,285,20.832,1.177,0.004,0.003-0.005,11.1,6.98,1.624,0.031,44.4,0.0,13.7,-0.095,14.1

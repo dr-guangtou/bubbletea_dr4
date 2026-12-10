@@ -1,0 +1,11 @@
+source_id,desi_targetid,audit_regime,plot_in_fig06,gaia_ucd_tier,phot_g_mean_mag,bp_rp,z_spec,deltachi2,zwarn,tsnr2_qso,survey,program,healpix,ls_type,ls_shape_r_arcsec,euclid_sersic_re_arcsec,w1_minus_w2_vega,max_line_snr,verified_qso_lines
+1062634458752676608,39633497781962626,low_z_host_seyfert,True,Tier_1_HighProb,19.485,1.16,0.1529,33247.2,0,8.57,main,bright,7550,,,2.208,,170.8,Hb (30.8sig); [O iii] (47.8sig); Ha (170.8sig)
+4607746919240467328,39632967127011508,low_z_host_seyfert,True,Tier_1_HighProb,19.77,1.222,0.2076,71454.0,0,5.26,main,bright,32740,SER,0.653,,0.804,192.2,Hb (27.4sig); [O iii] (133.7sig); Ha (192.2sig)
+1116922742296552576,39633462633694332,low_z_host_seyfert,True,Tier_1_HighProb,21.189,1.303,0.3705,1144.4,0,9.81,main,bright,7936,,,0.6,,42.1,[O iii] (6.3sig); Ha (42.1sig)
+1287272552692107264,39632941218794144,mid_z_psf_qso,True,Tier_1_HighProb,21.327,0.897,0.8531,1201.3,0,33.38,sv3,dark,9146,PSF,0.0,,0.65,19.6,Mg ii (19.6sig); Hb (17.7sig); [O iii] (17.3sig)
+5165293455907431168,39627586879360774,mid_z_psf_qso,True,Tier_1_HighProb,21.122,1.105,1.4047,897.6,0,28.34,main,dark,36701,PSF,0.0,,0.788,19.6,C iv (16.3sig); C iii] (10.2sig); Mg ii (19.6sig)
+4452699798150991360,39628017475000099,mid_z_psf_qso,True,Tier_1_HighProb,20.949,0.789,1.9101,2262.2,0,36.49,main,dark,31638,PSF,0.0,,2.789,38.4,C iv (38.4sig); C iii] (13.2sig); Mg ii (16.5sig)
+4553058241667892608,39628296979223921,high_z_lya_qso,True,Tier_1_HighProb,21.211,1.219,2.3378,5875.8,0,85.04,main,dark,32351,PSF,0.0,,1.203,49.4,Lya (49.4sig); C iv (41.1sig); C iii] (21.4sig); Mg ii (13.6sig)
+1480688600906699392,39632991210701812,high_z_lya_qso,True,Tier_1_HighProb,21.277,1.239,2.9752,11510.5,0,150.12,main,dark,10520,PSF,0.0,,0.674,78.0,Lya (78.0sig); C iv (44.2sig); C iii] (25.3sig)
+1740910400105612800,39628000865552064,high_z_lya_qso,True,Tier_1_HighProb,21.074,1.333,4.087,6856.3,0,32.47,main,dark,12369,PSF,0.0,,0.718,23.9,Lya (23.9sig); C iv (8.0sig)
+1298055841178850688,39628319120950217,lowest_deltachi2_audit,False,Tier_1_HighProb,21.157,1.102,1.3262,10.9,0,32.6,main,dark,9223,PSF,0.0,,1.145,6.5,C iii] (5.2sig); Mg ii (6.5sig)
