@@ -20,9 +20,9 @@
      99\% star locus ($-2.68$) and $|\Delta\theta| \le 4.5\sigma$};
 
   \node[main, below=of euclid_vis] (euclid_core)
-    {\textbf{Option $\mathrm{E}_{\rm core}$ galaxy rejection}\\
+    {\textbf{Option $\mathrm{E}_{\rm core}$ galaxy rejection (tightened)}\\
      $\texttt{MUMAX\_MINUS\_MAG} \le -1.60$, $R_e \le 0.35''$,\\
-     $G - I_E \le 1.45$, $e \le 0.25$, passive NISP};
+     $G - I_E \le 1.45$, $e \le 0.18$, L1 QSO/variability veto};
 
   \node[main, below=of euclid_core] (layer_l4)
     {\textbf{Layer L4 archival and host vetoes}\\
@@ -35,9 +35,9 @@
      model (M2) vs.\ 5p motion (M1/M3); $|\mathrm{PM}| \le 3.5\sigma$};
 
   \node[output, text width=7.2cm, minimum height=11.5mm, below=of epoch_astro] (gold_out)
-    {\textbf{Ranked Gold / Silver lonely UCD shortlist}\\
-     Multi-scale Legacy + Euclid VIS/RGB cutout QA\\
-     and $D < 18\,\mathrm{Mpc}$ space-density constraint};
+    {\textbf{12 Gold + 1 Silver lonely UCD shortlist}\\
+     All-Euclid ($1{,}428\,\mathrm{deg}^2$: 8 South + 4 North)\\
+     handed to Stage 5D--6 SED and 2-D VIS modeling};
 
   \foreach \a/\b in {optd_in/euclid_vis, euclid_vis/euclid_core, euclid_core/layer_l4, layer_l4/epoch_astro, epoch_astro/gold_out}
     \draw[flow] (\a) -- (\b);
@@ -54,7 +54,7 @@
   \node[check, side, left=14mm of euclid_core] (fornax_chk)
     {\textbf{Check}: 65 confirmed Fornax\\
      UCDs in Euclid DR1; 93.0\%\\
-     retention of Option E UCDs};
+     retention (44/44 at $e \le 0.18$)};
 
   \node[input, side, left=14mm of layer_l4] (sga_in)
     {\textbf{SGA-2020 and galaxy census}\\

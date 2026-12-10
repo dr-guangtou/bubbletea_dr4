@@ -13,12 +13,12 @@ Cluster ($D < 18\,\mathrm{Mpc}$).
     <span class="target_meta_value">Gaia DR4 (J2017.5 · 66 mo)</span>
   </div>
   <div class="target_meta_item">
-    <span class="target_meta_label">Imaging + IR</span>
-    <span class="target_meta_value">Legacy DR10.1 + unWISE (60.7% sky)</span>
+    <span class="target_meta_label">Optical + Space IR</span>
+    <span class="target_meta_value">Legacy DR10.1 + Euclid DR1 + SPHEREx</span>
   </div>
   <div class="target_meta_item">
-    <span class="target_meta_label">Optional Spec</span>
-    <span class="target_meta_value">DESI DR1 &amp; SDSS DR18</span>
+    <span class="target_meta_label">Archival Spec</span>
+    <span class="target_meta_value">DESI DR1, SDSS DR18 &amp; SIMBAD</span>
   </div>
   <div class="target_meta_item">
     <span class="target_meta_label">Fast-Track Volume</span>
@@ -55,15 +55,15 @@ dual-backend architecture, and SHA-256 provenance manifests.
 :link: methods/index
 :link-type: doc
 
-First-principles Gaia DR4 + Legacy/WISE selection layers (`L0`–`L5`), locked
-YAML run configs, and DR4 DataLink epoch-astrometry verification methods.
+First-principles Gaia DR4 + Legacy/WISE selection (`L0`–`L4`), Euclid `Option E_core`,
+DR4 `EPOCH_ASTROMETRY`, `102`-ch SPHEREx `EAZY` $P(z)$, and dual-PSF VIS 2-D modeling.
 :::
 
 :::{grid-item-card} Evidence & Claims Ledger
 :link: evidence/index
 :link-type: doc
 
-Traceable registry linking every verified quantitative finding (`E001`+) to
+Traceable registry linking every verified quantitative finding (`E001`–`E024`) to
 committed `records/` tables, YAML run configs, and SHA-256 provenance receipts.
 :::
 
@@ -71,7 +71,7 @@ committed `records/` tables, YAML run configs, and SHA-256 provenance receipts.
 :link: progress/index
 :link-type: doc
 
-Stage-by-stage milestone status board (`S00`–`S05`) and chronological dated
+Stage-by-stage milestone status board (`S00`–`S06`) and chronological dated
 analysis reports across the multi-stage auto-research run.
 :::
 
@@ -134,13 +134,22 @@ plus full `14,850.2 deg²` bright ($G \le 20.0$) sweep (`5,134` Option D $\to$
 `3,031` L4 unvetoed; `14` Euclid `Option E_core`; `E013`–`E016`).
 :::
 
-:::{grid-item-card} Stage 5: Bright DR4 Verification & Space Density *(Done — Bright Tier)*
+:::{grid-item-card} Stage 5: Bright DR4 Verification, SPHEREx & Space Density *(Done — Bright Tier)*
 :link: progress/reports/2026-12-08_s05_bright_verification_and_density
 :link-type: doc
 
-Calibrated Gaia DR4 `EPOCH_ASTROMETRY` (`11/12` UCDs vs. `0/12` stars/NSS),
-Euclid-North $\times$ DESI $\times$ SDSS audit (`351.8 deg²`), **`12` Gold**
-(`8` S + `4` N, `e <= 0.18`), and All-Euclid space-density constraint (`E017`–`E019`).
+Calibrated DR4 `EPOCH_ASTROMETRY` (`11/12` UCDs vs. `0/12` stars/NSS), Euclid-North
+$\times$ DESI $\times$ SDSS audit (`351.8 deg²`), **`12` Gold** (`8` S + `4` N, `e <= 0.18`),
+`XP` + deblended SPHEREx spectrophotometry, and space-density constraint (`E017`–`E020`).
+:::
+
+:::{grid-item-card} Stage 6: Calibrated $P(z)$, Dual-PSF VIS 2-D & $(M_V, R_e, z)$ *(Done)*
+:link: progress/reports/2026-12-09_s06_photoz_and_2d_structure
+:link-type: doc
+
+Exact `102`-ch SPHEREx LVF flat-prior `EAZY` $P(z)$ ($\sigma_{\mathrm{NMAD}} = 0.0109$),
+Euclid `PHZ`/`RGS` audit, dual-PSF VIS 2-D modeling (`+7.5%` PSF bias; $0.06''$ floor),
+and $(M_V, R_e, z)$ census (`0/13` local UCDs; `10` compact-galaxy contaminants; `E021`–`E024`).
 :::
 
 ::::

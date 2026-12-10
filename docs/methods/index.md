@@ -27,11 +27,12 @@ astrometric motion significance, and empirical 49,990-star flux-excess locus
 (`s01_v1.yaml`); (2) frozen first-principles selection (`selector_v1.yaml`);
 (3) nested HEALPix order-8 local-volume isolation masking (`s03_v1.yaml`,
 leaving $14{,}850\,\mathrm{deg}^2$ inside Legacy Survey DR10.1); and (4)
-multi-modal verification across archival spectroscopy, Gaia DR4
-`EPOCH_ASTROMETRY`, `XP` spectra, and multi-scale cutouts. Independent checks
-(purple dashed) and the stratified selection-function / Poisson uncertainty
-model (orange) enter from the right. TikZ source:
-`docs/methods/flowcharts/pipeline_overview.tex`.
+multi-modal verification across Euclid DR1 (`1,428 deg²`), archival spectroscopy,
+Gaia DR4 `EPOCH_ASTROMETRY` &amp; `XP` spectra, deblended `102`-channel SPHEREx
+`EAZY` $P(z)$, dual-PSF Euclid VIS 2-D structural modeling, and $(M_V, R_e, z)$
+phase space. Independent checks (purple dashed) and the stratified
+selection-function / Poisson uncertainty model (orange) enter from the right.
+TikZ source: `docs/methods/flowcharts/pipeline_overview.tex`.
 
 </figcaption>
 </figure>
@@ -96,15 +97,16 @@ Layer L4 archival & SGA-2020 host vetoes, and Gaia DR4 DataLink `EPOCH_ASTROMETR
 </div>
 <figcaption>
 
-**Figure 3 — Euclid DR1 `Option E_core`, Layer L4 archival vetoes, and Gaia DR4
+**Figure 3 — Euclid DR1 `Option E_core` (tightened to $e \le 0.18$), Layer L4 archival vetoes, and Gaia DR4
 `EPOCH_ASTROMETRY` verification cascade.** Calibrated directly on 864 local pilot
 stars and 65 spectroscopically confirmed Fornax UCDs in Euclid DR1 MER-wide,
-`Option E_core` retains 93.0% of Option E confirmed UCDs while rejecting 14/14
+`Option E_core` retains 93.0% of Option E confirmed UCDs (`44 / 44` at $e \le 0.18$) while rejecting 14/14
 DESI $z > 0.09$ compact galaxies and reducing pilot candidates by 28.7× ($1{,}805 \to 63$).
 Layer L4 cross-matches DESI DR1 (preserving $v > 250\,\mathrm{km\,s^{-1}}$ `STAR`
 entries), SDSS DR18, SIMBAD Harvard TAP, and SGA-2020 ($d < 1.5\,R_{26}$), followed
 by transit-level AF1–AF9 `EPOCH_ASTROMETRY` static-extension ($\cos 2\psi, \cos 3\psi$)
-vs.\ 5-parameter motion refitting. TikZ source:
+vs.\ 5-parameter motion refitting to produce the `12` Gold + `1` Silver shortlist across
+`1,428 deg²` (`8` South + `4` North). TikZ source:
 `docs/methods/flowcharts/selector_option_e_and_verification.tex`.
 
 </figcaption>
@@ -112,7 +114,41 @@ vs.\ 5-parameter motion refitting. TikZ source:
 
 ---
 
-## 4. Reproducible Configuration & Figure Standards
+## 4. Spectrophotometric $P(z)$, Dual-PSF VIS 2-D Modeling & $(M_V, R_e, z)$ Space (Stages 5D–6)
+
+To break the fundamental angular-size degeneracy between local ($D < 18\,\mathrm{Mpc}$)
+UCDs ($10\text{–}30\,\mathrm{pc}$) and isolated low-$z$ ($z = 0.08\text{–}0.26$) compact
+background galaxies ($0.36\text{–}1.04\,\mathrm{kpc}$; see {doc}`../knowledgebase/intermediate_compact_galaxies`),
+Stages 5D and 6 cascade the Gold/Silver shortlist through deblended `0.36–5.0 µm`
+spectrophotometry, calibrated multi-template `EAZY` $P(z)$, dual-PSF Euclid VIS 2-D
+structural modeling, and continuous $(M_V, R_e\,\mathrm{[pc]}, z)$ phase-space integration:
+
+<figure class="flowchart_figure">
+<div class="flowchart_frame">
+
+![Stage 5D-6 SPHEREx 102-ch EAZY P(z), dual-PSF Euclid VIS 2-D modeling, and (M_V, R_e, z) pipeline flowchart](../../figures/methods/stage5d_6_sed_and_2d_verification.png)
+
+</div>
+<figcaption>
+
+**Figure 4 — Stage 5D–6 multi-wavelength spectrophotometric $P(z)$, dual-PSF Euclid VIS 2-D modeling, and $(M_V, R_e, z)$ classification pipeline.** Combines `gaiaxpy 3.0`-calibrated Gaia DR4 `MEAN_SPECTRUM_XP` with `spherex_psb` joint neighbor-deblended forced photometry (`102` exact DR1 LVF channels), flat-prior `EAZY` (`APPLY_PRIOR=n`) + `120` BT-Settl stellar models (rejecting biased Euclid DR1 `PHZ` and $z < 0.3$ `SPE` grism redshifts), full-stamp (`FLAG & 0x0F == 0`) dual-PSF (`STAR-PSF` primary vs. `GRID-PSF-VIS` systematic) `AstroPhot` + `imcascade` 6-Gaussian MGE fits, and calibrated 68%/95% $P(z)$ trajectories in $(M_V, R_e\,\mathrm{[pc]}, z)$ space. TikZ source: `docs/methods/flowcharts/stage5d_6_sed_and_2d_verification.tex`.
+
+</figcaption>
+</figure>
+
+### Locked Stage 5D–6 Calibration & Modeling Standards
+
+| Component | Verified specification & safeguard | Empirical calibration anchor |
+| --- | --- | --- |
+| **SPHEREx + XP SED** | `spherex_psb` joint ePSF deblending (`15–45` Euclid+Gaia neighbors); auto-mask blended AllWISE `W1/W2` vs. SPHEREx `3.3 µm` | `SPHEREx(1.8 µm)/Euclid H_E = 1.083` median; proves AllWISE blend on `4812772302714535040` (`175 -> 31 uJy`) |
+| **Photo-$z$ $P(z)$** | `eazy==0.8.7` (`tweak_fsps_QSF_12_v3`), `557` exact curves (`102` SPHEREx LVFs), **flat prior (`APPLY_PRIOR=n`)**, `+120` BT-Settl stars | `200` `sdss48k` gals: $\sigma_{\mathrm{NMAD}} = 0.0054$, `70%/91%` cov.; `9` compact gals: $\sigma_{\mathrm{NMAD}} = 0.0109$ (`4.8×` better than Euclid `PHZ`) |
+| **Euclid DR1 VIS 2-D** | Full `51×51 px` stamps (`(FLAG & 0x0F) != 0` only; keep informational bits `18/23/24`); **empirical `STAR-PSF` primary** + `GRID-PSF-VIS` systematic (`+7.5%` FWHM bias) | `6 / 6` MW stars `Unresolved_StarLike` ($R_e \le 0.037''$); `48`-trial injections calibrate $R_{e,\min} \approx 0.060''\text{–}0.065''$ (`<1.5%` bias at $0.08''\text{–}0.35''$) |
+| **UCD Profile Standard** | Non-parametric `imcascade` 6-Gaussian MGE for accurate total $R_e$; future parametric resolved UCD decompositions use **King core + extended low-$n$/exponential Sérsic envelope** (never single high-$n$ Sérsic alone) | Matches HST two-component UCD structure (Voggel+16 mean $n = 3.82$, Ahn+18, Liu+20) and tracks VIS profiles over `3` decades (`r = 0.05"–1.15"`) |
+| **$(M_V, R_e, z)$ Space** | Bandwidth-stretched rest-frame $M_V(z)$ & physical $R_e(z)$ across 68%/95% $P(z)$ (`D = 18 Mpc`, $z_{\mathrm{med}}$, $z_{975}$) in mutually exclusive UCD / cE / Compact Relic / ETG regimes | `4 / 4` clean Fornax UCDs $\to$ `Prime_Local_UCD`; `6 / 6` MW stars $\to$ `Unresolved_Star_or_PSF`; `0 / 13` bright Gold/Silver local UCDs |
+
+---
+
+## 5. Reproducible Configuration & Figure Standards
 
 <div class="claim_list">
 

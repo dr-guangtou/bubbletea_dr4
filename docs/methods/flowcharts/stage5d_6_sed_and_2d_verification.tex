@@ -1,0 +1,109 @@
+% Stage 5D-6 spectrophotometric P(z), dual-PSF VIS 2-D modeling, and (M_V, R_e, z) pipeline.
+% One message: How Gold/Silver candidates are separated into local UCDs vs. compact background
+% galaxies using deblended SPHEREx 102-ch EAZY P(z) and dual-PSF Euclid VIS 2-D modeling.
+\documentclass[border=6pt]{standalone}
+\input{flowchart_style}
+\begin{document}
+\begin{tikzpicture}[node distance=5.5mm]
+  \tikzset{main/.style={process, text width=7.8cm, minimum height=11.5mm},
+           side/.style={text width=5.5cm, minimum height=9.5mm}}
+
+  % Main vertical chain
+  \node[input, text width=7.8cm, minimum height=11.5mm] (shortlist_in)
+    {\textbf{Bright Gold / Silver candidates + controls}\\
+     12 Gold + 1 Silver ($1{,}428\,\mathrm{deg}^2$ Euclid lonely sky)\\
+     + 8 Fornax UCDs, 9 DESI/SDSS gals, 6 MW stars};
+
+  \node[main, below=of shortlist_in] (spx_xp)
+    {\textbf{0.36--5.0\,$\mu$m deblended SED (Stage 5D)}\\
+     Gaia DR4 \texttt{MEAN\_SPECTRUM\_XP} (\texttt{gaiaxpy 3.0}) +\\
+     \texttt{spherex\_psb} ePSF forced phot.\ (15--45 neighbors)};
+
+  \node[main, below=of spx_xp] (eazy_pz)
+    {\textbf{Calibrated 102-ch LVF \texttt{EAZY} $P(z)$ (S6A--B)}\\
+     557 exact curves (102 SPHEREx LVFs + Euclid/opt.),\\
+     flat prior (\texttt{APPLY\_PRIOR=n}) + 120 BT-Settl stars};
+
+  \node[main, below=of eazy_pz] (vis_2d)
+    {\textbf{Dual-PSF Euclid VIS 2-D modeling (S6C)}\\
+     Unmasked $51\times 51$ stamps (\texttt{FLAG \& 0x0F == 0});\\
+     \texttt{AstroPhot} S\'ersic + \texttt{imcascade} 6-Gaussian MGE};
+
+  \node[main, below=of vis_2d] (mag_size)
+    {\textbf{Continuous $(M_V, R_e\,[\mathrm{pc}], z)$ space (S6D)}\\
+     Propagate calibrated 68\%/95\% $P(z)$ and $R_e \pm \sigma_{R_e}$\\
+     at $D=18\,\mathrm{Mpc}$, $z_{\rm med}$, and upper $z_{975}$};
+
+  \node[output, text width=7.8cm, minimum height=11.5mm, below=of mag_size] (verdict_out)
+    {\textbf{Unified physical classification}\\
+     4/4 clean Fornax UCDs $\to$ Prime Local UCD;\\
+     0/13 bright Gold/Silver UCDs; 10 compact gals};
+
+  \foreach \a/\b in {shortlist_in/spx_xp, spx_xp/eazy_pz, eazy_pz/vis_2d, vis_2d/mag_size, mag_size/verdict_out}
+    \draw[flow] (\a) -- (\b);
+
+  \foreach \n/\s in {1/spx_xp, 2/eazy_pz, 3/vis_2d, 4/mag_size}
+    \node[stepnumber] at (\s.north west) {\n};
+
+  % Left inputs and independent calibrations
+  \node[input, side, left=14mm of spx_xp] (spx_in)
+    {\textbf{SPHEREx DR1 + QR3 + NEP}\\
+     654+ R7 cutouts; exact LVFs from\\
+     \texttt{dr1\_spectral\_channels} FITS};
+
+  \node[check, side, left=14mm of eazy_pz] (sdss_chk)
+    {\textbf{Check}: 200 \texttt{sdss48k} gals\\
+     ($\sigma_{\rm NMAD}=0.0054$, 70\%/91\% cov.);\\
+     9 compact gals ($\sigma_{\rm NMAD}=0.0109$)};
+
+  \node[input, side, left=14mm of vis_2d] (psf_in)
+    {\textbf{Dual VIS PSFs (34/36 in-tile)}\\
+     Official \texttt{GRID-PSF} ($0.194''$) via\\
+     HTTP Range + \texttt{STAR-PSF} ($0.208''$)};
+
+  \node[check, side, left=14mm of mag_size] (ctrl_chk)
+    {\textbf{Check}: 6/6 MW stars unresolved\\
+     ($R_e \le 0.037''$); 48-trial injections\\
+     set floor $R_{e,\min} \approx 0.060''$--$0.065''$};
+
+  \draw[flow] (spx_in) -- (spx_xp);
+  \draw[checkflow] (sdss_chk) -- (eazy_pz);
+  \draw[flow] (psf_in) -- (vis_2d);
+  \draw[checkflow] (ctrl_chk) -- (mag_size);
+
+  % Right systematic safeguards / caveats (orange)
+  \node[errorpart, side, right=14mm of spx_xp] (wise_guard)
+    {\textbf{Blended WISE guard}\\
+     Masks AllWISE $W1/W2$ when\\
+     neighbor-blended vs.\ SPHEREx};
+
+  \node[errorpart, side, right=14mm of eazy_pz] (euclid_caveat)
+    {\textbf{DR1 PHZ / RGS caveats}\\
+     Rejects biased COSMOS PHZ and\\
+     $z < 0.3$ RGS Pa$\beta \to$ H$\alpha$ errors};
+
+  \node[errorpart, side, right=14mm of vis_2d] (psf_sys)
+    {\textbf{+7.5\% PSF \& profile budget}\\
+     Empirical \texttt{STAR-PSF} primary;\\
+     MGE tracks 2-comp.\ core+halo};
+
+  \node[errorpart, side, right=14mm of verdict_out] (contam_note)
+    {\textbf{Background characterization}\\
+     $z=0.09$--$0.26$, $\log M_* \approx 9.4$--$10.6$\\
+     compact gals logged (KB-04)};
+
+  \draw[errorflow] (spx_xp) -- (wise_guard);
+  \draw[errorflow] (eazy_pz) -- (euclid_caveat);
+  \draw[errorflow] (vis_2d) -- (psf_sys);
+  \draw[errorflow] (verdict_out) -- (contam_note);
+
+  % Legend
+  \matrix[below=7mm of verdict_out, column sep=3mm, nodes={font=\footnotesize}] {
+    \node[input, swatch] {}; & \node {Input}; &
+    \node[process, swatch] {}; & \node {Processing}; &
+    \node[errorpart, swatch] {}; & \node {Systematic / guard}; &
+    \node[output, swatch] {}; & \node {Result}; &
+    \node[check, swatch] {}; & \node {Independent check}; \\
+  };
+\end{tikzpicture}
+\end{document}

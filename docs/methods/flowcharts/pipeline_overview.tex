@@ -5,11 +5,11 @@
 \input{flowchart_style}
 \begin{document}
 \begin{tikzpicture}[node distance=5.5mm]
-  \tikzset{main/.style={process, text width=6.9cm, minimum height=11.5mm},
-           side/.style={text width=5.2cm, minimum height=9.5mm}}
+  \tikzset{main/.style={process, text width=7.4cm, minimum height=11.5mm},
+           side/.style={text width=5.4cm, minimum height=9.5mm}}
 
   % Main pipeline chain (top to bottom)
-  \node[input, text width=6.9cm, minimum height=11.5mm] (gaia_raw)
+  \node[input, text width=7.4cm, minimum height=11.5mm] (gaia_raw)
     {\textbf{Gaia DR4 sky catalogs}\\
      LSDB HATS \texttt{gaia\_dr4} ($2.00\times 10^9$ rows) and\\
      ESA TAP (\texttt{all\_source}, \texttt{spurious\_signal}, NSS)};
@@ -30,14 +30,14 @@
      $14{,}850\,\mathrm{deg}^2$ lonely sky in Legacy DR10.1};
 
   \node[main, below=of isolate] (verify)
-    {\textbf{Euclid audit and verification (Stages 4--5)}\\
-     Euclid DR1 Option $\mathrm{E}_{\rm core}$, Layer L4 vetoes,\\
-     DR4 \texttt{EPOCH\_ASTROMETRY}, and cutout QA};
+    {\textbf{Euclid, SPHEREx, and 2-D verification}\\
+     Option $\mathrm{E}_{\rm core}$ ($e \le 0.18$), L4, \texttt{EPOCH\_ASTROMETRY},\\
+     102-ch EAZY $P(z)$, dual-PSF VIS 2-D, $(M_V, R_e, z)$};
 
-  \node[output, text width=6.9cm, minimum height=11.5mm, below=of verify] (catalog)
-    {\textbf{Verified lonely UCD catalog}\\
-     Ranked candidates and space-density\\
-     constraint for $D < 18\,\mathrm{Mpc}$};
+  \node[output, text width=7.4cm, minimum height=11.5mm, below=of verify] (catalog)
+    {\textbf{Verified lonely UCD catalog and limits}\\
+     Local UCD posteriors, compact-galaxy audit,\\
+     and $D < 18\,\mathrm{Mpc}$ space-density bounds};
 
   \foreach \a/\b in {gaia_raw/calibrate, calibrate/select, select/isolate, isolate/verify, verify/catalog}
     \draw[flow] (\a) -- (\b);
@@ -62,9 +62,9 @@
      and 754 groups ($D \le 30\,\mathrm{Mpc}$)};
 
   \node[input, side, left=14mm of verify] (spec_in)
-    {\textbf{Euclid DR1 and archives}\\
-     VIS/NISP ($1{,}182\,\mathrm{deg}^2$), DESI,\\
-     SDSS DR18, SIMBAD, SGA-2020};
+    {\textbf{Euclid, SPHEREx, and archives}\\
+     VIS/NISP ($1{,}428\,\mathrm{deg}^2$), SPHEREx\\
+     102-ch, DESI, SDSS, SIMBAD, SGA};
 
   \draw[flow] (locus_in) -- (calibrate);
   \draw[flow] (legacy_in) -- (select);
