@@ -55,11 +55,17 @@ def test_gaia_scorer_kinematic_penalty_and_json_roundtrip(tmp_path: Path) -> Non
     assert pen[0] == 0.0 and pen[1] == 0.0 and pen[2] == 0.0
     assert pen[3] < 0.0 and pen[4] < pen[3]
 
-    frozen = REPO_ROOT / "config" / "runs" / "s07_allsky_census" / "s07c_gaia_scorer_v1.json"
+    frozen = REPO_ROOT / "config" / "runs" / "s07_allsky_census" / "s07c_gaia_scorer_v1_1.json"
     if frozen.exists():
         scorer = MultiTierGaiaScorer.load_json(frozen)
         assert scorer.tau_tier1 > scorer.tau_tier2
         assert set(scorer.heads.keys()) == {"vs_star", "vs_qso", "vs_galaxy"}
+        # Verify v1.1 contains zero missingness-bonus shortcut flags
+        for head in scorer.heads.values():
+            assert "sea_missing" not in head.features
+            assert "aen_missing" not in head.features
+            assert "spur_missing" not in head.features
+            assert "g_centered" not in head.features
         # Synthetic UCD vs unresolved star vs extended galaxy check
         synth = pd.DataFrame(
             [

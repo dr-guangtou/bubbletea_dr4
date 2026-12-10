@@ -733,3 +733,154 @@ the upper 95% redshift limit $z_{975} = 0.16\text{–}0.32$ (**$M_V = -20.6$ to 
 </div>
 
 </div>
+
+---
+
+## Stage 7 — All-Sky Extragalactic Lonely-UCD Census & Dual-Use Local Host Atlas
+
+<div class="claim_list">
+
+<div class="claim_card">
+<div class="claim_header">
+  <div class="claim_title_group">
+    <span class="claim_id">E025</span>
+    <span class="claim_title">Order-6 Gaia DR4 density/crowding/dust mask (26,970 deg&sup2;) &amp; dual-use <em>D</em> &le; 50 Mpc local host atlas (9,816 galaxies)</span>
+  </div>
+  <span class="claim_status">Verified</span>
+</div>
+<div class="claim_body">
+
+Aggregating 100.00% of Gaia DR4 (`2,000,033,276` sources across all `192` order-2 tiles) onto
+HEALPix order-6 (`49,152` pixels, `0.8393 deg^2`/px) with GaiaUnlimited empirical crowding `M10`,
+SF11 `E(B-V) = 0.86 × SFD98`, and LMC/SMC/`147` Harris MW GC masks yields **`26,969.9 deg^2`**
+(`65.4%` of sky) under `|b| >= 15 deg`, `Sigma_*(G <= 21.5) <= 30,000 deg^-2`, `E(B-V) <= 0.20`,
+and `min(M10) >= 20.5` (`+4,207 deg^2` over `|b| >= 25 deg`). Combining LVG + Cosmicflows-4 +
+HECATE v1.1 + Kourkchi &amp; Tully (2017) produces **`9,816` deduplicated hosts** (`D <= 50 Mpc`,
+`log M* >= 8.5`; `91.6%` non-$z$ at `0–15 Mpc`, `75.2%` at `15–25 Mpc`, `14 / 14` benchmark hosts
+verified). Locking PI-approved Option A (`D <= 40 Mpc, log M* >= 9.5, max(200 kpc, 1.0 R_vir)`,
+`3,263` hosts) retains **`22,827.9 deg^2`** primary lonely sky (`4,141.9 deg^2` host-search zones),
+with auxiliary flags `is_lonely_strict_1p5rvir` (`20,056.6 deg^2`) and `is_lonely_d50_m90` (`21,190.5 deg^2`).
+
+</div>
+<div class="claim_meta">
+  <span class="claim_meta_item"><span class="claim_meta_label">Record</span> <a class="record_badge" href="../records/s07_allsky_census/s07a_density_dust_mask_tradeoff.csv" title="records/s07_allsky_census/s07a_density_dust_mask_tradeoff.csv">s07a_mask.csv</a></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Record</span> <a class="record_badge" href="../records/s07_allsky_census/s07b_exclusion_tradeoff_matrix.csv" title="records/s07_allsky_census/s07b_exclusion_tradeoff_matrix.csv">s07b_tradeoff.csv</a></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Config</span> <code>s07_mask_v1.yaml</code></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Script</span> <code>freeze_s07_locked_mask.py</code></span>
+</div>
+</div>
+
+<div class="claim_card">
+<div class="claim_header">
+  <div class="claim_title_group">
+    <span class="claim_id">E026</span>
+    <span class="claim_title">Independent vetting of non-Gaia UCD candidates &amp; Gaia DR4 proper-motion contamination audit in published lists</span>
+  </div>
+  <span class="claim_status">Verified</span>
+</div>
+<div class="claim_body">
+
+Cross-matching `933` unique non-Gaia-selected UCD candidates (`Liu+2020/2015`, `Dumont+2022`,
+`Fahrion+2019`, `Saifollahi+2021`, `Blakeslee+2008`, `Chiboucas+2011`; excluding Gaia-selected
+`Voggel+2020`) to Gaia DR4 yields `369` unique matches disjoint from our `285` spectroscopic UCDs.
+Gaia DR4 kinematics alone (`astro_zero_sig > 4.5` or DR4 NSS) veto **`200 / 369` (`54.2%`)** as
+foreground Milky Way stars — specifically **`60.6%` (`160 / 264`)** of Gaia-matched `Dumont+2022`
+Cen A candidates and **`92.7%` (`38 / 41`)** of `Saifollahi+2021` Fornax candidates, versus
+**`0.0%` (`0 / 58`)** in `Liu+2020/2015` NGVS Virgo. Independent Legacy/Euclid/DESI vetting retains
+**`127` faint UCD anchors** (`104` strictly zero-Voggel overlap; `58` at $G > 20.5$).
+
+</div>
+<div class="claim_meta">
+  <span class="claim_meta_item"><span class="claim_meta_label">Record</span> <a class="record_badge" href="../records/s07_allsky_census/s07c1_faint_ucd_anchor_summary.csv" title="records/s07_allsky_census/s07c1_faint_ucd_anchor_summary.csv">s07c1_anchor.csv</a></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Record</span> <a class="record_badge" href="../records/s07_allsky_census/s07c1_literature_pm_veto_audit.csv" title="records/s07_allsky_census/s07c1_literature_pm_veto_audit.csv">s07c1_pm_audit.csv</a></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Script</span> <code>build_s07c1_vet_faint_ucd_anchor.py</code></span>
+</div>
+</div>
+
+<div class="claim_card">
+<div class="claim_header">
+  <div class="claim_title_group">
+    <span class="claim_id">E027</span>
+    <span class="claim_title">Transparent multi-tier Gaia-only scorer (<code>v1.1</code>): <code>AUC = 0.971</code>, 0.0% star/QSO T1 leak &amp; +13&ndash;23&sigma; host controls</span>
+  </div>
+  <span class="claim_status">Verified</span>
+</div>
+<div class="claim_body">
+
+Three auditable L2-regularized pairwise log-odds scorecards (`vs_Star`, `vs_QSO`, `vs_Galaxy`) with
+magnitude-matched balanced weights, Gaia `BP - RP` color + `|bp_rp - 1.18|` old-SSP terms, analytic
+zero-motion penalty (2p unpenalized), and zero missingness-bonus flags (`s07c_gaia_scorer_v1_1.json`,
+`tau_tier1 = 2.346`, `tau_tier2 = 0.828`) achieve 5-fold out-of-fold **`AUC = 0.9712`** (`0.9569`
+vs. galaxies), **`0.00%` DESI star leakage** (`0 / 1,496`), **`0.00%` Tier 1 DESI QSO leakage**,
+and **`2.40%` Tier 1 / `6.40%` Tier 1+2 background-galaxy leakage** (vs. `45.73%` for Stage 2's
+hard-cut Option C) at `60.7%` Tier 1 / `77.9%` Tier 1+2 confirmed-UCD recall (`71.2%` / `83.7%` on
+vetted non-Gaia faint UCDs; **`76.9%` / `89.2%`** on `65` real Euclid Fornax UCDs). From Gaia DR4
+alone, Tier 1 detects live host halos at **`+17.35σ` (`5.94×`, Cen A)**, **`+22.69σ` (`9.96×`, M104)**,
+and **`+13.48σ` (`5.10×`, M60)**.
+
+</div>
+<div class="claim_meta">
+  <span class="claim_meta_item"><span class="claim_meta_label">Record</span> <a class="record_badge" href="../records/s07_allsky_census/s07c2_scorer_ablation_cv.csv" title="records/s07_allsky_census/s07c2_scorer_ablation_cv.csv">s07c2_cv.csv</a></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Record</span> <a class="record_badge" href="../records/s07_allsky_census/s07c2_feature_weights.csv" title="records/s07_allsky_census/s07c2_feature_weights.csv">s07c2_weights.csv</a></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Record</span> <a class="record_badge" href="../records/s07_allsky_census/s07c2_host_controls_gaia_only.csv" title="records/s07_allsky_census/s07c2_host_controls_gaia_only.csv">s07c2_hosts.csv</a></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Config</span> <code>s07c_gaia_scorer_v1_1.json</code></span>
+</div>
+</div>
+
+<div class="claim_card">
+<div class="claim_header">
+  <div class="claim_title_group">
+    <span class="claim_id">E028</span>
+    <span class="claim_title">Phase 7D real-sky multi-survey audit across 1,809.5 deg&sup2; Euclid DR1 lonely sky (<em>G</em> &le; 21.5)</span>
+  </div>
+  <span class="claim_status">Verified</span>
+</div>
+<div class="claim_body">
+
+Auditing `16,035` Gaia Tier 1+2 candidates across `1,809.5 deg^2` (`510,121` pre-candidates) against
+Euclid DR1 (`14,268`), Legacy DR10.1 (`13,219`), DESI DR1 (`434`), SDSS DR18 (`53`), and SIMBAD
+(`693`) confirms: **(i)** `29×` sky-density compression vs. Option C (`162.6 -> 5.60 deg^-2` Tier 1);
+**(ii)** `96.6%` (`253 / 262`) of DESI-matched Tier 1 sources are compact $z \approx 0.196$ galaxies
+(`1.9%` stars, `1.5%` QSOs); and **(iii)** Fornax-calibrated Euclid `Option E_core` purity is
+**`2.1×–3.7×` richer** in Tier 1 than Tier 2 in every magnitude bin and climbs **`5.3×` monotonically
+(`3.1% -> 16.3%`)** with $S_{\mathrm{UCD}}$.
+
+</div>
+<div class="claim_meta">
+  <span class="claim_meta_item"><span class="claim_meta_label">Record</span> <a class="record_badge" href="../records/s07_allsky_census/s07d_realsky_contamination_audit.csv" title="records/s07_allsky_census/s07d_realsky_contamination_audit.csv">s07d_audit.csv</a></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Record</span> <a class="record_badge" href="../records/s07_allsky_census/s07d_tier_yield_and_sky_density.csv" title="records/s07_allsky_census/s07d_tier_yield_and_sky_density.csv">s07d_yield.csv</a></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Script</span> <code>run_s07d_euclid_verification_audit.py</code></span>
+</div>
+</div>
+
+<div class="claim_card">
+<div class="claim_header">
+  <div class="claim_title_group">
+    <span class="claim_id">E029</span>
+    <span class="claim_title">Full 22,828 deg&sup2; extragalactic lonely-sky DR4 sweep (<em>G</em> &le; 21.5) &amp; 5-survey cross-match (203,891 targets)</span>
+  </div>
+  <span class="claim_status">Verified</span>
+</div>
+<div class="claim_body">
+
+Sweeping all `550 / 550` order-3 tiles (`47.7 min`, `6.49 GiB` total sandbox disk) yields
+**`6,853,537`** pre-filter DR4 sources → **`163,390` `Tier_1_HighProb`** (`7.16 deg^-2`, flat across
+$\Sigma_\star = 3\text{–}15 \times 10^3\,\mathrm{deg}^{-2}$) and **`523,227` `Tier_2_Possible`**.
+Cross-matching all `203,891` targets (`100%` Tier 1 to $G \le 21.5$ + `100%` Tier 2 to $G \le 20.5$)
+yields `155,238` Legacy DR10.1 (`98.8%` of covered), `14,719` Euclid DR1 (`89.7%`), `31,897` DESI DR1,
+`844` SDSS DR18 (`30,480` spec. galaxies, median $z = 0.180$; `1,279` QSOs), and `15,007` SIMBAD
+matches — isolating `1,113` Euclid `Option E` survivors, `10,609` bright ($G \le 20.5$) Legacy
+old-SSP survivors, `836` uncovered ($G \le 20.0$) Gaia-only Tier 1 targets, and blind spectroscopic
+recoveries of local ($z \le 0.01$) compact galaxies (`679711800459144832` at $z = 0.0081$,
+`S_UCD = 4.39`; `1401402203248950400` at $z = 0.0050$, strictly lonely).
+
+</div>
+<div class="claim_meta">
+  <span class="claim_meta_item"><span class="claim_meta_label">Record</span> <a class="record_badge" href="../records/s07_allsky_census/s07e_allsky_gaia_yield_summary.csv" title="records/s07_allsky_census/s07e_allsky_gaia_yield_summary.csv">s07e_yield.csv</a></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Record</span> <a class="record_badge" href="../records/s07_allsky_census/s07e_allsky_xmatch_summary.csv" title="records/s07_allsky_census/s07e_allsky_xmatch_summary.csv">s07e_xmatch.csv</a></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Record</span> <a class="record_badge" href="../records/s07_allsky_census/s07e_allsky_prime_candidates_v1_1.csv" title="records/s07_allsky_census/s07e_allsky_prime_candidates_v1_1.csv">s07e_prime.csv</a></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Script</span> <code>run_s07e_allsky_xmatch.py</code></span>
+</div>
+</div>
+
+</div>

@@ -1,0 +1,150 @@
+# Stage 7 Report — All-Sky Extragalactic Lonely-UCD Census & Dual-Use Local Host Atlas
+
+**Date:** 2026-12-10  
+**Branch:** `stage7_allsky_lonely_census`  
+**Evidence Claims:** `E025`–`E029`  
+**Config Artifacts:** `config/runs/s07_allsky_census/s07_mask_v1.yaml`, `config/runs/s07_allsky_census/s07c_gaia_scorer_v1_1.json`
+
+---
+
+## Executive Summary
+
+Stage 7 transitions `bubbletea_dr4` from bright, Legacy-limited pilots (`14,850 deg²`, $G \le 20.0$) into a **permanent, all-sky extragalactic lonely-UCD census (`22,827.9 deg²`, $G \le 21.5$) independent of Legacy Survey or Euclid coverage**, while simultaneously building a **dual-use local host galaxy atlas ($D \le 50\,\mathrm{Mpc}$)** whose exclusion cones double as our future host-centered UCD and compact-satellite search zones.
+
+<div class="target_meta_strip">
+  <div class="target_meta_item">
+    <span class="target_meta_label">Clean Extragalactic Base</span>
+    <span class="target_meta_value">26,970 deg² (65.4% sky)</span>
+  </div>
+  <div class="target_meta_item">
+    <span class="target_meta_label">Locked Lonely Sky</span>
+    <span class="target_meta_value">22,828 deg² (550 tiles)</span>
+  </div>
+  <div class="target_meta_item">
+    <span class="target_meta_label">Local Host Atlas</span>
+    <span class="target_meta_value">9,816 hosts (D ≤ 50 Mpc)</span>
+  </div>
+  <div class="target_meta_item">
+    <span class="target_meta_label">All-Sky Gaia DR4 Sweep</span>
+    <span class="target_meta_value">6.85M → 163,390 Tier 1</span>
+  </div>
+  <div class="target_meta_item">
+    <span class="target_meta_label">5-Survey Cross-Match</span>
+    <span class="target_meta_value">203,891 targets · 6.49 GiB</span>
+  </div>
+</div>
+
+---
+
+## 1. Phase 7A — Order-6 Gaia DR4 Stellar-Density, Crowding & Dust Mask (`E025`)
+
+We aggregated **100.00% of Gaia DR4 (`2,000,033,276` sources across all 192 order-2 tiles)** onto the HEALPix order-6 grid (`49,152` pixels, `0.8393 deg²`/pixel) in 0.5-mag cumulative bins ($G \le 18.0, 20.0, 20.5, 21.0, 21.5,$ all), paired with:
+- **GaiaUnlimited** (`Cantat-Gaudin et al. 2023`, Zenodo `21444145`) empirical crowding completeness `allsky_M10_hpx7.hdf5` (`m10_min`, `m10_med`),
+- **SF11 dust reddening** (`E(B-V)_SF11 = 0.86 × SFD98`, sampled over all 4 order-7 subpixels per pixel), and
+- Explicit hard masks for the **LMC** ($r \le 9^\circ$), **SMC** ($r \le 5^\circ$), and **147 Harris Milky Way globular clusters**.
+
+Replacing Stage 3's blunt $|b| \ge 25^\circ$ cut with our PI-approved empirical cleanliness criteria ($|b| \ge 15^\circ$, $\Sigma_\star(G \le 21.5) \le 30{,}000\,\mathrm{deg}^{-2}$, $E(B{-}V)_{\mathrm{SF11}} \le 0.20$, $\min(M_{10}) \ge 20.5$, excluding LMC/SMC/MW GCs) recovers **`26,969.9 deg²` (`65.4%` of full sky)** — gaining **`+4,207 deg²`** of low-density Galactic anticenter sky while cleanly masking the Galactic Bulge wings, Ophiuchus/Taurus/Orion dust clouds, ω Cen, and 47 Tuc.
+
+```{figure} ../../../figures/s07_allsky_census/fig01_s07a_gaia_density_and_dust_mask.png
+:width: 100%
+:align: center
+
+**Figure 1 (Phase 7A):** All-sky order-6 Gaia DR4 stellar density $\Sigma_\star(G \le 21.5)$, GaiaUnlimited crowding $M_{10}$, SF11 dust reddening $E(B{-}V)$, and the resulting `26,970 deg²` clean extragalactic base mask (`s07a_density_dust_mask_tradeoff.csv`).
+```
+
+---
+
+## 2. Phase 7B — Dual-Use Local Host Galaxy Atlas ($D \le 50\,\mathrm{Mpc}$) & Trade-Off Matrix (`E025`)
+
+We synthesized **LVG** (`Karachentsev+2013`), **Cosmicflows-4** (`Tully+2023`), **HECATE v1.1** (`Kovlakas+2021`), and **Kourkchi & Tully (2017)** into a deduplicated master atlas of **`9,816` local host galaxies** ($D \le 50\,\mathrm{Mpc}$, $\log_{10}(M_*/M_\odot) \ge 8.5$), strictly prioritizing non-redshift distances (`91.6%` non-$z$ at `0–15 Mpc`, `75.2%` at `15–25 Mpc`, `68.8%` at `25–30 Mpc`, `49.8%` at `30–40 Mpc` for $\log M_* \ge 9.5$; `14 / 14` benchmark hosts verified from M31 at `0.75 Mpc` to Hydra I / NGC 3311 at `41.23 Mpc`).
+
+Because 30–50 Mpc halos subtend small angular cones ($\theta^2 \propto D^{-2}$) along the same local supergalactic filaments, expanding from Stage 3's `(30 Mpc, log M* ≥ 9.7)` to **Option A** (`D ≤ 40 Mpc, log M* ≥ 9.5, max(200 kpc, 1.0 R_vir)`) excludes **2.5× more hosts (`3,263`)** while costing only `684 deg²` (`2.5%` of clean sky). At **Checkpoint Gate 1**, the PI locked **Option A** as `is_lonely_primary` (**`22,827.9 deg²`**, reserving **`4,141.9 deg²`** as future host-centered search zones) alongside auxiliary boolean flags `is_lonely_strict_1p5rvir` (**`20,056.6 deg²`**) and `is_lonely_d50_m90` (**`21,190.5 deg²`**).
+
+```{figure} ../../../figures/s07_allsky_census/fig02_s07b_host_atlas_and_tradeoff.png
+:width: 100%
+:align: center
+
+**Figure 2 (Phase 7B):** Unified $D \le 50\,\mathrm{Mpc}$ non-redshift-prioritized local host atlas, 3-D `(D_max, log M*_min, R_excl)` sky-area trade-off curves, distance-method breakdown, and the locked Option A lonely-sky / host-zone footprint (`s07b_exclusion_tradeoff_matrix.csv`).
+```
+
+---
+
+## 3. Phase 7C — Non-Gaia Faint UCD Anchor, Literature PM Audit & Transparent Multi-Tier Scorer (`E026`–`E027`)
+
+### 3.1 Independent Vetting & Gaia DR4 Literature Proper-Motion Audit (`E026`)
+To reduce bright/large spectroscopic UCD training bias without Gaia circularity, we extracted all `933` unique non-Gaia-selected candidate UCDs from `ucd_reference_v2.db` (`Liu+2020/2015`, `Dumont+2022`, `Fahrion+2019`, `Saifollahi+2021`, `Blakeslee+2008`, `Chiboucas+2011`; strictly excluding Gaia-selected `Voggel+2020` as a discovery source). Of `369` unique Gaia DR4 matches disjoint from our `285` spectroscopic confirmed UCDs:
+
+| Literature Catalog | DR4 Matched | Failed DR4 Kinematics (`>4.5σ` PM/$\varpi$ or NSS) | Kinematic Rejection Rate | Independently Vetted (`0`-Voggel overlap) | Median $G$ (vetted) |
+|---|---:|---:|---:|---:|---:|
+| `Dumont+2022` (Cen A, PISCeS/HST) | `264` | `160` | **`60.6%`** | `82` (`59`) | `19.48` |
+| `Saifollahi+2021` (Fornax, VST/FDS) | `41` | `38` | **`92.7%`** | `3` (`3`) | `20.85` |
+| `Liu+2020` (Virgo, NGVS CFHT/HST) | `50` | `0` | **`0.0%`** | `32` (`32`) | `21.08` |
+| `Liu+2015` (Virgo, NGVS CFHT/HST) | `8` | `0` | **`0.0%`** | `7` (`7`) | `21.12` |
+| `Fahrion+2019` (Fornax, VST/HST) | `6` | `2` | **`33.3%`** | `3` (`3`) | `20.24` |
+| **Total** | **`369`** | **`200`** | **`54.2%`** | **`127` (`104`)** | — |
+
+The high Gaia DR4 proper-motion/parallax rejection rates in `Dumont+2022` (`60.6%`) and `Saifollahi+2021` (`92.7%`) — published verbatim in `records/s07_allsky_census/s07c1_literature_pm_veto_audit.csv` — are both a publishable archival correction and a concrete demonstration of why unvetted candidate lists must never be ingested blindly into training sets.
+
+### 3.2 Transparent Multi-Tier Gaia-Only Scorer (`v1.1`, `E027`)
+Instead of a black-box classifier or a single hard rectangular cliff, `src/bubbletea_dr4/gaia_scorer.py` decomposes Gaia DR4 UCD scoring into **three auditable, L2-regularized pairwise log-odds scorecards** (`S_vs_Star`, `S_vs_QSO`, `S_vs_Galaxy`) plus an exact analytic zero-motion kinematic penalty (leaving 2-parameter astrometry unpenalized), combined via the balanced-prior smooth soft-minimum $S_{\mathrm{UCD}}$. Gaia DR4 color $(G_{\mathrm{BP}} - G_{\mathrm{RP}})_{\mathrm{v3.5}}$ enters both the broad pre-filter (`0.40–2.20`) and every scorecard via signed `bp_rp` and old-SSP color deviation `|bp_rp - 1.18|`.
+
+Reading the explicit weights directly caught and eliminated two subtle biases:
+1. A bright-end magnitude shortcut (`g_centered ≈ +1.65` caused by DESI stars/QSOs being brighter than Virgo/Fornax UCDs), fixed by removing the bare `g_centered` main effect and applying magnitude-matched balanced weighting (boosting bright `14–20` Tier 1 recall from `61.5% → 71.8%` and live Cen A excess from `+13.5σ → +15.8σ`).
+2. Faint-end missingness inflation (`sea_missing`, `aen_missing` bonuses at `G = 21.0–21.5`), removed in **`v1.1`** (`tau_tier1 = 2.346`, `tau_tier2 = 0.828`, `AUC = 0.9712`).
+
+In strictly 5-fold out-of-fold cross-validation (`s07c2_scorer_ablation_cv.csv`), `v1.1` achieves **`0.00%` DESI star leakage** (`0 / 1,496`), **`0.00%` Tier 1 DESI QSO leakage** (`0 / 1,500`), and **`2.40%` Tier 1 / `6.40%` Tier 1+2 background-galaxy leakage** (vs. **`45.73%`** for Stage 2's hard-cut Gaia-only Option C!), while delivering **`76.9%` Tier 1 / `89.2%` Tier 1+2** recall on `65` real Euclid Fornax UCDs and Gaia-only radial excesses of **`+17.35σ` (`5.94×`) in Cen A**, **`+22.69σ` (`9.96×`) in M104**, and **`+13.48σ` (`5.10×`) in M60**.
+
+```{figure} ../../../figures/s07_allsky_census/fig03_s07c_gaia_scorer_calibration.png
+:width: 100%
+:align: center
+
+**Figure 3 (Phase 7C.2):** Out-of-fold $S_{\mathrm{UCD}}$ distributions and `Tier_1` / `Tier_2` bands, magnitude-stratified recovery vs. galaxy leakage, the interpretable 2-D physical bottleneck plane, and all auditable standardized feature weights per head (`s07c_gaia_scorer_v1_1.json`).
+```
+
+---
+
+## 4. Phase 7D — Real-Sky Multi-Survey Audit across `1,809.5 deg²` Euclid DR1 Lonely Sky (`E028`)
+
+Sweeping all `77` order-3 tiles overlapping Euclid DR1 (`1,809.5 deg²` = `387.8 deg²` North + `1,421.8 deg²` South; `510,121` pre-candidates) and auditing `16,035` Tier 1+2 sources against Euclid DR1 (`14,268` matches), NOIRLab Legacy DR10.1 (`13,219`), DESI DR1 (`434`), SDSS DR18 (`53`), and SIMBAD (`693`) confirmed:
+- **29× sky-density compression** relative to Stage 2 Gaia-only Option C (`162.6 → 5.60 deg⁻²` in `v1.0` Tier 1; `6.82 deg⁻²` in `v1.1` Tier 1).
+- **Spectroscopic ground truth:** `96.6%` (`253 / 262`) of DESI-matched Tier 1 sources are compact $z \approx 0.196$ galaxies (`0` at $z \le 0.01$), with only `1.9%` stars and `1.5%` QSOs.
+- **Monotonic real-sky enrichment:** Against Fornax-calibrated Euclid `Option E_core`, Tier 1 is **`2.1×–3.7×` richer** than Tier 2 in every magnitude bin, and survivor purity climbs monotonically by **`5.3×` (`3.1% → 16.3%`)** from $S_{\mathrm{UCD}} = 1.1$ to $4.5$.
+
+```{figure} ../../../figures/s07_allsky_census/fig04_s07d_euclid_verification_audit.png
+:width: 100%
+:align: center
+
+**Figure 4 (Phase 7D):** Real-sky candidate density vs. Stage 2 Option C, Tier 1 vs. Tier 2 composition across magnitude bins, 0.1-arcsec Euclid VIS $(R_e, e)$ morphology, and monotonic real-sky Fornax-UCD candidate enrichment vs. $S_{\mathrm{UCD}}$ across `1,809.5 deg²`.
+```
+
+---
+
+## 5. Phase 7E — Full `22,828 deg²` Extragalactic Lonely-Sky Sweep & 5-Survey Cross-Match (`E029`)
+
+Running `run_s07e_allsky_gaia_sweep.py` across all **`550 / 550` order-3 primary-key tiles** (`47.7 min`, `4` ESA TAP workers) processed **`6,853,537` pre-filter passing DR4 sources** across `22,827.9 deg²`, yielding **`163,390` `Tier_1_HighProb`** (`7.16 deg⁻²`; `143,482` strictly lonely at `1.5 R_vir`; `151,938` lonely under `D ≤ 50 Mpc / log M* ≥ 9.0`) and **`523,227` `Tier_2_Possible`** candidates (cumulative sandbox disk: **`6.49 GiB / 30.0 GiB`**).
+
+Cross-matching all **`203,891`** target candidates (`100%` of all-sky Tier 1 to $G \le 21.5$ + `100%` of all-sky Tier 2 to $G \le 20.5$) via `run_s07e_allsky_xmatch.py` yielded:
+- **Legacy Survey DR10.1 + unWISE (NOIRLab TAP):** `155,238 / 157,098` matched (`98.8%`) across `27` checkpointed super-chunks;
+- **Euclid DR1 MER + Morphology:** `14,719 / 16,410` matched (`89.7%`);
+- **DESI DR1:** `31,897` spectroscopic matches; **SDSS DR18:** `844` additional Northern matches (`30,480` total confirmed galaxies with median $z = 0.180$, `1,279` QSOs); **SIMBAD:** `15,007` archival matches.
+
+| All-Sky Target Subset (`22,827.9 deg²`) | Targets | Legacy Matched | Euclid Matched | Spec Matched | Euclid `Option E` Survivors | Legacy Old-SSP Survivors | Gaia-Only Uncovered | Spec/Euclid/Legacy Vetoed | Spec Local ($z \le 0.01$) / High-$v$ |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `Tier_1_HighProb` (`14.0–20.0`) | `6,196` | `4,668` | `549` | `1,300` | `47` | `1,291` | `829` | `4,029` | `0` |
+| `Tier_1_HighProb` (`20.0–20.5`) | `9,910` | `7,445` | `834` | `1,973` | `89` | `2,182` | `1,619` | `6,020` | `1` |
+| `Tier_1_HighProb` (`20.5–21.0`) | `29,926` | `22,264` | `1,976` | `4,740` | `230` | `6,843` | `5,820` | `17,033` | `3` |
+| `Tier_1_HighProb` (`21.0–21.5`) | `117,358` | `90,561` | `7,866` | `16,039` | `615` | `21,631` | `21,029` | `74,083` | `2` |
+| **`Tier_1_HighProb` All (`14.0–21.5`)** | **`163,390`** | **`124,938`** | **`11,225`** | **`24,052`** | **`981`** | **`31,947`** | **`29,297`** | **`101,165`** | **`6`** |
+| **`Tier_2_Possible` (`14.0–20.5`)** | **`40,501`** | **`30,300`** | **`3,494`** | **`8,134`** | **`132`** | **`7,135`** | **`6,064`** | **`27,170`** | **`6`** |
+
+**Highlight blind discoveries from Gaia DR4 alone:**
+- **`679711800459144832`** ($G = 20.73$, $G_{\mathrm{BP}} - G_{\mathrm{RP}} = 1.21$, **`S_UCD = 4.39`**, `Tier_1_HighProb`): blindly recovered by Gaia alone and independently confirmed by DESI DR1 as a local galaxy at **`z = 0.008101`** ($D \approx 34\,\mathrm{Mpc}$), with textbook old-SSP Legacy/unWISE colors ($g - r = 0.66$, $z - W1 = -0.19$, compact `SHAPE_R = 0.00"`), sitting right outside $1.0\,R_{\mathrm{vir}}$ (`202 kpc`, `1.05 R_vir`) of NGC 2592!
+- **`1401402203248950400`** ($G = 21.41$, `Tier_1_HighProb`, `S_UCD = 2.83`): DESI DR1 local galaxy at **`z = 0.005007`** ($D \approx 21\,\mathrm{Mpc}$), passing both `is_lonely_strict_1p5rvir` and `is_lonely_d50_m90` (outside Legacy DR10.1, uncataloged in SIMBAD) — prime target for immediate optical/HST/Pan-STARRS cutout inspection!
+- **`3848557122627486848`** ($G = 20.64$, `Tier_1_HighProb`, `S_UCD = 2.85`): DESI Redrock high-velocity K-star anomaly (`v = +332 km/s`), passing both strict lonely flags!
+
+```{figure} ../../../figures/s07_allsky_census/fig05_s07e_allsky_lonely_census.png
+:width: 100%
+:align: center
+
+**Figure 5 (Phase 7E):** Full `22,828 deg²` ICRS Mollweide map of prime lonely-UCD survivors (including `836` bright $G \le 20.0$ Gaia-only Tier 1 targets outside Legacy/Euclid), magnitude-stratified Tier 1 counts by vetting outcome, all-sky DESI + SDSS spectroscopic redshift distribution (`30,480` galaxies, median $z = 0.180$), and empirical stellar-density stability across $\Sigma_\star(G \le 21.5) = 3\text{–}24 \times 10^3\,\mathrm{deg}^{-2}$.
+```

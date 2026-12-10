@@ -12,6 +12,7 @@ Current milestone status and chronological analysis reports for `bubbletea_dr4`.
 | **S04B** | Full `14,850 deg²` bright ($G \le 20.0$) lonely-UCD search & Layer L4 archival vetoes | Done (2026-12-08) | {doc}`reports/2026-12-08_s04b_bright_allsky_search`, `3,031` L4 survivors (`14` Euclid `E_core`) |
 | **S05** | DR4 `EPOCH_ASTROMETRY`, Euclid-North DESI+SDSS audit & $D < 18\,\mathrm{Mpc}$ density | Done (bright tier, 2026-12-08) | {doc}`reports/2026-12-08_s05_bright_verification_and_density`, `12` Gold (`8` S + `4` N) & `n_lonely` |
 | **S06** | Calibrated EAZY+SPHEREx $P(z)$, Euclid PHZ/RGS audit, dual-PSF VIS 2-D fits & $(M_V, R_e, z)$ space | Done (2026-12-09) | {doc}`reports/2026-12-09_s06_photoz_and_2d_structure`, `E021`–`E024` |
+| **S07** | All-sky density/dust mask (`22,828 deg²`), $D \le 50\,\mathrm{Mpc}$ host atlas, multi-tier Gaia scorer `v1.1` & 5-survey sweep ($G \le 21.5$) | Done (2026-12-10) | {doc}`reports/2026-12-10_s07_allsky_lonely_census`, `E025`–`E029` |
 
 ## Milestone Reports
 
@@ -25,4 +26,5 @@ reports/2026-12-08_s04a_euclid_pilot
 reports/2026-12-08_s04b_bright_allsky_search
 reports/2026-12-08_s05_bright_verification_and_density
 reports/2026-12-09_s06_photoz_and_2d_structure
+reports/2026-12-10_s07_allsky_lonely_census
 ```

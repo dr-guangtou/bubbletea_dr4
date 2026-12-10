@@ -148,7 +148,49 @@ structural modeling, and continuous $(M_V, R_e\,\mathrm{[pc]}, z)$ phase-space i
 
 ---
 
-## 5. Reproducible Configuration & Figure Standards
+## 5. Stage 7 All-Sky Extragalactic Lonely-UCD Census & Multi-Tier Gaia Scorer
+
+Stage 7 generalizes the pipeline beyond Legacy Survey and Euclid footprints to the full
+uncrowded extragalactic sky (`22,827.9 deg²` down to $G \le 21.5$), replacing blunt Galactic
+latitude cuts with an empirical order-6 stellar-density/crowding/dust mask, expanding the
+non-redshift-prioritized local host atlas to $D \le 50\,\mathrm{Mpc}$ (`9,816` galaxies), and
+replacing single hard Gaia cutoffs with a **transparent, physics-interpretable, multi-tier
+Gaia-only scorer** (`src/bubbletea_dr4/gaia_scorer.py`, `s07c_gaia_scorer_v1_1.json`).
+
+```{figure} ../../figures/methods/stage7_allsky_lonely_census.png
+:width: 100%
+:align: center
+
+**Stage 7 All-Sky Pipeline:** Order-6 Gaia DR4 stellar-density + GaiaUnlimited $M_{10}$ +
+SF11 $E(B{-}V)$ mask (Phase 7A), dual-use $D \le 50\,\mathrm{Mpc}$ host atlas & locked Option A
+exclusion (Phase 7B), non-circular faint anchor & transparent multi-tier scorer `v1.1` (Phase 7C),
+`1,810 deg²` Euclid verification audit (Phase 7D), and full `22,828 deg²` DR4 sweep + 5-survey
+cross-match (Phase 7E).
+```
+
+### Plain-Language Design of the Multi-Tier Gaia-Only Scorer (`v1.1`)
+
+Because a UCD sits between **unresolved point sources** (Milky Way stars and QSOs) and
+**too-extended, elongated background galaxies** ($z > 0.01$), a single linear boundary mixes
+opposite physical regimes. Instead, `gaia_scorer.py` evaluates **three separate, auditable
+L2-regularized pairwise log-odds scorecards** (simple weighted sums of standardized DR4 shape,
+SEAPipe, `spurious_signal`, variability, and `BP − RP` color observables with magnitude-matched
+balanced training weights and zero missingness-bonus flags), plus an exact analytic zero-motion
+kinematic penalty (leaving 2-parameter astrometry unpenalized):
+1. `S_vs_Star`: UCD vs. Milky Way star (zero-motion-invariant shape/color + analytic PM/$\varpi$ penalty);
+2. `S_vs_QSO`: UCD vs. extragalactic QSO/AGN (extension + old-SSP color + low variability);
+3. `S_vs_Galaxy`: UCD vs. background $z > 0.01$ compact galaxy (compact flux-excess ceiling + scan-angle stability + color).
+
+The three scorecards combine via the smooth "weakest-link" balanced log-odds
+$S_{\mathrm{UCD}} = -\log\!\left[\frac{1}{3}(e^{-S_{\mathrm{vs\,Star}}} + e^{-S_{\mathrm{vs\,QSO}}} + e^{-S_{\mathrm{vs\,Galaxy}}})\right]$,
+producing flexible bands (**`Tier_1_HighProb`**: $S_{\mathrm{UCD}} \ge 2.346$;
+**`Tier_2_Possible`**: $0.828 \le S_{\mathrm{UCD}} < 2.346$; **`Tier_3_LowProb`**: archived).
+Every weight is stored in plain JSON (`config/runs/s07_allsky_census/s07c_gaia_scorer_v1_1.json`)
+and CSV (`records/s07_allsky_census/s07c2_feature_weights.csv`).
+
+---
+
+## 6. Reproducible Configuration & Figure Standards
 
 <div class="claim_list">
 

@@ -505,7 +505,7 @@ def main() -> None:
     train_full, w_full = _prepare_training_pool(bench, vetted, use_vetted=True, vetted_weight=0.5)
     final_scorer = fit_multi_tier_scorer(
         train_full,
-        model_id="s07c_gaia_scorer_v1",
+        model_id="s07c_gaia_scorer_v1_1",
         include_dsc=False,
         c_reg=0.5,
         tau_tier1=tau1_best,
@@ -513,6 +513,7 @@ def main() -> None:
         sample_weight=w_full,
         metadata={
             "source_variant": chosen_id,
+            "version": "v1.1_no_missingness_bonus",
             "n_confirmed_ucd_train": int(
                 (train_full["train_class"].eq("UCD") & train_full["is_confirmed_spec"]).sum()
             ),
@@ -523,10 +524,13 @@ def main() -> None:
             "n_qso_train": int(train_full["train_class"].eq("QSO").sum()),
             "n_galaxy_train": int(train_full["train_class"].eq("GALAXY").sum()),
             "vetted_sample_weight": 0.5,
-            "note": "Thresholds calibrated strictly on 5-fold out-of-fold confirmed UCDs.",
+            "note": (
+                "Thresholds calibrated strictly on 5-fold out-of-fold confirmed UCDs. "
+                "v1.1 removes sea_missing/aen_missing/spur_missing bonus flags."
+            ),
         },
     )
-    scorer_json = CFG_OUT_DIR / "s07c_gaia_scorer_v1.json"
+    scorer_json = CFG_OUT_DIR / "s07c_gaia_scorer_v1_1.json"
     final_scorer.save_json(scorer_json)
 
     # Export transparent standardized weights table

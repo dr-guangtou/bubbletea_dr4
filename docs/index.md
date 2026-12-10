@@ -21,12 +21,12 @@ Cluster ($D < 18\,\mathrm{Mpc}$).
     <span class="target_meta_value">DESI DR1, SDSS DR18 &amp; SIMBAD</span>
   </div>
   <div class="target_meta_item">
-    <span class="target_meta_label">Fast-Track Volume</span>
-    <span class="target_meta_value">D &lt; 18 Mpc (closer than Virgo)</span>
+    <span class="target_meta_label">All-Sky Lonely Footprint</span>
+    <span class="target_meta_value">22,828 deg² (D ≤ 40 Mpc, ≥9.5)</span>
   </div>
   <div class="target_meta_item">
     <span class="target_meta_label">Isolation Rule</span>
-    <span class="target_meta_value">&gt; max(200 kpc, 1 R_vir) from &gt;0.1 M_MW</span>
+    <span class="target_meta_value">&gt; max(200 kpc, 1 R_vir) (+1.5 R_vir)</span>
   </div>
 </div>
 
@@ -63,15 +63,15 @@ DR4 `EPOCH_ASTROMETRY`, `102`-ch SPHEREx `EAZY` $P(z)$, and dual-PSF VIS 2-D mod
 :link: evidence/index
 :link-type: doc
 
-Traceable registry linking every verified quantitative finding (`E001`–`E024`) to
-committed `records/` tables, YAML run configs, and SHA-256 provenance receipts.
+Traceable registry linking every verified quantitative finding (`E001`–`E029`) to
+committed `records/` tables, YAML/JSON run configs, and SHA-256 provenance receipts.
 :::
 
 :::{grid-item-card} Progress Board & Reports
 :link: progress/index
 :link-type: doc
 
-Stage-by-stage milestone status board (`S00`–`S06`) and chronological dated
+Stage-by-stage milestone status board (`S00`–`S07`) and chronological dated
 analysis reports across the multi-stage auto-research run.
 :::
 
@@ -150,6 +150,15 @@ $\times$ DESI $\times$ SDSS audit (`351.8 deg²`), **`12` Gold** (`8` S + `4` N,
 Exact `102`-ch SPHEREx LVF flat-prior `EAZY` $P(z)$ ($\sigma_{\mathrm{NMAD}} = 0.0109$),
 Euclid `PHZ`/`RGS` audit, dual-PSF VIS 2-D modeling (`+7.5%` PSF bias; $0.06''$ floor),
 and $(M_V, R_e, z)$ census (`0/13` local UCDs; `10` compact-galaxy contaminants; `E021`–`E024`).
+:::
+
+:::{grid-item-card} Stage 7: All-Sky Lonely-UCD Census & Dual-Use Host Atlas *(Done)*
+:link: progress/reports/2026-12-10_s07_allsky_lonely_census
+:link-type: doc
+
+Order-6 Gaia density/crowding/dust mask (`26,970 deg²`), `9,816`-host $D \le 50\,\mathrm{Mpc}$
+atlas (`22,828 deg²` locked lonely sky), transparent multi-tier Gaia scorer `v1.1` (`AUC 0.971`),
+`1,810 deg²` Euclid audit, and full `22,828 deg²` DR4 sweep + 5-survey cross-match (`E025`–`E029`).
 :::
 
 ::::
