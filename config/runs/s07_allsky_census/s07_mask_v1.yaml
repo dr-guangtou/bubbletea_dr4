@@ -1,0 +1,47 @@
+# Stage 7 Locked All-Sky Extragalactic & Lonely-Sky Mask Configuration
+# Approved by PI at Checkpoint Gate 1 (2026-12-09).
+run_id: "s07_mask_v1"
+healpix_order: 6
+healpix_scheme: "nested"
+healpix_frame: "icrs"
+
+base_extragalactic_clean_mask:
+  abs_b_min_deg: 15.0
+  sigma_g215_max_deg2: 30000.0
+  ebv_sf11_med_max: 0.20
+  gaiaunlimited_m10_min_floor: 20.5
+  exclude_lmc_radius_deg: 9.0
+  exclude_smc_radius_deg: 5.0
+  exclude_harris_mw_gcs: true
+
+primary_host_exclusion:
+  label: "option_a_d40_m9p5_1p0rvir"
+  d_max_mpc: 40.0
+  log_mstar_min: 9.5
+  r_min_kpc: 200.0
+  r_vir_multiplier: 1.0
+  r_max_deg: 25.0
+
+auxiliary_lonely_flags:
+  strict_1p5rvir:
+    d_max_mpc: 40.0
+    log_mstar_min: 9.5
+    r_min_kpc: 200.0
+    r_vir_multiplier: 1.5
+    r_max_deg: 25.0
+  d50_m90_1p0rvir:
+    d_max_mpc: 50.0
+    log_mstar_min: 9.0
+    r_min_kpc: 200.0
+    r_vir_multiplier: 1.0
+    r_max_deg: 25.0
+  d50_m90_1p5rvir:
+    d_max_mpc: 50.0
+    log_mstar_min: 9.0
+    r_min_kpc: 200.0
+    r_vir_multiplier: 1.5
+    r_max_deg: 25.0
+
+survey_footprints:
+  euclid_moc_path: "~/data/euclid/hats_cache/euclid_dr1_mer_wide_order9_moc.fits"
+  stage3_legacy_mask_order8: "isolation/s03_lonely_sky_mask_order8_v1.parquet"

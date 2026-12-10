@@ -1,0 +1,11 @@
+tier,g_bin,n_audited,n_euclid_or_spec,survivor_frac_of_checked_pct,gal_frac_of_checked_pct,star_qso_frac_of_checked_pct,n_Fornax_Matched_UCD_Cand,n_BgGalaxy_Euclid_Morph_or_SED,n_Spec_BgGalaxy_z_gt_0p01,n_Unresolved_Star_or_PM,n_Spec_MW_Star,n_Spec_QSO_AGN,n_No_Euclid_Match
+Tier_1_HighProb,14.0-20.0,392,378,10.32,57.67,32.01,39,167,51,109,0,12,14
+Tier_1_HighProb,20.0-20.5,523,486,13.58,58.64,27.78,66,258,27,133,0,2,37
+Tier_1_HighProb,20.5-21.0,1537,1449,13.25,52.59,34.16,192,714,48,490,3,2,88
+Tier_1_HighProb,21.0-21.5,7687,7327,8.64,56.54,34.82,633,3953,190,2544,4,3,360
+Tier_1_HighProb,All (14.0-21.5),10139,9640,9.65,56.1,34.25,930,5092,316,3276,7,19,499
+Tier_2_Possible,14.0-20.0,1155,1105,2.81,61.9,35.29,31,571,113,339,2,49,50
+Tier_2_Possible,20.0-20.5,1741,1677,6.44,65.18,28.38,108,999,94,462,2,12,64
+Tier_2_Possible,20.5-21.0,1500,1411,5.74,48.12,46.14,81,650,29,648,3,0,89
+Tier_2_Possible,21.0-21.5,1500,1433,2.65,50.52,46.82,38,685,39,669,1,1,67
+Tier_2_Possible,All (14.0-21.5),5896,5626,4.59,56.52,38.89,258,2905,275,2118,8,62,270
