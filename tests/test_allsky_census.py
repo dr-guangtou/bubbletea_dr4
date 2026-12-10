@@ -135,3 +135,58 @@ def test_gaia_scorer_kinematic_penalty_and_json_roundtrip(tmp_path: Path) -> Non
         reloaded = MultiTierGaiaScorer.load_json(out_copy)
         res2 = reloaded.score_dataframe(synth)
         assert np.allclose(res["s_ucd"], res2["s_ucd"])
+
+
+def test_gaia_scorer_v1_2_zero_loss_qso_veto() -> None:
+    """v1.2+ Gaia QSO veto catches AGN/vari_agn/DSC/faint-QSOC without flagging UCDs."""
+    import pandas as pd
+
+    from bubbletea_dr4.gaia_scorer import QSO_VETO_DEFAULTS, compute_gaia_qso_veto_mask
+
+    df = pd.DataFrame(
+        [
+            # Clean UCD (even if z_qsoc > 0.6, large flux_excess_delta protects it!)
+            {
+                "phot_variable_best_class": "",
+                "qso_variability": np.nan,
+                "classprob_dsc_combmod_quasar": 0.05,
+                "redshift_qsoc": 1.2,
+                "flux_excess_delta": 1.5,
+            },
+            # Variable AGN
+            {
+                "phot_variable_best_class": "AGN",
+                "qso_variability": np.nan,
+                "classprob_dsc_combmod_quasar": 0.10,
+                "redshift_qsoc": np.nan,
+                "flux_excess_delta": 1.8,
+            },
+            # vari_agn table member
+            {
+                "phot_variable_best_class": "",
+                "qso_variability": 0.92,
+                "classprob_dsc_combmod_quasar": 0.20,
+                "redshift_qsoc": np.nan,
+                "flux_excess_delta": 1.6,
+            },
+            # High-confidence DSC quasar
+            {
+                "phot_variable_best_class": "",
+                "qso_variability": np.nan,
+                "classprob_dsc_combmod_quasar": 0.95,
+                "redshift_qsoc": np.nan,
+                "flux_excess_delta": 1.4,
+            },
+            # Faint high-z PSF QSO caught by faint QSOC guard
+            {
+                "phot_variable_best_class": "",
+                "qso_variability": np.nan,
+                "classprob_dsc_combmod_quasar": 0.25,
+                "redshift_qsoc": 1.8,
+                "flux_excess_delta": 0.45,
+            },
+        ]
+    )
+    core, plus = compute_gaia_qso_veto_mask(df, QSO_VETO_DEFAULTS)
+    assert core.tolist() == [False, True, True, True, False]
+    assert plus.tolist() == [False, True, True, True, True]

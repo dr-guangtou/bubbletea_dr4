@@ -46,6 +46,17 @@ SQL_FLOOR_DEFAULTS: dict[str, float] = {
     "flux_excess_raw_max": 16.0,
 }
 
+# Verified v1.2+ zero-loss Gaia-only QSO/AGN veto (0.0% vetted faint UCD loss)
+QSO_VETO_DEFAULTS: dict[str, Any] = {
+    "enabled": True,
+    "veto_best_class_agn": True,
+    "veto_vari_agn": True,
+    "dsc_quasar_min": 0.80,
+    "enable_faint_qsoc_guard": True,
+    "redshift_qsoc_min": 0.60,
+    "faint_qsoc_max_exf_delta": 0.80,
+}
+
 HEAD_FEATURES: dict[str, list[str]] = {
     "vs_star": [
         "log_gof",
@@ -161,6 +172,53 @@ def compute_sql_retrieval_floor_mask(
         & (exf_raw >= float(p["flux_excess_raw_min"]))
         & (exf_raw <= float(p["flux_excess_raw_max"]))
     )
+
+
+def compute_gaia_qso_veto_mask(
+    df: pd.DataFrame,
+    params: dict[str, Any] | None = None,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Compute the verified v1.2+ zero-loss Gaia-only QSO/AGN veto mask.
+
+    Returns ``(veto_core, veto_plus)`` where:
+      - ``veto_core`` flags ``phot_variable_best_class == 'AGN'``, Gaia DR4
+        ``vari_agn`` membership (non-null ``qso_variability``), or
+        ``classprob_dsc_combmod_quasar >= 0.80``.
+      - ``veto_plus`` additionally flags faint-end PSF QSOs with
+        ``redshift_qsoc > 0.60`` and ``flux_excess_delta < 0.80``.
+    """
+    n = len(df)
+    if params is None or not bool(params.get("enabled", True)):
+        zeros = np.zeros(n, dtype=bool)
+        return zeros, zeros
+
+    p = {**QSO_VETO_DEFAULTS, **params}
+    veto_core = np.zeros(n, dtype=bool)
+
+    if bool(p["veto_best_class_agn"]) and "phot_variable_best_class" in df.columns:
+        best_cls = df["phot_variable_best_class"].fillna("").astype(str).str.strip().to_numpy()
+        veto_core |= best_cls == "AGN"
+
+    if bool(p["veto_vari_agn"]) and "qso_variability" in df.columns:
+        qso_var = _num(df, "qso_variability")
+        veto_core |= np.isfinite(qso_var)
+
+    dsc_q = _num(df, "classprob_dsc_combmod_quasar")
+    veto_core |= np.isfinite(dsc_q) & (dsc_q >= float(p["dsc_quasar_min"]))
+
+    veto_plus = veto_core.copy()
+    if bool(p["enable_faint_qsoc_guard"]):
+        z_qsoc = _num(df, "redshift_qsoc")
+        exf_d = _num(df, "flux_excess_delta")
+        faint_guard = (
+            np.isfinite(z_qsoc)
+            & (z_qsoc > float(p["redshift_qsoc_min"]))
+            & np.isfinite(exf_d)
+            & (exf_d < float(p["faint_qsoc_max_exf_delta"]))
+        )
+        veto_plus |= faint_guard
+
+    return veto_core, veto_plus
 
 
 def extract_raw_physical_features(
@@ -334,6 +392,7 @@ class MultiTierGaiaScorer:
     kin_knee_sigma: float = 2.0
     kin_quad_coeff: float = 0.35
     prefilter_params: dict[str, float] | None = None
+    qso_veto_params: dict[str, Any] | None = None
     metadata: dict[str, Any] | None = None
 
     def score_dataframe(self, df: pd.DataFrame) -> pd.DataFrame:
@@ -363,7 +422,8 @@ class MultiTierGaiaScorer:
         bottleneck_idx = np.argmin(min_scores, axis=0)
         labels = np.array(["STAR", "QSO", "GALAXY"])
 
-        tier = np.where(
+        qso_veto_core, qso_veto_plus = compute_gaia_qso_veto_mask(df, self.qso_veto_params)
+        tier_pre_veto = np.where(
             ~pref,
             "Rejected_PreFilter",
             np.where(
@@ -372,9 +432,12 @@ class MultiTierGaiaScorer:
                 np.where(s_ucd >= self.tau_tier2, "Tier_2_Possible", "Tier_3_LowProb"),
             ),
         )
+        tier = np.where(pref & qso_veto_plus, "Vetoed_Gaia_QSO", tier_pre_veto)
 
         out["pass_gaia_prefilter"] = pref
         out["pass_sql_floor"] = sql_floor
+        out["gaia_qso_veto_core"] = qso_veto_core
+        out["gaia_qso_veto_v1_2"] = qso_veto_plus
         out["s_vs_star_morph"] = s_star_morph
         out["s_kin_penalty"] = kin_pen
         out["s_vs_star"] = s_star
@@ -384,6 +447,7 @@ class MultiTierGaiaScorer:
         out["p_ucd_balanced"] = p_ucd_bal
         out["s_min_bottleneck"] = np.min(min_scores, axis=0)
         out["dominant_contaminant"] = labels[bottleneck_idx]
+        out["gaia_ucd_tier_pre_qso_veto"] = tier_pre_veto
         out["gaia_ucd_tier"] = tier
         return out
 
@@ -398,6 +462,7 @@ class MultiTierGaiaScorer:
             "kin_knee_sigma": float(self.kin_knee_sigma),
             "kin_quad_coeff": float(self.kin_quad_coeff),
             "prefilter_params": self.prefilter_params or PREFILTER_DEFAULTS,
+            "qso_veto_params": self.qso_veto_params,
             "metadata": self.metadata or {},
         }
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -417,6 +482,7 @@ class MultiTierGaiaScorer:
             kin_knee_sigma=float(data.get("kin_knee_sigma", 2.0)),
             kin_quad_coeff=float(data.get("kin_quad_coeff", 0.35)),
             prefilter_params=data.get("prefilter_params"),
+            qso_veto_params=data.get("qso_veto_params"),
             metadata=data.get("metadata"),
         )
 

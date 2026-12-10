@@ -148,3 +148,47 @@ Cross-matching all **`203,891`** target candidates (`100%` of all-sky Tier 1 to 
 
 **Figure 5 (Phase 7E):** Full `22,828 deg²` ICRS Mollweide map of prime lonely-UCD survivors (including `836` bright $G \le 20.0$ Gaia-only Tier 1 targets outside Legacy/Euclid), magnitude-stratified Tier 1 counts by vetting outcome, all-sky DESI + SDSS spectroscopic redshift distribution (`30,480` galaxies, median $z = 0.180$), and empirical stellar-density stability across $\Sigma_\star(G \le 21.5) = 3\text{–}24 \times 10^3\,\mathrm{deg}^{-2}$.
 ```
+
+*(PI visual-vetting update on the three DESI highlights above: `679711800459144832` sits adjacent to NGC 2592/2594—a plausible host-group UCD rather than truly lonely, already caught by `is_lonely_strict_1p5rvir = False`; `1401402203248950400` is an elongated red background galaxy whose $z = 0.0050$ rested on a single H$\alpha$ line mis-ID; and `3848557122627486848` is an elongated blue galaxy misclassified as a K/G star in DESI DR1/EDR. Recorded in `docs/lessons.md`.)*
+
+---
+
+## 6. Phase 7E QSO Audit & All-Sky Zero-Loss `v1.2+` Gaia-Only QSO Veto (`E030`)
+
+Auditing all **`1,280`** spectroscopically confirmed QSOs (`1,266` DESI DR1 + `14` SDSS-only) in Phase 7E (`audit_s07e_qso_physics_and_spectra.py`) established that they are overwhelmingly bona-fide broad-line QSOs (`100%` `ZWARN == 0`, median `DELTACHI2 = 10,270.1`; `10 / 10` directly inspected calibrated 3-arm DESI DR1 1-D spectra show multi-line broad QSO emission), dominated by **`89.5%` low-$z$ host-galaxy-dominated Seyfert 1s** ($z \le 0.6$, median $z = 0.248$; `88.2%` extended in Legacy DR10, `100%` extended in Euclid VIS with median $R_e = 1.07''$, `93.0%` $W1-W2 > 0.50$) plus `10.5%` faint $z > 0.6$ PSF QSOs in the astrometric scatter tail.
+
+Promoting the scorer to **`s07c_gaia_scorer_v1_2.json`** (`apply_s07e_qso_veto_v1_2.py`) by adding the zero-loss Gaia-only QSO veto (`best_class == 'AGN' OR vari_agn OR DSC_q >= 0.80 OR (z_qsoc > 0.6 & flux_excess_delta < 0.8)`) removes **`57.4%` (`735 / 1,280`)** of surviving spec-QSOs (`74.5%` of Tier 2, `21.9%` of Tier 1) at **`0.00%` (`0 / 104`)** vetted faint UCD loss (`1.75%` confirmed UCDs), scrubbing **`5,753`** QSO contaminants across all `203,891` Phase 7E targets (`11.54%` of Tier 2; `743` in uncovered Gaia-only sky).
+
+```{figure} ../../../figures/s07_allsky_census/fig06_s07e_qso_spectra_and_veto.png
+:width: 100%
+:align: center
+
+**Figure 6 (Phase 7E QSO Audit):** Redshift comparison showing `89.5%` low-$z$ host-dominated Seyfert 1s vs. Stage 1 training QSOs, Gaia-only DR4 QSO veto ablation vs. faint UCD recall loss, and 9 calibrated DESI DR1 1-D spectra (`z = 0.153–4.087`) confirming bona-fide broad QSO emission lines.
+```
+
+---
+
+## 7. Phase 7F — Deep Euclid DR1 VIS + 102-ch SPHEREx Verification of Faint Lonely Candidates (`E031`)
+
+Within the `1,001` strict-$1.5\,R_{\mathrm{vir}}$ `v1.2+` Euclid `Option E` lonely survivors, **`267`** `Tier_1_HighProb` candidates satisfy the exact Fornax-calibrated `Option E_core` box (`G - I_E <= 1.45`, `Re <= 0.35"`, `MUMAX_MINUS_MAG <= -1.60`, `e <= 0.25`, `Y_E - H_E in [-0.15, 0.45]`) and Legacy local-SSP colors (`156` with Legacy DR10 + `111` Euclid-North supplemented by `111 / 111` Pan-STARRS1 DR2).
+
+1. **Stage 7F-1 Broadband Flat-Prior EAZY + PHOENIX Screening (`N = 267`):** Identified `16` brand-new non-stellar local-Universe finalists (`z_MAP <= 0.05`, `P(z < 0.02) >= 0.13`, `Δχ²_star > 0`, `0 / 16` with any bright/local SIMBAD galaxy within `15'`).
+2. **Stage 7F-2A Euclid DR1 `0.1"` VIS 2-D Modeling & Visual Mosaic (`N = 16`):** `AstroPhot` + `imcascade` MGE modeling and visual inspection of the `0.1"` VIS cutouts (`fig08`) immediately eliminated `3` resolved close binary stars (`1436092581082701952`, `2885865285839227136`, `1702349251713843072`; `q = 0.00`) and `4` extended/elongated background galaxies, leaving `9` clean, round, compact spheroids.
+3. **Stage 7F-2B/C 102-Channel SPHEREx DR1 Forced Spectrophotometry & $(M_V, R_e)$ Assessment (`N = 9`):** Adding deblended 102-ch SPHEREx SEDs (`EAZY_102ch_flat`) moved `6` round spheroids to compact $z \approx 0.04\text{–}0.44$ galaxies and isolated **three premier faint ($G = 21.2\text{–}21.5$) lonely local-UCD finalists** whose 16–84% trajectories cross the confirmed Fornax UCD $(M_V, R_e)$ locus:
+   - **`4732041378702823680`** ($G = 21.20$, `Re = 0.073"`, `q = 0.83`, 7-yr Gaia–Euclid displacement **`0.99 mas`**, `z_MAP = 0.000`, `z_med = 0.029`, `P(z < 0.02) = 38.8%`, `Δχ²_star = +45.9`, **Posterior probability in UCD box = `29.9%`**) — `1.85 R_vir` from NGC 1553 (outer Dorado group/intergalactic field).
+   - **`4833772420751989760`** ($G = 21.23$, `Re = 0.105"`, `q = 0.93`, 7-yr displacement **`1.59 mas`**, `z_MAP = 0.024`, `z_med = 0.034`, `P(z < 0.02) = 26.3%`, `Δχ²_star = +22.1`, **Posterior probability in UCD box = `21.8%`**) — `2.15 R_vir` from NGC 1433.
+   - **`5066960493199232640`** ($G = 21.49$, `Re = 0.200"`, `q = 0.88`, `z_MAP = 0.022`, `z_med = 0.036`, `P(z < 0.02) = 27.0%`, `Δχ²_star = +14.5`, **Posterior probability in UCD box = `24.3%`**) — `2.47 R_vir` from NGC 1097 (`Δθ = 23.0 mas` at the faint $G = 21.5$ limit; follow-up astrometry recommended).
+
+```{figure} ../../../figures/s07_allsky_census/fig07_s07f_euclid_spherex_faint_ucd_hunt.png
+:width: 100%
+:align: center
+
+**Figure 7 (Phase 7F Synthesis):** Full 267-candidate broadband EAZY triage, $(M_V, R_e)$ physical-space trajectories comparing the 9 SPHEREx-verified round finalists against confirmed Fornax UCD controls and Stage 6 bright ($G \le 20.05$) compact galaxies, Optical + Euclid + 102-ch SPHEREx SEDs, and calibrated flat-prior $p(z)$ posteriors.
+```
+
+```{figure} ../../../figures/s07_allsky_census/fig08_s07f_finalists_vis_mosaic.png
+:width: 100%
+:align: center
+
+**Figure 8 (Phase 7F-2A Visual Audit):** Euclid DR1 `0.1"` VIS cutouts (`5.1" × 5.1"`, asinh stretch) of all 16 brand-new non-stellar local finalists, showing direct visual separation of resolved binary stars (`#6, #7, #12`), elongated/extended galaxies (`#5, #10, #14, #15`), and clean, round, compact spheroids led by `#1` (`4732041378702823680`) and `#9` (`4833772420751989760`).
+```

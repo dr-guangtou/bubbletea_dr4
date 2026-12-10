@@ -871,8 +871,10 @@ yields `155,238` Legacy DR10.1 (`98.8%` of covered), `14,719` Euclid DR1 (`89.7%
 `844` SDSS DR18 (`30,480` spec. galaxies, median $z = 0.180$; `1,279` QSOs), and `15,007` SIMBAD
 matches — isolating `1,113` Euclid `Option E` survivors, `10,609` bright ($G \le 20.5$) Legacy
 old-SSP survivors, `836` uncovered ($G \le 20.0$) Gaia-only Tier 1 targets, and blind spectroscopic
-recoveries of local ($z \le 0.01$) compact galaxies (`679711800459144832` at $z = 0.0081$,
-`S_UCD = 4.39`; `1401402203248950400` at $z = 0.0050$, strictly lonely).
+recoveries of local ($z \le 0.01$) targets later visually vetted by the PI (`679711800459144832`
+at $z = 0.0081$ near NGC 2592/2594—plausible host-group UCD, caught by `1.5 R_vir`;
+`1401402203248950400` elongated red background galaxy with single-line H$\alpha$ mis-ID;
+`3848557122627486848` elongated blue galaxy misclassified as K/G star by DESI).
 
 </div>
 <div class="claim_meta">
@@ -880,6 +882,47 @@ recoveries of local ($z \le 0.01$) compact galaxies (`679711800459144832` at $z 
   <span class="claim_meta_item"><span class="claim_meta_label">Record</span> <a class="record_badge" href="../records/s07_allsky_census/s07e_allsky_xmatch_summary.csv" title="records/s07_allsky_census/s07e_allsky_xmatch_summary.csv">s07e_xmatch.csv</a></span>
   <span class="claim_meta_item"><span class="claim_meta_label">Record</span> <a class="record_badge" href="../records/s07_allsky_census/s07e_allsky_prime_candidates_v1_1.csv" title="records/s07_allsky_census/s07e_allsky_prime_candidates_v1_1.csv">s07e_prime.csv</a></span>
   <span class="claim_meta_item"><span class="claim_meta_label">Script</span> <code>run_s07e_allsky_xmatch.py</code></span>
+</div>
+</div>
+
+<div class="claim_card">
+<div class="claim_header">
+  <div class="claim_title_group">
+    <span class="claim_id">E030</span>
+    <span class="claim_title">Phase 7E QSO 1-D DESI spectral audit &amp; all-sky zero-loss <code>v1.2+</code> Gaia-only QSO veto</span>
+  </div>
+  <span class="claim_status">Verified</span>
+</div>
+<div class="claim_body">
+
+Auditing all `1,280` spectroscopically confirmed QSOs (`1,266` DESI DR1 + `14` SDSS-only) in Phase 7E proves they are bona-fide broad-line QSOs (`100%` `ZWARN == 0`, median `DELTACHI2 = 10,270.1`; `10 / 10` inspected 3-arm DESI DR1 1-D spectra show multi-line broad QSO emission), split into **`89.5%` low-$z$ host-dominated Seyfert 1s** ($z \le 0.6$, median $z = 0.248$; `88.2%` extended in Legacy, `100%` extended in Euclid VIS with median $R_e = 1.07''$, `93.0%` $W1-W2 > 0.50$) and `10.5%` faint $z > 0.6$ PSF QSOs. Deploying the zero-loss Gaia-only **`v1.2+` QSO veto** (`best_class=='AGN' OR vari_agn OR DSC_q >= 0.80 OR (z_qsoc > 0.6 & flux_excess_delta < 0.8)`) cuts `57.4%` of surviving spec-QSOs (`74.5%` Tier 2, `21.9%` Tier 1) with **`0.00%` (`0 / 104`)** vetted faint UCD loss (`1.75%` confirmed UCDs) and removes **`5,753`** QSO contaminants across all `203,891` Phase 7E all-sky targets (`11.54%` of Tier 2; `743` in uncovered Gaia-only sky).
+
+</div>
+<div class="claim_meta">
+  <span class="claim_meta_item"><span class="claim_meta_label">Record</span> <a class="record_badge" href="../records/s07_allsky_census/s07e_qso_veto_ablation.csv" title="records/s07_allsky_census/s07e_qso_veto_ablation.csv">s07e_qso_veto.csv</a></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Record</span> <a class="record_badge" href="../records/s07_allsky_census/s07e_allsky_qso_veto_v1_2_impact.csv" title="records/s07_allsky_census/s07e_allsky_qso_veto_v1_2_impact.csv">s07e_v1_2_impact.csv</a></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Config</span> <code>s07c_gaia_scorer_v1_2.json</code></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Script</span> <code>apply_s07e_qso_veto_v1_2.py</code></span>
+</div>
+</div>
+
+<div class="claim_card">
+<div class="claim_header">
+  <div class="claim_title_group">
+    <span class="claim_id">E031</span>
+    <span class="claim_title">Phase 7F faint Euclid DR1 + 102-ch SPHEREx verification of 267 strict <em>E</em><sub>core</sub> lonely candidates</span>
+  </div>
+  <span class="claim_status">Verified</span>
+</div>
+<div class="claim_body">
+
+Screening all **`267`** `v1.2+` Tier 1 strict-$1.5\,R_{\mathrm{vir}}$ Euclid `Option E_core` lonely candidates (Optical + Euclid VIS/Y/J/H + unWISE flat-prior EAZY + PHOENIX) isolated `16` brand-new non-stellar $z_{\mathrm{MAP}} \le 0.05$ finalists (`0 / 16` with any bright/local SIMBAD galaxy within `15'`). Euclid DR1 `0.1"` VIS 2-D `AstroPhot` + `imcascade` MGE modeling and visual inspection eliminated `3` resolved close binary stars (`q = 0.00`) and `4` elongated/extended galaxies, leaving `9` clean round spheroids vetted with deblended **102-channel SPHEREx DR1 forced spectrophotometry** (`EAZY_102ch_flat`). Six moved to compact $z \approx 0.04\text{–}0.44$ galaxies, leaving **three premier faint ($G = 21.2\text{–}21.5$) lonely local-UCD finalists** crossing the Fornax UCD $(M_V, R_e)$ locus — led by **`4732041378702823680`** ($G = 21.20$, `Re = 0.073"`, `q = 0.83`, 7-yr Gaia–Euclid displacement **`0.99 mas`**, `z_MAP = 0.000`, `P(z < 0.02) = 38.8%`, `Δχ²_star = +45.9`, **Posterior probability in UCD box = `29.9%`**), **`4833772420751989760`** (`1.59 mas`, `Re = 0.105"`, `q = 0.93`, `P_UCD = 21.8%`), and **`5066960493199232640`** (`Re = 0.200"`, `q = 0.88`, `P_UCD = 24.3%`).
+
+</div>
+<div class="claim_meta">
+  <span class="claim_meta_item"><span class="claim_meta_label">Record</span> <a class="record_badge" href="../records/s07_allsky_census/s07f_1_euclid_ecore_267_screen.csv" title="records/s07_allsky_census/s07f_1_euclid_ecore_267_screen.csv">s07f_screen_267.csv</a></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Record</span> <a class="record_badge" href="../records/s07_allsky_census/s07f_finalists_16_unified_assessment.csv" title="records/s07_allsky_census/s07f_finalists_16_unified_assessment.csv">s07f_finalists_16.csv</a></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Script</span> <code>run_s07f_2c_102ch_eazy_and_mv_re.py</code></span>
 </div>
 </div>
 
