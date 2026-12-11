@@ -192,3 +192,15 @@ Within the `1,001` strict-$1.5\,R_{\mathrm{vir}}$ `v1.2+` Euclid `Option E` lone
 
 **Figure 8 (Phase 7F-2A Visual Audit):** Euclid DR1 `0.1"` VIS cutouts (`5.1" × 5.1"`, asinh stretch) of all 16 brand-new non-stellar local finalists, showing direct visual separation of resolved binary stars (`#6, #7, #12`), elongated/extended galaxies (`#5, #10, #14, #15`), and clean, round, compact spheroids led by `#1` (`4732041378702823680`) and `#9` (`4833772420751989760`).
 ```
+
+4. **Stage 7F-3 Full-Depth Option B SPHEREx Extraction (`1,282` Total `D1–D6` Exposures) & NIR-Complete Deblending (`fig09`):** Pulling all available SPHEREx WIDE exposures (`481 + 384 + 417`, yielding `438`, `363`, and `385` usable exposures) boosted `D1–D4` stacked S/N to **`9–18σ`** (`D4 = 4.7–7.3σ`), immediately exposing and fixing a red `8.7"` (`H = 39.1 µJy`) neighbor missed by optical-only neighbor cuts on `#1` via NIR-complete (`H > 5 µJy`) Euclid deblending. With clean NIR deblending, all three SPHEREx SEDs track Legacy + Euclid + unWISE seamlessly across `0.75–4.6 µm`, clearly showing the local `1.6 µm` H⁻ peak and `2.3 µm` CO break drop:
+   - **`4732041378702823680`** (`438` exp): `z_MAP = 0.000`, `z_med = 0.030`, `P(z < 0.02) = 36.4%`, `Δχ²_star = +98.9`, **`P_UCD = 27.9%`**.
+   - **`4833772420751989760`** (`363` exp): `z_MAP = 0.024`, `z_med = 0.032`, `P(z < 0.02) = 28.5%`, `Δχ²_star = +25.1`, **`P_UCD = 23.7%`**.
+   - **`5066960493199232640`** (`385` exp): `z_MAP = 0.006`, `z_med = 0.027`, `P(z < 0.02) = 38.0%`, `Δχ²_star = +11.5`, **`P_UCD = 34.3%`**.
+
+```{figure} ../../../figures/s07_allsky_census/fig09_s07f_top3_fulldepth_spherex_seds.png
+:width: 100%
+:align: center
+
+**Figure 9 (Phase 7F-3 Full-Depth SPHEREx):** Euclid DR1 `0.1"` VIS cutouts, full-depth (`363–438` usable exposures) NIR-deblended SPHEREx + Legacy + Euclid SEDs showing the `1.6 µm` H⁻ peak and `2.3 µm` CO drop in agreement with unWISE `W1/W2`, and before (`34`-exp) vs. after (`full-depth`) calibrated flat-prior $p(z)$ posteriors for all three premier faint lonely-UCD finalists.
+```
