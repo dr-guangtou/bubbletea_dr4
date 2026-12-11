@@ -1,0 +1,9 @@
+rule_key,rule_description,qso_all_rej_n,qso_all_rej_pct,qso_tier1_rej_n,qso_tier1_rej_pct,qso_tier2_rej_n,qso_tier2_rej_pct,qso_lowz_rej_pct,qso_highz_rej_pct,train_qso_rej_pct,spec_ucd_loss_n,spec_ucd_loss_pct,vetted_faint_ucd_loss_n,vetted_faint_ucd_loss_pct
+agn_class_only,phot_variable_best_class == 'AGN',656,51.25,28,6.75,628,72.6,56.28,8.21,79.67,2,0.7,0,0.0
+vari_agn_only,In Gaia DR4 vari_agn table,575,44.92,21,5.06,554,64.05,49.39,6.72,73.33,2,0.7,0,0.0
+dsc_q_ge_080,DSC classprob_quasar >= 0.80,343,26.8,16,3.86,327,37.8,29.14,6.72,82.93,2,0.7,0,0.0
+zero_loss_agn_veto,RECOMMENDED v1.2 Core: AGN_class OR vari_agn OR DSC_q >= 0.80,680,53.12,38,9.16,642,74.22,58.03,11.19,85.93,2,0.7,0,0.0
+zero_loss_plus_faint_qsoc_guard,RECOMMENDED v1.2+: Core OR (z_qsoc > 0.6 & flux_excess_delta < 0.8),735,57.42,91,21.93,644,74.45,58.81,45.52,89.27,5,1.75,0,0.0
+zero_loss_plus_any_qsoc_gt06,Core OR z_qsoc > 0.6 (all exf_delta),859,67.11,149,35.9,710,82.08,68.67,53.73,89.8,23,8.07,13,12.5
+in_crf4_warning,CAUTION: in_crf4 == True (unsafe UCD loss),1095,85.55,256,61.69,839,96.99,87.78,66.42,89.13,25,8.77,14,13.46
+in_qso_candidates_warning,CAUTION: in_qso_candidates == True (unsafe UCD loss),1119,87.42,271,65.3,848,98.03,89.7,67.91,91.13,42,14.74,18,17.31

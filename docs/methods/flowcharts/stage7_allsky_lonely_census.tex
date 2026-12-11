@@ -1,0 +1,109 @@
+% Stage 7 all-sky extragalactic lonely-UCD census & dual-use local host atlas pipeline.
+% One message: How the all-sky Gaia DR4 lonely census replaces blunt |b| cuts and hard
+% selector cliffs with a density/dust mask, non-z host atlas, and multi-tier physics scorer.
+\documentclass[border=6pt]{standalone}
+\input{flowchart_style}
+\begin{document}
+\begin{tikzpicture}[node distance=5.5mm]
+  \tikzset{main/.style={process, text width=8.0cm, minimum height=11.5mm},
+           side/.style={text width=5.6cm, minimum height=9.5mm}}
+
+  % Main vertical chain
+  \node[input, text width=8.0cm, minimum height=11.5mm] (gaia_all)
+    {\textbf{Full Gaia DR4 sky ($2.00\times 10^9$ sources)}\\
+     Order-6 HEALPix grid ($49{,}152$ px, $0.839\,\mathrm{deg}^2$/px)\\
+     in $0.5$-mag cumulative bins ($G \le 18$--$21.5$)};
+
+  \node[main, below=of gaia_all] (clean_mask)
+    {\textbf{Extragalactic cleanliness mask (Phase 7A)}\\
+     $|b|\ge 15^\circ$, $\Sigma_\star(G\le 21.5)\le 30{,}000\,\mathrm{deg}^{-2}$,\\
+     $E(B{-}V)_{\rm SF11}\le 0.20$, $M_{10}\ge 20.5$ $\to 26{,}970\,\mathrm{deg}^2$};
+
+  \node[main, below=of clean_mask] (host_mask)
+    {\textbf{Dual-use local host exclusion (Phase 7B)}\\
+     Option A: $D\le 40\,\mathrm{Mpc}$, $\log M_*\ge 9.5$, $\max(200\,\mathrm{kpc}, 1\,R_{\rm vir})$\\
+     ($3{,}263$ hosts; $4{,}142\,\mathrm{deg}^2$ search zones) $\to 22{,}828\,\mathrm{deg}^2$};
+
+  \node[main, below=of host_mask] (scorer)
+    {\textbf{Transparent multi-tier Gaia scorer v1.1 (7C)}\\
+     3 L2 pairwise log-odds heads (\texttt{vs\_Star}, \texttt{vs\_QSO}, \texttt{vs\_Gal})\\
+     + analytic PM penalty $\to$ soft-min $S_{\rm UCD}$ (\texttt{T1}/\texttt{T2}/\texttt{T3})};
+
+  \node[main, below=of scorer] (sweep)
+    {\textbf{All-sky Gaia DR4 sweep ($G\le 21.5$, Phase 7E)}\\
+     $550$ order-3 primary-key tiles ($6.85\times 10^6$ pre-filter rows)\\
+     $\to 163{,}390$ \texttt{Tier 1} + $523{,}227$ \texttt{Tier 2} ($7.16\,\mathrm{deg}^{-2}$ T1)};
+
+  \node[output, text width=8.0cm, minimum height=11.5mm, below=of sweep] (xmatch_out)
+    {\textbf{All-sky 5-survey cross-matched catalog}\\
+     $203{,}891$ targets (100\% T1 $G\le 21.5$ + T2 $G\le 20.5$)\\
+     matched to Euclid DR1, Legacy DR10.1, DESI, SDSS, SIMBAD};
+
+  \foreach \a/\b in {gaia_all/clean_mask, clean_mask/host_mask, host_mask/scorer, scorer/sweep, sweep/xmatch_out}
+    \draw[flow] (\a) -- (\b);
+
+  \foreach \n/\s in {1/clean_mask, 2/host_mask, 3/scorer, 4/sweep}
+    \node[stepnumber] at (\s.north west) {\n};
+
+  % Left inputs and independent calibrations
+  \node[input, side, left=14mm of clean_mask] (dust_in)
+    {\textbf{Crowding \& dust maps}\\
+     GaiaUnlimited $M_{10}$ (order-7),\\
+     SF11 $E(B{-}V)$, LMC/SMC, $147$ GCs};
+
+  \node[input, side, left=14mm of host_mask] (host_in)
+    {\textbf{$D\le 50\,\mathrm{Mpc}$ host atlas}\\
+     $9{,}816$ galaxies (LVG + CF4 +\\
+     HECATE + KT17); non-$z$ prioritized};
+
+  \node[input, side, left=14mm of scorer] (anchor_in)
+    {\textbf{Non-circular training pool}\\
+     $285$ spec.\ UCDs + $104$ vetted non-Gaia\\
+     ($\sim$Voggel) + DESI stars/QSOs/gals};
+
+  \node[check, side, left=14mm of sweep] (euclid_chk)
+    {\textbf{Phase 7D Euclid audit ($1{,}810\,\mathrm{deg}^2$)}\\
+     $29\times$ cleaner than Option C; $5.3\times$\\
+     monotonic Fornax-UCD enrichment};
+
+  \draw[flow] (dust_in) -- (clean_mask);
+  \draw[flow] (host_in) -- (host_mask);
+  \draw[flow] (anchor_in) -- (scorer);
+  \draw[checkflow] (euclid_chk) -- (sweep);
+
+  % Right systematic safeguards / independent checks
+  \node[check, side, right=14mm of host_mask] (bonus_flags)
+    {\textbf{Auxiliary lonely flags}\\
+     Stores $1.5\,R_{\rm vir}$ ($20{,}057\,\mathrm{deg}^2$)\\
+     and $D\le 50$, $\log M_*\ge 9.0$ ($21{,}190$)};
+
+  \node[errorpart, side, right=14mm of scorer] (bias_guard)
+    {\textbf{Auditable bias guards}\\
+     Magnitude-matched weights (no $G$\\
+     shortcut); zero missingness bonus};
+
+  \node[check, side, right=14mm of sweep] (ctrl_chk)
+    {\textbf{Gaia-only host controls}\\
+     Cen A $+17.4\sigma$, M104 $+22.7\sigma$,\\
+     M60 $+13.5\sigma$; Fornax $89.2\%$ T1+2};
+
+  \node[errorpart, side, right=14mm of xmatch_out] (lit_veto)
+    {\textbf{Literature PM/$\varpi$ audit}\\
+     $60.6\%$ Dumont+22 \& $92.7\%$ Saif.+21\\
+     DR4 matches vetoed as MW stars};
+
+  \draw[checkflow] (bonus_flags) -- (host_mask);
+  \draw[errorflow] (scorer) -- (bias_guard);
+  \draw[checkflow] (ctrl_chk) -- (sweep);
+  \draw[errorflow] (xmatch_out) -- (lit_veto);
+
+  % Legend
+  \matrix[below=7mm of xmatch_out, column sep=3mm, nodes={font=\footnotesize}] {
+    \node[input, swatch] {}; & \node {Input}; &
+    \node[process, swatch] {}; & \node {Processing}; &
+    \node[errorpart, swatch] {}; & \node {Systematic / guard}; &
+    \node[output, swatch] {}; & \node {Result}; &
+    \node[check, swatch] {}; & \node {Independent check}; \\
+  };
+\end{tikzpicture}
+\end{document}

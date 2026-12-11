@@ -1,0 +1,7 @@
+host,d_mpc,tier_set,r_inner_kpc,r_outer_kpc,n_inner,n_outer,dens_inner_deg2,dens_outer_deg2,ratio_in_over_out,excess_sigma
+Cen_A,3.8,Tier_1_HighProb,15-45,45-90,95,54,73.9,12.45,5.94,17.35
+Cen_A,3.8,Tier_1_plus_2,15-45,45-90,164,184,127.57,42.41,3.01,13.02
+M104,9.55,Tier_1_HighProb,10-45,45-80,92,21,422.64,42.45,9.96,22.69
+M104,9.55,Tier_1_plus_2,10-45,45-80,112,32,514.52,64.68,7.95,21.75
+M60,16.46,Tier_1_HighProb,15-60,60-110,77,38,599.35,117.44,5.1,13.48
+M60,16.46,Tier_1_plus_2,15-60,60-110,96,53,747.24,163.8,4.56,13.82

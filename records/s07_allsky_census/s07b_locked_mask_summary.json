@@ -1,0 +1,17 @@
+{
+  "run_id": "s07_mask_v1",
+  "n_pix_ord6": 49152,
+  "pix_area_deg2": 0.8392936452111669,
+  "clean_extragalactic_deg2": 26969.861995215637,
+  "host_zone_primary_in_clean_deg2": 4141.914139117109,
+  "lonely_primary_deg2": 22827.94785609853,
+  "lonely_strict_1p5rvir_deg2": 20056.600239611256,
+  "lonely_d50_m90_deg2": 21190.48595429154,
+  "lonely_d50_m90_1p5rvir_deg2": 18617.211638074103,
+  "lonely_primary_in_legacy_deg2": 17686.43498553492,
+  "euclid_dr1_total_deg2": 2089.0018829305945,
+  "lonely_primary_in_euclid_total_deg2": 1809.5170990752758,
+  "lonely_primary_in_euclid_north_deg2": 387.7536640875591,
+  "lonely_primary_in_euclid_south_deg2": 1421.7634349877167,
+  "n_primary_hosts": 3263
+}

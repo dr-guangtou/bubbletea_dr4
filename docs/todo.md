@@ -46,3 +46,15 @@
 
 ## Registered Spin-Off Project Concepts
 - [ ] **Spin-Off 1 — Isolated Compact Quiescent & Relic ("Red Nugget") Galaxy Census in Gaia DR4 × Euclid DR1 × SPHEREx:** Dedicated search relaxing the blue-biased UCD color cuts (`G_BP - G_RP`, `g - r`) across `1,428+ deg²` of Euclid DR1 × SPHEREx to capture both intermediate-mass ($\log M_* \approx 9.5\text{–}10.6$) and canonical massive ($\log M_* \ge 10.8$, $R_e < 1.5\,\mathrm{kpc}$) compact quiescent/relic galaxies systematically missed by SDSS/DESI fiber-survey star/galaxy separation (`0 / 10` of our Stage 6 compact candidates have prior DESI/SDSS/SIMBAD spectroscopy). (Registered 2026-12-09)
+
+## Stage 7 — All-Sky Extragalactic Lonely-UCD Census & Dual-Use Local Host Atlas (Completed 2026-12-10)
+
+- [x] **Phase 7A:** Order-6 Gaia DR4 stellar-density + GaiaUnlimited `M10` + SF11 `E(B-V)` extragalactic cleanliness mask (`26,970 deg²`). (2026-12-09)
+- [x] **Phase 7B:** Unified non-redshift-prioritized $D \le 50\,\mathrm{Mpc}$ local host atlas (`9,816` hosts), 3-D trade-off matrix, and Gate 1 locked bitmask (`22,828 deg²` primary + bonus flags). (2026-12-09)
+- [x] **Phase 7C:** Independent non-Gaia faint UCD vetting (`104` zero-Voggel anchors + literature PM-veto audit) and transparent multi-tier Gaia-only scorer `v1.1` (`AUC 0.971`, `+13.5–22.7σ` live host controls). (2026-12-10)
+- [x] **Phase 7D:** Step 1 multi-survey verification audit across `1,809.5 deg²` Euclid DR1 lonely sky (`16,035` Tier 1+2 audited; Gate 2 sign-off). (2026-12-10)
+- [x] **Phase 7E:** Full `22,828 deg²` Gaia DR4 sweep (`550` tiles, `6.85M` pre-filter → `163,390` Tier 1), 5-survey cross-match (`203,891` targets), HTML portal, TikZ flowchart, and Evidence Ledger (`E025`–`E029`). (2026-12-10)
+
+### Next Candidate Research Steps (Post-Stage 7)
+- [ ] **Stage 8A — Faint ($G = 20.0\text{–}21.5$) Euclid `Option E` & Uncovered-Sky Prime Follow-Up:** Run `EPOCH_ASTROMETRY`, SPHEREx `EAZY` $P(z)$, and dual-PSF VIS 2-D modeling on the top `~82` tightest faint Euclid lonely-UCD candidates plus the `12` spectroscopically flagged local-redshift / high-$v$ lonely discoveries (`679711800459144832`, `1401402203248950400`, `3848557122627486848`).
+- [ ] **Stage 8B — Dual-Use Host-Centered UCD / Compact-Satellite Census:** Apply `s07c_gaia_scorer_v1_1` inside our preserved `4,142 deg²` local host zones (`3,263` hosts, $D \le 40\,\mathrm{Mpc}$, $\log M_* \ge 9.5$) to map UCD radial profiles across diverse environments and morphologies (after cleaning rare HECATE dwarf $M_*$ outliers).
