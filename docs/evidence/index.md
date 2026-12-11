@@ -928,3 +928,51 @@ Screening all **`267`** `v1.2+` Tier 1 strict-$1.5\,R_{\mathrm{vir}}$ Euclid `Op
 </div>
 
 </div>
+
+---
+
+## Stage 8 — Next-Tier Euclid + NIR-SPHEREx Expansion & Faint ($G \le 21.5$) Space Density
+
+<div class="claim_list">
+
+<div class="claim_card">
+<div class="claim_header">
+  <div class="claim_title_group">
+    <span class="claim_id">E032</span>
+    <span class="claim_title">Stage 8A exhaustive Tier 2 + next-tier Euclid VIS &amp; NIR-deblended SPHEREx expansion (+2 premier finalists)</span>
+  </div>
+  <span class="claim_status">Verified</span>
+</div>
+<div class="claim_body">
+
+Completing broadband flat-prior EAZY + PHOENIX screening of all **`45`** strict `Option E_core` + $1.5\,R_{\mathrm{vir}}$ + `v1.2+` `Tier_2_Possible` candidates (`22` exhaustive $G \le 20.5$, `0` local-Universe; `23` faint $20.5 < G \le 21.5$ from the `9.0%` audit subsample, `5` local-Universe) alongside the `17` unverified `Tier_1_HighProb` next-tier candidates yields `22` Euclid DR1 `0.1"` VIS 2-D modeled targets (`0 / 22` with any SIMBAD bright/local galaxy within `15'`). Visual + 2-D triage eliminates `1` close binary (`q = 0.00`), `2` unresolved stars ($R_e \le 0.045''$), `2` elongated background galaxies ($q \le 0.52$), and `4` low-$P_{.02}$ objects. Extracting `96`-exposure `D1–D4` **NIR-complete deblended SPHEREx** (`flux_h_templfit > 5 µJy OR flux_detection_total > 5 µJy`) spectra for all `13` VIS-clean round finalists yields **`0 / 45`** Tier 2 survivors (`P_UCD <= 2.4%`) and discovers **two brand-new exhaustive `Tier_1_HighProb` premier faint lonely local-UCD finalists** (bringing the Euclid DR1 total to **`5`**, plus `1` marginal `P_UCD = 14.4%` candidate `4769753802901368192`): **`4759825109824003456`** (Euclid-South, $G = 20.82$, $R_e = 0.184''$, $q = 1.00$, `4.1 mas` static, `89` exp, $z_{\mathrm{MAP}} = 0.018$, $z_{\mathrm{med}} = 0.025$, $P(z < 0.02) = 39.4\%$, $\Delta\chi^2_{\mathrm{star}} = +69.9$, **$P_{\mathrm{UCD}} = 22.4\%$**) and **`1683445657534510592`** (**Euclid-North**, $G = 20.86$, $R_e = 0.146''$, $q = 0.75$, `9.0 mas` static, `96` exp, $z_{\mathrm{MAP}} = 0.000$, $P(z < 0.02) = 27.7\%$, $\Delta\chi^2_{\mathrm{star}} = +51.1$, **$P_{\mathrm{UCD}} = 22.5\%$**).
+
+</div>
+<div class="claim_meta">
+  <span class="claim_meta_item"><span class="claim_meta_label">Record</span> <a class="record_badge" href="../records/s08_faint_census/s08a_1_tier2_broadband_eazy_screen.csv" title="records/s08_faint_census/s08a_1_tier2_broadband_eazy_screen.csv">s08a_tier2_45.csv</a></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Record</span> <a class="record_badge" href="../records/s08_faint_census/s08a_expanded_euclid_spherex_assessment.csv" title="records/s08_faint_census/s08a_expanded_euclid_spherex_assessment.csv">s08a_expanded_22.csv</a></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Script</span> <code>run_s08a_3b_102ch_eazy_and_fig02.py</code></span>
+</div>
+</div>
+
+<div class="claim_card">
+<div class="claim_header">
+  <div class="claim_title_group">
+    <span class="claim_id">E033</span>
+    <span class="claim_title">Stage 8B faint (<em>G</em> &le; 21.5, <em>D</em> &le; 30 Mpc) lonely-UCD volume space-density constraint across 1,670.2 deg&sup2; Euclid DR1</span>
+  </div>
+  <span class="claim_status">Verified</span>
+</div>
+<div class="claim_body">
+
+Folding exact order-6 strict $1.5\,R_{\mathrm{vir}}$ Euclid DR1 areas (`1,326.1 deg²` South + `344.1 deg²` North = `1,670.2 deg²`), empirical Gaia `v1.2+` completeness (`90.5%–93.8%` exhaustive Tier 1+2 for $G \le 20.5$; `83.7% -> 66.3% -> 43.5%` exhaustive Tier 1 for $20.5 < G \le 21.5$ across `435` confirmed + vetted faint UCDs), and conservative measured downstream efficiencies (`47.7%` South / `66.6%` North including MER match `89.3%`, `Option E_core` `93.2%`, Legacy SSP `71.6%` in South, and EAZY+VIS `80.0%`) expands conservative $V_{\mathrm{eff}}(M_G)$ by **`4.3×–4.6×`** over Stage 5B ($1,907.9\,\mathrm{Mpc}^3$ at M60-UCD1 $M_G = -11.28$; $459.8\,\mathrm{Mpc}^3$ at $M_G = -10.0$; $230.4\,\mathrm{Mpc}^3$ at $M_G = -9.5$). With **`N = 5`** exhaustive verified premier finalists ($\sum P_{\mathrm{UCD}} = 1.31$), the conservative 95% Garwood Poisson upper limit at $M_G = -11.28$ tightens `7.0×` over Stage 5B to **`< 5.51 × 10⁻³ Mpc⁻³`** (`2.8×` below local $M_* \ge 0.1\,M_{*,\mathrm{MW}}$ galaxies at `1.53 × 10⁻² Mpc⁻³`), with $P_{\mathrm{UCD}}$-weighted expected density **`6.86 × 10⁻⁴ Mpc⁻³`** and $N = 0$ spectroscopic confirmation floor **`< 1.57 × 10⁻³ Mpc⁻³`** (`< 1.49 × 10⁻⁴ Mpc⁻³` across `20,057 deg²` all-sky).
+
+</div>
+<div class="claim_meta">
+  <span class="claim_meta_item"><span class="claim_meta_label">Record</span> <a class="record_badge" href="../records/s08_faint_census/s08b_faint_space_density_constraints.csv" title="records/s08_faint_census/s08b_faint_space_density_constraints.csv">s08b_faint_density.csv</a></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Record</span> <a class="record_badge" href="../records/s08_faint_census/s08b_completeness_and_efficiency_budget.csv" title="records/s08_faint_census/s08b_completeness_and_efficiency_budget.csv">s08b_eff_budget.csv</a></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Script</span> <code>compute_s08b_faint_space_density.py</code></span>
+</div>
+</div>
+
+</div>
