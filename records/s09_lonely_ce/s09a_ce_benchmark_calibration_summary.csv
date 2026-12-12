@@ -1,0 +1,10 @@
+metric,value
+stage7b_hecate_outliers_cleaned,5
+unified_3d_hosts_total_z0p065,42925
+twomrs_hosts_added,37884
+published_ce_benchmark_total,443
+published_ce_in_euclid_dr1,0
+chil15_z_le_0p035_total,70
+chil15_lit_iso_ge500kpc_recovered_tierA_or_B,4
+chil15_lit_iso_ge500kpc_total,4
+chil15_g_minus_r_p10_p90,0.69-0.81

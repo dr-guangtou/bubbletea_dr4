@@ -1,0 +1,16 @@
+step,n_rows
+0a_euclid_mer_lonely_sweep_raw_ie_le_19p5,261918.0
+0b_after_saturated_star_bit256_removal,31159.0
+0c_after_phz_le_0p12_or_null_or_ie_le_16p5,14609.0
+1_after_gaia_dr4_star_pm_and_qso_veto,7124.0
+2_after_euclid_vis_sersic_compact_spheroid_cut,6011.0
+3_after_passive_psb_optical_color_cut,3233.0
+4_after_optical_or_phz_coverage_check,1763.0
+5_after_desi_dr1_spec_veto,1594.0
+6_after_ps1_north_passive_psb_color_cut,1523.0
+7_entering_broadband_flat_prior_eazy,1521.0
+8_non_star_lowz_eazy_ce_shortlist,40.0
+8a_shortlist_with_gaia_dr4_match,30.0
+8b_shortlist_euclid_only_no_gaia,10.0
+8c_shortlist_desi_spec_z_le_0p045,3.0
+elapsed_min,1.63

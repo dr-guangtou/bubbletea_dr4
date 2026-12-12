@@ -976,3 +976,72 @@ Folding exact order-6 strict $1.5\,R_{\mathrm{vir}}$ Euclid DR1 areas (`1,326.1 
 </div>
 
 </div>
+
+---
+
+## Stage 9 — Lonely M32-Like Compact Elliptical (`cE`) Discovery Census ($z \le 0.035$)
+
+<div class="claim_list">
+
+<div class="claim_card">
+<div class="claim_header">
+  <div class="claim_title_group">
+    <span class="claim_id">E034</span>
+    <span class="claim_title">Phase 9A unified 42,925-host 3-D isolation engine &amp; 443-object published cE benchmark</span>
+  </div>
+  <span class="claim_status">Verified</span>
+</div>
+<div class="claim_body">
+
+Cleaned `5` egregious HECATE dwarf $M_*$ outliers from the Stage 7B host atlas and merged it with the all-sky 2MASS Redshift Survey (`2MRS`, `44,599` galaxies) to build a **`42,925`-host unified 3-D host catalog** (`37,884` 2MRS + `5,041` Stage 7B, $z \le 0.065$). Assembled **`443` published confirmed `cE`s** (`203` Kim+20, `195` Chilingarian+15, `45` Norris+14 AIMSS), confirmed **`0 / 443`** fall inside Euclid DR1 MER (**100% virgin discovery sky**), and verified our 3-D host-isolation engine (`src/bubbletea_dr4/isolation_3d.py`) directly against Chilingarian+15 `dproj` (`4/4` isolated $z \le 0.035$ benchmarks recovered cleanly along the 1:1 relation from `15–1,500 kpc`).
+
+</div>
+<div class="claim_meta">
+  <span class="claim_meta_item"><span class="claim_meta_label">Record</span> <a class="record_badge" href="../records/s09_lonely_ce/s09a_hecate_outliers_cleaned.csv" title="records/s09_lonely_ce/s09a_hecate_outliers_cleaned.csv">s09a_hecate_clean.csv</a></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Record</span> <a class="record_badge" href="../records/s09_lonely_ce/s09a_ce_benchmark_calibration_summary.csv" title="records/s09_lonely_ce/s09a_ce_benchmark_calibration_summary.csv">s09a_ce_bench.csv</a></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Script</span> <code>build_s09a_ce_benchmark_and_host_catalog.py</code></span>
+</div>
+</div>
+
+<div class="claim_card">
+<div class="claim_header">
+  <div class="claim_title_group">
+    <span class="claim_id">E035</span>
+    <span class="claim_title">Phase 9B (Track 1) all-sky DESI DR1 spectroscopic confirmation of 6 brand-new lonely cEs (22,828 deg&sup2;)</span>
+  </div>
+  <span class="claim_status">Verified</span>
+</div>
+<div class="claim_body">
+
+Auditing all `18` 2MRS+Stage7B-isolated spec-confirmed $z \le 0.035$ `cE`-box galaxies from Stage 7E with `18/18` 3-arm 1-D DESI DR1 coadded spectra, Legacy DR10 `30"` and `2'` imaging, and second-pass DESI DR1 + SDSS DR18 massive-host ($M_r \le -19.5$) neighbor checks separated `9` star-forming BCD/H II galaxies, `2` DESI massive-host satellites, and `1` dwarf-group `cE`, confirming **6 brand-new Tier A strictly isolated lonely `cE` discoveries** (`0 / 6` in published catalogs): **`3` Passive Lonely `cE`s** (`1743196933318745856` true void at `4,047 kpc`, `2441731380708994944` at `986 kpc`, `732003542684248832` at `630 kpc`; $D_n4000 = 1.41\text{–}1.58$, $\mathrm{EW}(\mathrm{H}\alpha) = -2.39\text{ to }-1.08\,\text{\AA}$) and **`3` Post-Starburst Lonely `cE`s** (`3660749030386385792` quenched `K+A` at `1,845 kpc` with $\mathrm{EW}(\mathrm{H}\delta) = +3.97\,\text{\AA}$ and $\mathrm{EW}(\mathrm{H}\alpha) = -1.44\,\text{\AA}$, `4603686732036177152` true void at `1,531 kpc` with $\mathrm{EW}(\mathrm{H}\delta) = +4.62\,\text{\AA}$, and `1885766624659825408` at `1,012 kpc`).
+
+</div>
+<div class="claim_meta">
+  <span class="claim_meta_item"><span class="claim_meta_label">Record</span> <a class="record_badge" href="../records/s09_lonely_ce/s09b_track1_spec_lonely_ces.csv" title="records/s09_lonely_ce/s09b_track1_spec_lonely_ces.csv">s09b_track1_18.csv</a></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Record</span> <a class="record_badge" href="../records/s09_lonely_ce/s09_final_lonely_ce_catalog.csv" title="records/s09_lonely_ce/s09_final_lonely_ce_catalog.csv">s09_final_ce_11.csv</a></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Script</span> <code>run_s09b_track1_spec_audit.py</code></span>
+</div>
+</div>
+
+<div class="claim_card">
+<div class="claim_header">
+  <div class="claim_title_group">
+    <span class="claim_id">E036</span>
+    <span class="claim_title">Phase 9C–9D (Track 2 Flagship) complete Euclid DR1 MER + 0.1&quot; VIS + 102-ch SPHEREx lonely cE census (1,809.5 deg&sup2;)</span>
+  </div>
+  <span class="claim_status">Verified</span>
+</div>
+<div class="claim_body">
+
+Sweeping `dr1.mer_catalogue_wide_survey` directly across all `1,809.5 deg²` of Euclid DR1 lonely sky (`112/112` cells, $I_E \le 19.5$) yielded `261,918` raw objects (`31,159` unsaturated after bit-256 bright-star removal → `7,124` Gaia DR4 star/QSO-vetoed → `1,521` `dr1.mer_morphology` compact spheroids screened with flat-prior broadband EAZY + PHOENIX → `38` $z \le 0.035$ shortlist candidates, including `10` Euclid-only diffuse-core sources missed by Gaia DR4). Dual-window 3-D isolation retained `37 / 38` (`35` Tier A $\ge 500\,\mathrm{kpc}$); `10.1" × 10.1"` `0.1"` Euclid VIS 2-D `AstroPhot` + `imcascade` MGE modeling and visual auditing selected **`20` ultra-smooth early-type spheroids** (`0 / 20` with archival redshifts). Extracting `64`-exposure (`D1–D4`, `0.75–3.82 µm`) **NIR-complete deblended SPHEREx spectrophotometry** (`S/N = 12–73σ`) and fitting calibrated `EAZY_102ch_flat` + PHOENIX discovered **5 brand-new Tier A lonely `cE`s** (`4` Gold: `4794416780722656256` with $P_{\mathrm{cE}} = 70.0\%$, $M_V = -16.41$, $R_e = 414\,\mathrm{pc}$, $R_{\mathrm{host}} = 4,104\,\mathrm{kpc}$; `2266719190042518528` North with $P_{\mathrm{cE}} = 43.8\%$; `4864771196888575744` Passive with $P_{\mathrm{cE}} = 39.9\%$, $n = 4.49$, $\log M_* = 9.33$; `4966044395425375616` Passive cE/UCD-bridge with $P(z \le 0.035) = 90.4\%$, $P_{\mathrm{cE}} = 37.8\%$, $M_V = -14.10$, $R_e = 94\,\mathrm{pc}$, $R_{\mathrm{host}} > 10\,\mathrm{Mpc}$; plus `1` Euclid-only Silver `EUC_-790938681259795263` with $P_{\mathrm{cE}} = 26.7\%$, $P_{\mathrm{cE,\mathrm{all-}z}} = 75.8\%$), bringing the Stage 9 total to **11 brand-new lonely `cE` discoveries**.
+
+</div>
+<div class="claim_meta">
+  <span class="claim_meta_item"><span class="claim_meta_label">Record</span> <a class="record_badge" href="../records/s09_lonely_ce/s09c_2_eazy_screen_summary.csv" title="records/s09_lonely_ce/s09c_2_eazy_screen_summary.csv">s09c_2_funnel.csv</a></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Record</span> <a class="record_badge" href="../records/s09_lonely_ce/s09d_2_track2_102ch_eazy_assessment.csv" title="records/s09_lonely_ce/s09d_2_track2_102ch_eazy_assessment.csv">s09d_track2_20.csv</a></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Record</span> <a class="record_badge" href="../records/s09_lonely_ce/s09_final_lonely_ce_catalog.csv" title="records/s09_lonely_ce/s09_final_lonely_ce_catalog.csv">s09_final_ce_11.csv</a></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Script</span> <code>run_s09d_2_final_ce_catalog_and_figs.py</code></span>
+</div>
+</div>
+
+</div>

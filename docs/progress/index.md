@@ -14,6 +14,7 @@ Current milestone status and chronological analysis reports for `bubbletea_dr4`.
 | **S06** | Calibrated EAZY+SPHEREx $P(z)$, Euclid PHZ/RGS audit, dual-PSF VIS 2-D fits & $(M_V, R_e, z)$ space | Done (2026-12-09) | {doc}`reports/2026-12-09_s06_photoz_and_2d_structure`, `E021`–`E024` |
 | **S07** | All-sky density/dust mask (`22,828 deg²`), $D \le 50\,\mathrm{Mpc}$ host atlas, multi-tier Gaia scorer `v1.2+` & 5-survey sweep ($G \le 21.5$) + Phase 7F Top 3 | Done (2026-12-11) | {doc}`reports/2026-12-10_s07_allsky_lonely_census`, `E025`–`E031` |
 | **S08** | Exhaustive Tier 2 + next-tier Euclid/NIR-SPHEREx expansion (`+2` new premier UCDs) & faint ($G \le 21.5$, $D \le 30\,\mathrm{Mpc}$) lonely-UCD space density | Done (2026-12-11) | {doc}`reports/2026-12-11_s08_faint_density_and_euclid_expansion`, `E032`–`E033` |
+| **S09** | Lonely M32-like compact elliptical (`cE`) discovery census ($z \le 0.035$): `42,925`-host 3-D isolation, all-sky Track 1 DESI audit (`+6` spec-confirmed) & Track 2 Euclid DR1 + 102-ch SPHEREx (`+5` Gold/Silver) | Done (2026-12-12) | {doc}`reports/2026-12-12_s09_lonely_ce_m32_census`, `E034`–`E036` |
 
 ## Milestone Reports
 
@@ -29,4 +30,5 @@ reports/2026-12-08_s05_bright_verification_and_density
 reports/2026-12-09_s06_photoz_and_2d_structure
 reports/2026-12-10_s07_allsky_lonely_census
 reports/2026-12-11_s08_faint_density_and_euclid_expansion
+reports/2026-12-12_s09_lonely_ce_m32_census
 ```
