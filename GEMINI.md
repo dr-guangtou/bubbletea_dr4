@@ -194,3 +194,11 @@ massive galaxy halos.
 - At the end of every response, display the current Git branch name and its
   status relative to `main` (commits ahead/behind `main`, working-tree
   cleanliness, and remote sync status when relevant).
+
+### 7. Repository Scope Boundaries
+
+- **No observation proposals or observing-run preparation:** Telescope
+  observing proposals, finding-chart observing packets, airmass schedules, and
+  exposure-time calculations are outside the scope of this repository. Keep
+  deliverables focused on data analysis, reproducible catalogs, statistical
+  constraints, and scientific synthesis.
