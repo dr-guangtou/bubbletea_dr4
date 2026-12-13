@@ -3,8 +3,8 @@
 Bulk catalogs, HATS caches, image cutouts, and intermediate products are stored
 **outside Git** under `~/data/gaia/storage/` (configurable via the
 `BUBBLETEA_DR4_DATA` environment variable), strictly respecting the **30 GB**
-cumulative disk cap across `~/data/gaia/` (`6.49 GiB` total as of 2026-12-10:
-`4.9 GiB` storage + `1.6 GiB` repository). A hard **100 MB** pre-commit hook
+cumulative disk cap across `~/data/gaia/` (`7.47 GiB` total as of 2026-12-13,
+leaving `22.5 GiB` free headroom). A hard **100 MB** pre-commit hook
 enforces repository cleanliness.
 
 ## External Storage Layout (`~/data/gaia/storage/`)
@@ -18,11 +18,14 @@ enforces repository cleanliness.
 | `s05_verification/` | DR4 DataLink `EPOCH_ASTROMETRY` & `MEAN_SPECTRUM_XP` XML/VOTable products, Euclid-North audit tables | Reproducible from Stage 5 scripts |
 | `s05_spherex/` | Deblended `spherex_psb` forced ePSF spectrophotometry (`0.75–5.0 µm`) for `36` master objects | Cached JSON/parquet results |
 | `s06_photoz/` | `eazy-photoz` templates (`201 MB`), `557`-filter `s06b_filters.res`, `24` Euclid NISP `RGS` 1-D FITS, `36` compact VIS+PSF bundles (`<15 MB`), and Stage 6C/6D fit tables | `records/s06_photoz_structure/` |
-| `s07_allsky/` | Phase 7A order-6 density/crowding/dust map, Phase 7B `9,816`-host $D \le 50\,\mathrm{Mpc}$ atlas & locked mask, Phase 7C.1 vetted faint anchor, Phase 7D `1,810 deg²` Euclid audit, Phase 7E `550`-tile all-sky archive (`6.85M` rows) & `203,891`-row 5-survey cross-matched catalog | `records/s07_allsky_census/`, `manifests/provenance.csv` |
+| `s07_allsky/` | Phase 7A order-6 density/crowding/dust map, Phase 7B `9,816`-host $D \le 50\,\mathrm{Mpc}$ atlas & locked mask, Phase 7C.1 vetted faint anchor, Phase 7D `1,810 deg²` Euclid audit, Phase 7E `550`-tile all-sky archive (`6.85M` rows) & `203,891`-row 5-survey cross-matched catalog, Phase 7F Top 3 full-depth SPHEREx | `records/s07_allsky_census/`, `manifests/provenance.csv` |
+| `s08_faint_census/` | Stage 8A expanded Tier 1+2 Euclid VIS 2-D fits & `96`-exp NIR-deblended SPHEREx verification (`+2` new premier UCDs); Stage 8B faint ($G \le 21.5$) space-density products | `records/s08_faint_census/` |
+| `s09_lonely_ce/` | Unified `42,925`-host 3-D catalog (`2MRS` + cleaned Stage 7B), Track 1 DESI DR1 1-D spectra (`track1_desi_spectra/`), Track 2 `112`-cell Euclid DR1 MER sweep (`261,918` rows), VIS 2-D fits, and `64`-exp SPHEREx `EAZY` cache | `records/s09_lonely_ce/` |
+| `atlas/` | Cached 4-band Euclid & Legacy Survey cutouts and `1.35 MB` 17-candidate JSON payload (`candidate_atlas_data_v1.json`) compiled into `docs/atlas/candidate_atlas.html` | `scripts/atlas/` |
 | `cutouts/` & `cache/` | Legacy Survey DR10 / Euclid VIS cutouts and local LSDB HATS partition caches | Reproducible from queries |
 | `manifests/` | Lock-safe SHA-256 `provenance.csv` ledger | Managed by `bubbletea_dr4.provenance` |
 
-## Verified Live Backends (Stages 0–7)
+## Verified Live Backends (Stages 0–9)
 
 * **NOIRLab Astro Data Lab TAP (`ls_dr10.tractor`):** Fast Q3C-indexed (`q3c_radial_query(...) = 't'`)
   endpoint (`https://datalab.noirlab.edu/tap/sync`) used in Stage 7 for spatially sorted,
