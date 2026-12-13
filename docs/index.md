@@ -72,7 +72,7 @@ DR4 `EPOCH_ASTROMETRY`, `102`-ch SPHEREx `EAZY` $P(z)$, and dual-PSF VIS 2-D mod
 :link: evidence/index
 :link-type: doc
 
-Traceable registry linking every verified quantitative finding (`E001`–`E036`) to
+Traceable registry linking every verified quantitative finding (`E001`–`E040`) to
 committed `records/` tables, YAML/JSON run configs, and SHA-256 provenance receipts.
 :::
 
@@ -80,7 +80,7 @@ committed `records/` tables, YAML/JSON run configs, and SHA-256 provenance recei
 :link: progress/index
 :link-type: doc
 
-Stage-by-stage milestone status board (`S00`–`S09`) and chronological dated
+Stage-by-stage milestone status board (`S00`–`S10`) and chronological dated
 analysis reports across the multi-stage auto-research run.
 :::
 
@@ -186,6 +186,15 @@ lonely-UCD space-density constraint (`V_eff = 1,908 Mpc³`, 95% UL `< 5.51e-3 Mp
 Cleaned `42,925`-host 3-D isolation catalog (`2MRS` + Stage 7B, $z \le 0.035$), all-sky Track 1
 DESI DR1 spec audit (**`6`** confirmed: `3` Passive + `3` PSB), and Track 2 `1,809.5 deg²`
 Euclid DR1 + 102-ch SPHEREx sweep (**`5`** Gold/Silver; **`11`** brand-new lonely `cE`s; `E034`–`E036`).
+:::
+
+:::{grid-item-card} Stage 10: Lonely `cE` Space Density & Completeness *(Done)*
+:link: progress/reports/2026-12-13_s10_lonely_ce_space_density
+:link-type: doc
+
+Exact Order-9/Order-8 Euclid (`1,605.2 deg²`) & DESI (`8,869.3 deg²`) areas, MC $f_{\mathrm{lonely,3D}}(z)$
+(`0.892`/`0.958`) + 2MRS sensitivity (`-3.9%`), empirical Track 2 & Track 1 completeness, and
+lonely `cE` density (**`1.43 × 10⁻⁴ Mpc⁻³`** full box; **`7.12 × 10⁻⁵`** Passive+PSB; `0.83×–1.65×` Track 1/2 agreement; `E037`–`E040`).
 :::
 
 ::::

@@ -1,0 +1,9 @@
+benchmark_id,population,phi_mpc3,type,source
+baldry12_gama_m8_9p5,All local field galaxies (8.0 <= log M* <= 9.5),0.024637273995768906,Completeness-corrected SMF integral,"Baldry et al. (2012, MNRAS 421, 621; H0=70 double-Schechter)"
+baldry12_gama_m8p8_9p5,"All local field galaxies (8.8 <= log M* <= 9.5, Track 1 mass range)",0.007149464681117974,Completeness-corrected SMF integral,"Baldry et al. (2012, MNRAS 421, 621; H0=70 double-Schechter)"
+local_massive_galaxies_d30,"Local massive galaxies (log M* >= 9.5, D <= 30 Mpc)",0.015331926184519253,Volume-complete local atlas,"Stage 3/8B HECATE+KT17 (N=1,734 in D<=30 Mpc)"
+s8b_lonely_ucd_ul95,"Lonely UCDs (M_G = -11.28, D <= 30 Mpc, 95% UL)",0.005510220367078785,95% Poisson upper limit,Stage 8B Euclid DR1+SPHEREx (E033)
+chil15_sdss_all_raw,"Published all-env cEs (z <= 0.035, N=70 in SDSS ~8,000 deg2)",2.617379105593585e-05,Raw spectroscopic lower bound (clusters+groups+field),"Chilingarian & Zolotukhin (2015, Science 348, 418; s09a benchmark)"
+kim20_sdss_all_raw,"Published all-env cEs (z <= 0.035, N=39 in SDSS ~8,000 deg2)",1.4582540731164259e-05,Raw spectroscopic lower bound,"Kim et al. (2020, ApJ 905, 166; s09a benchmark)"
+chil15_sdss_iso_raw,"Published isolated cEs (d_proj >= 500 kpc, z <= 0.035, N=4 in SDSS)",1.4956452031963343e-06,Raw spectroscopic lower bound (isolated),"Chilingarian & Zolotukhin (2015, Science 348, 418; s09a benchmark)"
+local_massive_relics_yildirim17,"Local massive compact relics (log M* >= 10.5, R_e < 2 kpc)",2.5e-06,Local lower limit (HETMGS),"Yildirim et al. (2017, MNRAS 468, 4216) / Ferre-Mateu et al. (2017)"
