@@ -72,7 +72,7 @@ DR4 `EPOCH_ASTROMETRY`, `102`-ch SPHEREx `EAZY` $P(z)$, and dual-PSF VIS 2-D mod
 :link: evidence/index
 :link-type: doc
 
-Traceable registry linking every verified quantitative finding (`E001`–`E029`) to
+Traceable registry linking every verified quantitative finding (`E001`–`E036`) to
 committed `records/` tables, YAML/JSON run configs, and SHA-256 provenance receipts.
 :::
 
@@ -80,7 +80,7 @@ committed `records/` tables, YAML/JSON run configs, and SHA-256 provenance recei
 :link: progress/index
 :link-type: doc
 
-Stage-by-stage milestone status board (`S00`–`S07`) and chronological dated
+Stage-by-stage milestone status board (`S00`–`S09`) and chronological dated
 analysis reports across the multi-stage auto-research run.
 :::
 
@@ -166,8 +166,26 @@ and $(M_V, R_e, z)$ census (`0/13` local UCDs; `10` compact-galaxy contaminants;
 :link-type: doc
 
 Order-6 Gaia density/crowding/dust mask (`26,970 deg²`), `9,816`-host $D \le 50\,\mathrm{Mpc}$
-atlas (`22,828 deg²` locked lonely sky), transparent multi-tier Gaia scorer `v1.1` (`AUC 0.971`),
-`1,810 deg²` Euclid audit, and full `22,828 deg²` DR4 sweep + 5-survey cross-match (`E025`–`E029`).
+atlas (`22,828 deg²` locked lonely sky), Gaia scorer `v1.2+` (`AUC 0.971`), QSO 1-D audit,
+all-sky sweep (`163,390` Tier 1), and Phase 7F Top 3 full-depth SPHEREx UCDs (`E025`–`E031`).
+:::
+
+:::{grid-item-card} Stage 8: Faint Euclid Expansion & $G \le 21.5$ UCD Space Density *(Done)*
+:link: progress/reports/2026-12-11_s08_faint_density_and_euclid_expansion
+:link-type: doc
+
+Exhaustive Tier 2 (`45`) & next-tier Euclid/NIR-SPHEREx expansion (`+2` new premier lonely UCDs
+in North & South; `5` total premier + `1` marginal) and faint ($G \le 21.5$, $D \le 30\,\mathrm{Mpc}$)
+lonely-UCD space-density constraint (`V_eff = 1,908 Mpc³`, 95% UL `< 5.51e-3 Mpc⁻³`; `E032`–`E033`).
+:::
+
+:::{grid-item-card} Stage 9: Lonely M32-Like Compact Elliptical (`cE`) Census *(Done)*
+:link: progress/reports/2026-12-12_s09_lonely_ce_m32_census
+:link-type: doc
+
+Cleaned `42,925`-host 3-D isolation catalog (`2MRS` + Stage 7B, $z \le 0.035$), all-sky Track 1
+DESI DR1 spec audit (**`6`** confirmed: `3` Passive + `3` PSB), and Track 2 `1,809.5 deg²`
+Euclid DR1 + 102-ch SPHEREx sweep (**`5`** Gold/Silver; **`11`** brand-new lonely `cE`s; `E034`–`E036`).
 :::
 
 ::::
@@ -179,11 +197,11 @@ treated as errors:
 
 ```sh
 uv sync --locked
-uv run --locked sphinx-build -E -W --keep-going -b html docs _build/html
-uv run python -m http.server 8772 --directory _build/html --bind 127.0.0.1
+rm -rf docs/_build && uv run --locked sphinx-build -E -W --keep-going -b html docs docs/_build/html
+uv run python -m http.server 8772 --directory docs/_build/html --bind 127.0.0.1
 ```
 
-The single entry point is `_build/html/index.html`.
+The single entry point is `docs/_build/html/index.html`.
 
 ```{toctree}
 :maxdepth: 2
