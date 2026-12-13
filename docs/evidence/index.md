@@ -615,7 +615,7 @@ eliminates `3` T3 high-$z$ background galaxies (`1713086463794995584`, `17019790
 <div class="claim_header">
   <div class="claim_title_group">
     <span class="claim_id">E021</span>
-    <span class="claim_title">Exact 102-ch SPHEREx LVF EAZY photo-$z$ calibration &amp; Euclid DR1 PHZ/RGS failure modes at $z &lt; 0.3$</span>
+    <span class="claim_title">Exact 102-ch SPHEREx LVF EAZY photo-<em>z</em> calibration &amp; Euclid DR1 PHZ/RGS failure modes at <em>z</em> &lt; 0.3</span>
   </div>
   <span class="claim_status">Verified</span>
 </div>
@@ -647,7 +647,7 @@ as $z = 1.155$ H$\alpha$ with `spe_z_prob = 0.9997`).
 <div class="claim_header">
   <div class="claim_title_group">
     <span class="claim_id">E022</span>
-    <span class="claim_title">Calibrated full-SED $P(z)$ &amp; BT-Settl star diagnostics for the 12 Gold + 1 Silver candidates</span>
+    <span class="claim_title">Calibrated full-SED <em>P</em>(<em>z</em>) &amp; BT-Settl star diagnostics for the 12 Gold + 1 Silver candidates</span>
   </div>
   <span class="claim_status">Verified</span>
 </div>
@@ -706,7 +706,7 @@ grid + `6 / 6` real Milky Way K/M stars (`100%` `Unresolved_StarLike`, `re_adopt
 <div class="claim_header">
   <div class="claim_title_group">
     <span class="claim_id">E024</span>
-    <span class="claim_title">Unified $(M_V, R_e\,\mathrm{[pc]}, z)$ census: 0 / 13 local UCDs vs. 10 low-$z$ compact-relic ("red nugget") candidates</span>
+    <span class="claim_title">Unified (<em>M</em><sub><em>V</em></sub>, <em>R</em><sub><em>e</em></sub> [pc], <em>z</em>) census: 0 / 13 local UCDs vs. 10 low-<em>z</em> compact-relic (&ldquo;red nugget&rdquo;) candidates</span>
   </div>
   <span class="claim_status">Verified</span>
 </div>
