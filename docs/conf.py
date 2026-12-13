@@ -9,7 +9,7 @@ extensions = ["myst_parser", "sphinx.ext.mathjax", "sphinx_design"]
 source_suffix = {".md": "markdown"}
 root_doc = "index"
 language = "en"
-exclude_patterns = ["html_documentation_guide.md"]
+exclude_patterns = ["html_documentation_guide.md", "atlas"]
 nitpicky = True
 myst_enable_extensions = ["dollarmath", "colon_fence"]
 myst_heading_anchors = 3
@@ -52,7 +52,7 @@ html_theme_options = {
 
 
 def _copy_records_into_html(app, exception) -> None:
-    """Copy tracked CSV/JSON evidence tables into ``_build/html/records/`` for clickable badges."""
+    """Copy tracked CSV/JSON evidence tables and standalone atlas into ``_build/html/``."""
     if exception is not None or app.builder.name != "html":
         return
     repo_root = Path(app.srcdir).parent
@@ -62,6 +62,12 @@ def _copy_records_into_html(app, exception) -> None:
         if records_dst.exists():
             shutil.rmtree(records_dst)
         shutil.copytree(records_src, records_dst)
+    atlas_src = Path(app.srcdir) / "atlas"
+    atlas_dst = Path(app.outdir) / "atlas"
+    if atlas_src.is_dir():
+        if atlas_dst.exists():
+            shutil.rmtree(atlas_dst)
+        shutil.copytree(atlas_src, atlas_dst)
 
 
 def setup(app) -> None:

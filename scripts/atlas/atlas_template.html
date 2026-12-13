@@ -1,0 +1,2193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BubbleTea DR4 · Interactive UCD &amp; cE Candidate Atlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-canvas: #080b10;
+  --bg-panel: #0f1520;
+  --bg-panel-alt: #141c2b;
+  --bg-elevated: #192336;
+  --border-subtle: rgba(210, 224, 245, 0.10);
+  --border-strong: rgba(210, 224, 245, 0.22);
+  --ink-primary: #ece8df;
+  --ink-secondary: #9aa7ba;
+  --ink-muted: #68758a;
+  --accent-ucd: #3ad1b6;
+  --accent-ucd-soft: rgba(58, 209, 182, 0.14);
+  --accent-ce-euc: #e5a93c;
+  --accent-ce-euc-soft: rgba(229, 169, 60, 0.15);
+  --accent-ce-spec: #e06d53;
+  --accent-ce-spec-soft: rgba(224, 109, 83, 0.16);
+  --accent-sky: #6cb4ee;
+  --accent-rose: #d97aa6;
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-ui: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.36);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  background-image:
+    radial-gradient(ellipse 90% 50% at 18% -10%, rgba(58, 209, 182, 0.06), transparent 65%),
+    radial-gradient(ellipse 75% 45% at 88% 0%, rgba(229, 169, 60, 0.055), transparent 60%);
+  min-height: 100vh;
+}
+
+a { color: var(--accent-sky); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* --- Top Masthead --- */
+.masthead {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(8, 11, 16, 0.90);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 12px 22px;
+}
+
+.masthead-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.brand-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink-primary);
+}
+
+.brand-sub {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-secondary);
+  letter-spacing: 0.02em;
+}
+
+.masthead-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.kbd-hint {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  padding: 4px 11px;
+}
+
+.kbd-hint kbd {
+  color: var(--ink-secondary);
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+.back-portal {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 5px 10px;
+  transition: border-color 0.15s, color 0.15s;
+}
+.back-portal:hover {
+  border-color: var(--border-strong);
+  color: var(--ink-primary);
+  text-decoration: none;
+}
+
+.toolbar-row {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.filter-pills {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.filter-pill {
+  background: var(--bg-panel);
+  color: var(--ink-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: all 0.15s ease;
+}
+.filter-pill:hover {
+  border-color: var(--border-strong);
+  color: var(--ink-primary);
+}
+.filter-pill.active {
+  background: var(--bg-elevated);
+  border-color: rgba(236, 232, 223, 0.36);
+  color: var(--ink-primary);
+}
+.filter-pill .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.dot-all { background: var(--ink-primary); }
+.dot-ucd { background: var(--accent-ucd); }
+.dot-ce-euc { background: var(--accent-ce-euc); }
+.dot-ce-spec { background: var(--accent-ce-spec); }
+.dot-sky { background: var(--accent-sky); }
+
+.filter-count {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+.filter-pill.active .filter-count { color: var(--ink-secondary); }
+
+.search-sort {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.search-input, .sort-select {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  color: var(--ink-primary);
+  border-radius: var(--radius-sm);
+  padding: 6px 10px;
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  outline: none;
+}
+.search-input { width: 220px; }
+.search-input::placeholder { color: var(--ink-muted); }
+.search-input:focus, .sort-select:focus {
+  border-color: var(--accent-sky);
+}
+
+/* --- Main Two-Pane Console --- */
+.console-grid {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  min-height: calc(100vh - 102px);
+}
+
+/* --- Left Roster Rail --- */
+.roster-rail {
+  border-right: 1px solid var(--border-subtle);
+  background: rgba(11, 15, 23, 0.72);
+  padding: 12px;
+  overflow-y: auto;
+  max-height: calc(100vh - 102px);
+  position: sticky;
+  top: 102px;
+}
+
+.roster-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+  padding: 2px 4px 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.roster-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.roster-card {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  padding: 8px 10px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid transparent;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, transform 0.12s;
+  text-align: left;
+  width: 100%;
+  color: inherit;
+}
+.roster-card:hover {
+  background: var(--bg-panel-alt);
+  border-color: var(--border-strong);
+}
+.roster-card.cat-UCD { border-left-color: var(--accent-ucd); }
+.roster-card.cat-cE_Euclid { border-left-color: var(--accent-ce-euc); }
+.roster-card.cat-cE_Spec { border-left-color: var(--accent-ce-spec); }
+
+.roster-card.active {
+  background: var(--bg-elevated);
+  border-color: rgba(236, 232, 223, 0.34);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+}
+.roster-card.active.cat-UCD { border-left-color: var(--accent-ucd); }
+.roster-card.active.cat-cE_Euclid { border-left-color: var(--accent-ce-euc); }
+.roster-card.active.cat-cE_Spec { border-left-color: var(--accent-ce-spec); }
+
+.thumb-wrap {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #04060a;
+  flex-shrink: 0;
+}
+.thumb-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.thumb-tag {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-weight: 600;
+  padding: 1px 4px;
+  border-radius: 3px;
+  background: rgba(8, 11, 16, 0.84);
+  color: var(--ink-primary);
+  letter-spacing: 0.04em;
+}
+
+.rc-meta { min-width: 0; }
+.rc-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.rc-id {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rc-prob {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+.prob-UCD { background: var(--accent-ucd-soft); color: var(--accent-ucd); }
+.prob-cE_Euclid { background: var(--accent-ce-euc-soft); color: var(--accent-ce-euc); }
+.prob-cE_Spec { background: var(--accent-ce-spec-soft); color: var(--accent-ce-spec); }
+
+.rc-sub {
+  font-size: 11px;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 2px;
+}
+.rc-stats {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--ink-muted);
+  margin-top: 3px;
+}
+
+/* --- Main Stage --- */
+.stage {
+  padding: 20px 26px 44px;
+  max-width: 1380px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* Hero Header */
+.hero-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: 18px;
+}
+
+.hero-pills {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.badge {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-panel-alt);
+  color: var(--ink-secondary);
+}
+.badge-UCD {
+  background: var(--accent-ucd-soft);
+  border-color: rgba(58, 209, 182, 0.35);
+  color: var(--accent-ucd);
+}
+.badge-cE_Euclid {
+  background: var(--accent-ce-euc-soft);
+  border-color: rgba(229, 169, 60, 0.38);
+  color: var(--accent-ce-euc);
+}
+.badge-cE_Spec {
+  background: var(--accent-ce-spec-soft);
+  border-color: rgba(224, 109, 83, 0.38);
+  color: var(--accent-ce-spec);
+}
+
+.hero-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.hero-id {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink-primary);
+}
+
+.copy-btn {
+  background: var(--bg-panel-alt);
+  border: 1px solid var(--border-subtle);
+  color: var(--ink-secondary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 4px 9px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.copy-btn:hover {
+  border-color: var(--border-strong);
+  color: var(--ink-primary);
+}
+.copy-btn.copied {
+  border-color: var(--accent-ucd);
+  color: var(--accent-ucd);
+}
+
+.hero-coords {
+  margin-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.hero-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.nav-step-group {
+  display: inline-flex;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  margin-right: 4px;
+}
+.nav-step-btn {
+  background: var(--bg-panel);
+  color: var(--ink-secondary);
+  border: none;
+  padding: 7px 11px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.nav-step-btn + .nav-step-btn { border-left: 1px solid var(--border-subtle); }
+.nav-step-btn:hover { background: var(--bg-elevated); color: var(--ink-primary); }
+
+.ext-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: var(--radius-sm);
+  font-size: 12.5px;
+  font-weight: 600;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-panel-alt);
+  color: var(--ink-primary);
+  transition: all 0.15s;
+  text-decoration: none;
+}
+.ext-btn:hover {
+  background: var(--bg-elevated);
+  border-color: var(--accent-sky);
+  text-decoration: none;
+}
+.ext-btn.primary {
+  background: rgba(108, 180, 238, 0.16);
+  border-color: rgba(108, 180, 238, 0.55);
+  color: #cde7ff;
+}
+.ext-btn.primary:hover {
+  background: rgba(108, 180, 238, 0.26);
+}
+
+/* --- Section Panels --- */
+.panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 16px 18px;
+  box-shadow: var(--shadow-card);
+  margin-bottom: 18px;
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.panel-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 16.5px;
+  font-weight: 500;
+  color: var(--ink-primary);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.panel-subtitle {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+/* Segmented Controls */
+.seg-group {
+  display: inline-flex;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 2px;
+  gap: 2px;
+}
+
+.seg-btn {
+  background: transparent;
+  color: var(--ink-secondary);
+  border: none;
+  border-radius: 4px;
+  padding: 5px 10px;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.seg-btn:hover { color: var(--ink-primary); }
+.seg-btn.active {
+  background: var(--bg-elevated);
+  color: var(--ink-primary);
+}
+
+.toggle-chip {
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+  color: var(--ink-secondary);
+  border-radius: var(--radius-sm);
+  padding: 5px 10px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.toggle-chip.active {
+  border-color: rgba(58, 209, 182, 0.45);
+  color: var(--accent-ucd);
+  background: rgba(58, 209, 182, 0.09);
+}
+
+/* --- Dual Cutouts Grid --- */
+.imaging-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.cutout-card {
+  background: var(--bg-panel-alt);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 13px;
+  display: flex;
+  flex-direction: column;
+}
+
+.cutout-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  min-height: 40px;
+  flex-wrap: nowrap;
+}
+
+.cutout-label {
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--ink-primary);
+}
+.cutout-band-note {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+  display: block;
+}
+
+.cutout-viewport {
+  position: relative;
+  width: 100%;
+  max-width: 390px;
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #04060a;
+}
+
+.cutout-viewport img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  image-rendering: auto;
+}
+.cutout-viewport img.pixelated { image-rendering: pixelated; }
+
+.cutout-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.cutout-empty {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(108, 180, 238, 0.08), transparent 62%),
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.015) 0 10px, transparent 10px 20px);
+}
+.cutout-empty-title {
+  font-family: var(--font-display);
+  font-size: 15px;
+  color: var(--ink-primary);
+  margin-bottom: 6px;
+}
+.cutout-empty-desc {
+  font-size: 12px;
+  color: var(--ink-secondary);
+  max-width: 260px;
+  margin-bottom: 12px;
+}
+
+.cutout-foot {
+  margin-top: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* --- Structured Telemetry Cards --- */
+.telemetry-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.tele-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 14px 15px;
+}
+
+.tele-card-title {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  margin: 0 0 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.kv-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.kv-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.kv-k {
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+
+.kv-v {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-primary);
+  text-align: right;
+}
+.kv-v.highlight-ucd { color: var(--accent-ucd); font-weight: 600; }
+.kv-v.highlight-ce { color: var(--accent-ce-euc); font-weight: 600; }
+.kv-v.highlight-spec { color: var(--accent-ce-spec); font-weight: 600; }
+
+/* --- Interactive SVG Charts --- */
+.chart-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.svg-stage {
+  position: relative;
+  width: 100%;
+  background: #0a0f18;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.svg-stage svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.chart-legend {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+
+.leg-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.leg-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  display: inline-block;
+}
+.leg-line {
+  width: 16px;
+  height: 2.5px;
+  display: inline-block;
+  border-radius: 2px;
+}
+
+.svg-tooltip {
+  position: fixed;
+  pointer-events: none;
+  z-index: 90;
+  background: rgba(12, 17, 27, 0.96);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 8px 11px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-primary);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+  max-width: 280px;
+  opacity: 0;
+  transition: opacity 0.1s;
+}
+.svg-tooltip.show { opacity: 1; }
+.tt-title {
+  font-weight: 600;
+  color: var(--accent-sky);
+  margin-bottom: 3px;
+}
+.tt-line { color: var(--ink-secondary); line-height: 1.45; }
+.tt-line strong { color: var(--ink-primary); }
+
+/* --- Nearby Hosts Section --- */
+.hosts-grid {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.radar-wrap {
+  background: #0a0f18;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 10px 10px 8px;
+}
+
+.radar-caption {
+  margin-top: 6px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--ink-muted);
+}
+
+.hosts-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-panel-alt);
+}
+
+.hosts-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.hosts-table th {
+  text-align: left;
+  padding: 9px 10px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  background: rgba(8, 11, 16, 0.55);
+  border-bottom: 1px solid var(--border-subtle);
+  white-space: nowrap;
+}
+
+.hosts-table td {
+  padding: 9px 10px;
+  border-bottom: 1px solid rgba(210, 224, 245, 0.06);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.hosts-table tr:last-child td { border-bottom: none; }
+.hosts-table tbody tr {
+  transition: background 0.12s;
+  cursor: default;
+}
+.hosts-table tbody tr:hover,
+.hosts-table tbody tr.hl {
+  background: rgba(108, 180, 238, 0.10);
+}
+
+.host-name-cell {
+  font-weight: 600;
+  color: var(--ink-primary);
+  white-space: normal !important;
+  min-width: 155px;
+}
+.host-src-sub {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--ink-muted);
+  font-weight: 400;
+}
+
+.mono { font-family: var(--font-mono); }
+
+.rvir-pill {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+.rvir-safe { background: rgba(58, 209, 182, 0.14); color: var(--accent-ucd); }
+.rvir-mid { background: rgba(229, 169, 60, 0.16); color: var(--accent-ce-euc); }
+.rvir-near { background: rgba(224, 109, 83, 0.18); color: var(--accent-ce-spec); }
+
+.mini-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 5px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--accent-sky);
+}
+.mini-link:hover {
+  border-color: var(--accent-sky);
+  background: rgba(108, 180, 238, 0.12);
+  text-decoration: none;
+}
+
+.spec-badge-bar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.empty-roster {
+  padding: 28px 12px;
+  text-align: center;
+  color: var(--ink-muted);
+  font-size: 12.5px;
+}
+
+.atlas-footer {
+  margin-top: 24px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1180px) {
+  .telemetry-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hosts-grid { grid-template-columns: 1fr; }
+  .radar-wrap { max-width: 440px; margin: 0 auto; width: 100%; }
+}
+
+@media (max-width: 920px) {
+  .console-grid { grid-template-columns: 1fr; }
+  .roster-rail {
+    position: static;
+    max-height: 290px;
+    border-right: none;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .imaging-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-top">
+    <div class="brand-wrap">
+      <h1 class="brand-title">BubbleTea DR4 · Candidate Atlas</h1>
+      <span class="brand-sub" id="masthead-sub">Loading catalog...</span>
+    </div>
+    <div class="masthead-actions">
+      <span class="kbd-hint"><kbd>←</kbd>/<kbd>→</kbd> step · <kbd>V</kbd> VIS · <kbd>W</kbd> Wide · <kbd>C</kbd> Crosshair</span>
+      <a class="back-portal" href="../index.html">← Documentation Portal</a>
+    </div>
+  </div>
+  <div class="toolbar-row">
+    <div class="filter-pills" id="filter-pills"></div>
+    <div class="search-sort">
+      <input type="search" id="search-input" class="search-input" placeholder="Search ID, host, stage…">
+      <select id="sort-select" class="sort-select" aria-label="Sort candidates">
+        <option value="default">Sort: Category &amp; Tier</option>
+        <option value="prob_desc">Sort: Highest Probability</option>
+        <option value="mag_asc">Sort: Brightest Magnitude</option>
+        <option value="rhost_desc">Sort: Most Isolated (R_host)</option>
+        <option value="z_asc">Sort: Lowest Redshift z</option>
+      </select>
+    </div>
+  </div>
+</header>
+
+<div class="console-grid">
+  <aside class="roster-rail" aria-label="Candidate Roster">
+    <div class="roster-summary">
+      <span id="roster-count">0 candidates</span>
+      <span id="roster-pos">0 / 0</span>
+    </div>
+    <div class="roster-list" id="roster-list"></div>
+  </aside>
+
+  <main class="stage" id="main-stage"></main>
+</div>
+
+<div class="svg-tooltip" id="svg-tooltip" role="tooltip"></div>
+
+<script>
+const ATLAS_DATA = __ATLAS_JSON_PAYLOAD__;
+
+const STATE = {
+  filter: 'ALL',
+  sort: 'default',
+  query: '',
+  selectedId: ATLAS_DATA.candidates[0] ? ATLAS_DATA.candidates[0].id : null,
+  euclidMode: 'rgb',      // 'rgb' | 'vis'
+  legacyMode: 'close',    // 'close' | 'wide'
+  showCrosshair: true,
+  sedTab: 'sed',          // 'sed' | 'pz_spec' | 'context'
+  sedYMode: 'flux',       // 'flux' | 'mag'
+  showRawSpx: true,
+  showBinnedSpx: true,
+  hoverHostIdx: null,
+};
+
+const CAT_META = {
+  UCD:       { label: 'Lonely UCD', short: 'UCD', color: '#3ad1b6', dot: 'dot-ucd' },
+  cE_Euclid: { label: 'Euclid+SPHEREx cE', short: 'cE (Euclid)', color: '#e5a93c', dot: 'dot-ce-euc' },
+  cE_Spec:   { label: 'DESI Spec cE', short: 'cE (Spec)', color: '#e06d53', dot: 'dot-ce-spec' },
+};
+
+const C_KMS = 299792.458;
+const H0 = 70.0;
+
+function esc(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function fmt(v, digits = 2, fallback = '—') {
+  if (v === null || v === undefined || Number.isNaN(v)) return fallback;
+  return Number(v).toFixed(digits);
+}
+
+function fmtPct(v, digits = 1) {
+  if (v === null || v === undefined || Number.isNaN(v)) return '—';
+  return (Number(v) * 100).toFixed(digits) + '%';
+}
+
+function fmtKpc(kpc) {
+  if (kpc === null || kpc === undefined || Number.isNaN(kpc)) return '—';
+  return kpc >= 1000 ? (kpc / 1000).toFixed(2) + ' Mpc' : kpc.toFixed(0) + ' kpc';
+}
+
+function raDecToSexagesimal(raDeg, decDeg) {
+  const raH = ((raDeg % 360) + 360) % 360 / 15.0;
+  const h = Math.floor(raH);
+  const m = Math.floor((raH - h) * 60);
+  const s = ((raH - h) * 60 - m) * 60;
+  const sign = decDeg < 0 ? '−' : '+';
+  const ad = Math.abs(decDeg);
+  const d = Math.floor(ad);
+  const dm = Math.floor((ad - d) * 60);
+  const ds = ((ad - d) * 60 - dm) * 60;
+  const pad2 = n => String(n).padStart(2, '0');
+  return `${pad2(h)}h ${pad2(m)}m ${s.toFixed(2).padStart(5, '0')}s  ${sign}${pad2(d)}° ${pad2(dm)}′ ${ds.toFixed(1).padStart(4, '0')}″`;
+}
+
+function kpcPerArcsec(z) {
+  if (!z || z <= 0) return null;
+  const dAngMpc = (C_KMS * z / H0) / (1 + z);
+  return dAngMpc * 1000.0 / 206264.806;
+}
+
+function getFilteredCandidates() {
+  const q = STATE.query.trim().toLowerCase();
+  let list = ATLAS_DATA.candidates.filter(c => {
+    if (STATE.filter === 'UCD' && c.category !== 'UCD') return false;
+    if (STATE.filter === 'cE_Euclid' && c.category !== 'cE_Euclid') return false;
+    if (STATE.filter === 'cE_Spec' && c.category !== 'cE_Spec') return false;
+    if (STATE.filter === 'EUCLID' && !c.images.euclid_rgb) return false;
+    if (q) {
+      const hay = [
+        c.id, c.short_label, c.tier_label, c.stage, c.hemisphere,
+        c.pop_class, c.nearest_host_name || '', c.euclid_object_id || ''
+      ].join(' ').toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  if (STATE.sort === 'prob_desc') {
+    list = [...list].sort((a, b) => (b.p_primary ?? -1) - (a.p_primary ?? -1));
+  } else if (STATE.sort === 'mag_asc') {
+    list = [...list].sort((a, b) => (a.mag_primary ?? 99) - (b.mag_primary ?? 99));
+  } else if (STATE.sort === 'rhost_desc') {
+    list = [...list].sort((a, b) => (b.r_host_nearest_kpc ?? -1) - (a.r_host_nearest_kpc ?? -1));
+  } else if (STATE.sort === 'z_asc') {
+    list = [...list].sort((a, b) => (a.z_best ?? 99) - (b.z_best ?? 99));
+  }
+  return list;
+}
+
+function getSelectedCandidate(filtered) {
+  let found = filtered.find(c => c.id === STATE.selectedId);
+  if (!found && filtered.length > 0) {
+    found = filtered[0];
+    STATE.selectedId = found.id;
+  }
+  return found || null;
+}
+
+/* --- Tooltip Engine --- */
+const tooltipEl = document.getElementById('svg-tooltip');
+function showTooltip(evt, html) {
+  tooltipEl.innerHTML = html;
+  tooltipEl.classList.add('show');
+  moveTooltip(evt);
+}
+function moveTooltip(evt) {
+  const pad = 14;
+  let x = evt.clientX + pad;
+  let y = evt.clientY + pad;
+  const r = tooltipEl.getBoundingClientRect();
+  if (x + r.width > window.innerWidth - 10) x = evt.clientX - r.width - pad;
+  if (y + r.height > window.innerHeight - 10) y = evt.clientY - r.height - pad;
+  tooltipEl.style.left = Math.max(8, x) + 'px';
+  tooltipEl.style.top = Math.max(8, y) + 'px';
+}
+function hideTooltip() {
+  tooltipEl.classList.remove('show');
+}
+
+/* --- Render Filter Pills --- */
+function renderHeader() {
+  const ct = ATLAS_DATA.counts;
+  const nEuc = ATLAS_DATA.candidates.filter(c => Boolean(c.images.euclid_rgb)).length;
+  document.getElementById('masthead-sub').textContent =
+    `${ATLAS_DATA.n_candidates} Active Lonely Candidates · ${ct.UCD} UCDs · ${ct.cE_Euclid} Euclid+SPHEREx cEs · ${ct.cE_Spec} DESI Spec cEs`;
+
+  const defs = [
+    { key: 'ALL',       label: 'All',             count: ATLAS_DATA.n_candidates, dot: 'dot-all' },
+    { key: 'UCD',       label: 'Lonely UCDs',     count: ct.UCD,                  dot: 'dot-ucd' },
+    { key: 'cE_Euclid', label: 'Euclid+SPHEREx cEs', count: ct.cE_Euclid,         dot: 'dot-ce-euc' },
+    { key: 'cE_Spec',   label: 'DESI Spec cEs',   count: ct.cE_Spec,              dot: 'dot-ce-spec' },
+    { key: 'EUCLID',    label: 'Euclid-Covered',  count: nEuc,                    dot: 'dot-sky' },
+  ];
+  const wrap = document.getElementById('filter-pills');
+  wrap.innerHTML = defs.map(d => `
+    <button class="filter-pill ${STATE.filter === d.key ? 'active' : ''}" data-filter="${d.key}">
+      <span class="dot ${d.dot}"></span>
+      <span>${d.label}</span>
+      <span class="filter-count">${d.count}</span>
+    </button>
+  `).join('');
+  wrap.querySelectorAll('.filter-pill').forEach(btn => {
+    btn.addEventListener('click', () => {
+      STATE.filter = btn.dataset.filter;
+      renderAll();
+    });
+  });
+}
+
+/* --- Render Roster Rail --- */
+function renderRoster(filtered, current) {
+  document.getElementById('roster-count').textContent = `${filtered.length} shown`;
+  const idx = current ? filtered.findIndex(c => c.id === current.id) + 1 : 0;
+  document.getElementById('roster-pos').textContent = `${idx} / ${filtered.length}`;
+
+  const listEl = document.getElementById('roster-list');
+  if (!filtered.length) {
+    listEl.innerHTML = `<div class="empty-roster">No candidates match this filter or search query.</div>`;
+    return;
+  }
+  listEl.innerHTML = filtered.map(c => {
+    const thumb = c.images.euclid_rgb || c.images.opt_close || '';
+    const thumbTag = c.images.euclid_rgb ? 'EUC' : 'LS';
+    const probTxt = c.category === 'cE_Spec' ? 'SPEC' : fmtPct(c.p_primary, 0);
+    const active = current && c.id === current.id ? 'active' : '';
+    return `
+      <button class="roster-card cat-${c.category} ${active}" data-id="${esc(c.id)}">
+        <div class="thumb-wrap">
+          ${thumb ? `<img src="${thumb}" alt="${esc(c.short_label)}">` : ''}
+          <span class="thumb-tag">${thumbTag}</span>
+        </div>
+        <div class="rc-meta">
+          <div class="rc-top">
+            <span class="rc-id">${esc(c.short_label)}</span>
+            <span class="rc-prob prob-${c.category}">${probTxt}</span>
+          </div>
+          <div class="rc-sub">${esc(c.tier_label)}</div>
+          <div class="rc-stats">
+            <span>${esc(c.mag_band)}=${fmt(c.mag_primary, 2)}</span>
+            <span>z=${fmt(c.z_best, 3)}</span>
+            <span>${fmtKpc(c.r_host_nearest_kpc)}</span>
+          </div>
+        </div>
+      </button>
+    `;
+  }).join('');
+
+  listEl.querySelectorAll('.roster-card').forEach(card => {
+    card.addEventListener('click', () => {
+      STATE.selectedId = card.dataset.id;
+      STATE.hoverHostIdx = null;
+      renderAll();
+    });
+  });
+}
+
+/* --- Build Cutout Overlay SVG (Crosshair, N/E Compass, Scalebar) --- */
+function cutoutOverlaySvg(fovArcsec, barArcsec, zBest, showCrosshair) {
+  const barFrac = barArcsec / fovArcsec;
+  const barW = Math.round(barFrac * 300);
+  const kpa = kpcPerArcsec(zBest);
+  let physLbl = '';
+  if (kpa !== null) {
+    const kpc = barArcsec * kpa;
+    physLbl = kpc < 1.0 ? ` (${Math.round(kpc * 1000)} pc)` : ` (${kpc.toFixed(1)} kpc)`;
+  }
+  const cross = showCrosshair ? `
+    <g stroke="rgba(58, 209, 182, 0.78)" stroke-width="1.2">
+      <line x1="150" y1="112" x2="150" y2="137" />
+      <line x1="150" y1="163" x2="150" y2="188" />
+      <line x1="112" y1="150" x2="137" y2="150" />
+      <line x1="163" y1="150" x2="188" y2="150" />
+    </g>
+  ` : '';
+  return `
+    <svg class="cutout-overlay" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+      ${cross}
+      <!-- N/E Compass (top-left, clear spacing) -->
+      <g transform="translate(38, 40)" stroke="#ece8df" stroke-width="1.35" fill="none">
+        <line x1="0" y1="0" x2="0" y2="-20" />
+        <polyline points="-3.5,-15 0,-20 3.5,-15" />
+        <line x1="0" y1="0" x2="-20" y2="0" />
+        <polyline points="-15,-3.5 -20,0 -15,3.5" />
+      </g>
+      <text x="38" y="14" text-anchor="middle" fill="#ece8df" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" style="text-shadow:0 1px 3px #000">N</text>
+      <text x="12" y="44" text-anchor="end" fill="#ece8df" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" style="text-shadow:0 1px 3px #000">E</text>
+      <!-- Scalebar (bottom-left) -->
+      <g transform="translate(14, 282)">
+        <rect x="-4" y="-20" width="${Math.max(barW + 10, 96)}" height="24" rx="4" fill="rgba(8,11,16,0.72)" />
+        <line x1="2" y1="-4" x2="${2 + barW}" y2="-4" stroke="#ece8df" stroke-width="2.2" />
+        <line x1="2" y1="-8" x2="2" y2="-1" stroke="#ece8df" stroke-width="1.4" />
+        <line x1="${2 + barW}" y1="-8" x2="${2 + barW}" y2="-1" stroke="#ece8df" stroke-width="1.4" />
+        <text x="2" y="-11" fill="#ece8df" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600">${barArcsec}″${physLbl}</text>
+      </g>
+      <!-- FOV badge (bottom-right) -->
+      <g transform="translate(286, 282)">
+        <rect x="-66" y="-16" width="66" height="18" rx="4" fill="rgba(8,11,16,0.72)" />
+        <text x="-33" y="-4" text-anchor="middle" fill="#b9c6d8" font-family="JetBrains Mono, monospace" font-size="9.5">${fovArcsec >= 60 ? (fovArcsec/60) + '′ × ' + (fovArcsec/60) + '′' : fovArcsec + '″ × ' + fovArcsec + '″'}</text>
+      </g>
+    </svg>
+  `;
+}
+
+/* --- Render SED SVG --- */
+function buildSedSvg(c) {
+  const W = 860, H = 335;
+  const pad = { l: 64, r: 24, t: 22, b: 46 };
+  const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+
+  const bb = c.sed.broadband || [];
+  const spx = c.sed.spherex;
+  const rawSpx = (spx && STATE.showRawSpx) ? spx.raw.filter(p => p.flux_ujy > 0) : [];
+  const binSpx = (spx && STATE.showBinnedSpx) ? spx.binned.filter(p => p.flux_ujy > 0) : [];
+
+  const yVal = (flux) => STATE.sedYMode === 'mag' ? (23.9 - 2.5 * Math.log10(flux)) : Math.log10(flux);
+
+  const allY = [];
+  bb.forEach(p => { if (p.flux_ujy > 0) allY.push(yVal(p.flux_ujy)); });
+  binSpx.forEach(p => { if (p.flux_ujy > 0) allY.push(yVal(p.flux_ujy)); });
+  if (!allY.length) return `<div style="padding:36px;text-align:center;color:var(--ink-muted)">No broadband or SPHEREx photometry available.</div>`;
+
+  const xMin = Math.log10(0.36), xMax = Math.log10(5.25);
+  let yLo = Math.min(...allY), yHi = Math.max(...allY);
+  const ySpan = Math.max(yHi - yLo, STATE.sedYMode === 'mag' ? 1.8 : 0.65);
+  yLo -= 0.25 * ySpan;
+  yHi += 0.25 * ySpan;
+
+  const xMap = (wl) => pad.l + ((Math.log10(wl) - xMin) / (xMax - xMin)) * pw;
+  // In mag mode, brighter (smaller mag) is UP!
+  const yMap = (yv) => STATE.sedYMode === 'mag'
+    ? pad.t + ((yv - yLo) / (yHi - yLo)) * ph
+    : pad.t + ((yHi - yv) / (yHi - yLo)) * ph;
+
+  // Grid lines
+  const xTicks = [0.4, 0.5, 0.7, 1.0, 1.5, 2.0, 3.0, 4.5];
+  const gridX = xTicks.map(w => {
+    const x = xMap(w);
+    return `<line x1="${x.toFixed(1)}" y1="${pad.t}" x2="${x.toFixed(1)}" y2="${H - pad.b}" stroke="rgba(210,224,245,0.08)" />
+            <text x="${x.toFixed(1)}" y="${H - pad.b + 17}" text-anchor="middle" fill="#8896aa" font-family="JetBrains Mono, monospace" font-size="11">${w}</text>`;
+  }).join('');
+
+  const nYTicks = 5;
+  const gridY = Array.from({ length: nYTicks }, (_, i) => {
+    const v = yLo + (i / (nYTicks - 1)) * (yHi - yLo);
+    const y = yMap(v);
+    const lbl = STATE.sedYMode === 'mag' ? v.toFixed(1) : (10 ** v >= 10 ? (10 ** v).toFixed(0) : (10 ** v).toFixed(1));
+    return `<line x1="${pad.l}" y1="${y.toFixed(1)}" x2="${W - pad.r}" y2="${y.toFixed(1)}" stroke="rgba(210,224,245,0.08)" />
+            <text x="${pad.l - 9}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="#8896aa" font-family="JetBrains Mono, monospace" font-size="11">${lbl}</text>`;
+  }).join('');
+
+  // Rest-frame feature markers (4000A break & 1.6um H- bump)
+  const z = c.z_best || 0;
+  const wl4000 = 0.40 * (1 + z);
+  const wl16 = 1.60 * (1 + z);
+  const featLines = [
+    { wl: wl4000, lbl: `4000 Å (z=${z.toFixed(3)})`, col: 'rgba(108,180,238,0.45)' },
+    { wl: wl16,   lbl: `1.6 µm H⁻ bump`, col: 'rgba(229,169,60,0.52)' },
+  ].filter(f => f.wl >= 0.37 && f.wl <= 5.1).map(f => {
+    const x = xMap(f.wl);
+    return `<line x1="${x.toFixed(1)}" y1="${pad.t}" x2="${x.toFixed(1)}" y2="${H - pad.b}" stroke="${f.col}" stroke-dasharray="4 4" stroke-width="1.2" />
+            <text x="${(x + 5).toFixed(1)}" y="${pad.t + 13}" fill="${f.col}" font-family="JetBrains Mono, monospace" font-size="10">${f.lbl}</text>`;
+  }).join('');
+
+  // Raw 102-ch SPHEREx points
+  const rawEls = rawSpx.map((p, idx) => {
+    const x = xMap(p.wl_um);
+    const y = yMap(yVal(p.flux_ujy));
+    if (y < pad.t - 6 || y > H - pad.b + 6) return '';
+    return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.3" fill="rgba(58,209,182,0.42)" data-tt="raw" data-idx="${idx}" style="cursor:pointer" />`;
+  }).join('');
+
+  // 15-bin weighted SPHEREx curve + errorbars
+  let binPath = '';
+  let binEls = '';
+  if (binSpx.length >= 2) {
+    const pts = binSpx.map(p => `${xMap(p.wl_um).toFixed(1)},${yMap(yVal(p.flux_ujy)).toFixed(1)}`).join(' ');
+    binPath = `<polyline points="${pts}" fill="none" stroke="#3ad1b6" stroke-width="2.2" stroke-linejoin="round" opacity="0.92" />`;
+  }
+  binEls = binSpx.map((p, idx) => {
+    const x = xMap(p.wl_um);
+    const y = yMap(yVal(p.flux_ujy));
+    const fLo = Math.max(p.flux_ujy - p.err_ujy, p.flux_ujy * 0.25);
+    const fHi = p.flux_ujy + p.err_ujy;
+    const y1 = Math.max(pad.t, Math.min(H - pad.b, yMap(yVal(fLo))));
+    const y2 = Math.max(pad.t, Math.min(H - pad.b, yMap(yVal(fHi))));
+    return `<line x1="${x.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#3ad1b6" stroke-width="1.3" opacity="0.7" />
+            <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.2" fill="#0a0f18" stroke="#3ad1b6" stroke-width="2" data-tt="bin" data-idx="${idx}" style="cursor:pointer" />`;
+  }).join('');
+
+  // Broadband points (colored by survey)
+  const surveyColor = (s) => s.includes('Euclid') ? '#e5a93c' : (s.includes('unWISE') ? '#d97aa6' : '#6cb4ee');
+  const bbEls = bb.map((p, idx) => {
+    const x = xMap(p.wl_um);
+    const y = yMap(yVal(p.flux_ujy));
+    const col = surveyColor(p.survey);
+    const fLo = Math.max(p.flux_ujy - p.err_ujy, p.flux_ujy * 0.35);
+    const fHi = p.flux_ujy + p.err_ujy;
+    const y1 = Math.max(pad.t, Math.min(H - pad.b, yMap(yVal(fLo))));
+    const y2 = Math.max(pad.t, Math.min(H - pad.b, yMap(yVal(fHi))));
+    const marker = p.survey.includes('Euclid')
+      ? `<polygon points="${x},${y-6.2} ${x+6.2},${y} ${x},${y+6.2} ${x-6.2},${y}" fill="${col}" stroke="#080b10" stroke-width="1.3" data-tt="bb" data-idx="${idx}" style="cursor:pointer" />`
+      : p.survey.includes('unWISE')
+      ? `<polygon points="${x},${y-6.2} ${x+6.2},${y+5} ${x-6.2},${y+5}" fill="${col}" stroke="#080b10" stroke-width="1.3" data-tt="bb" data-idx="${idx}" style="cursor:pointer" />`
+      : `<rect x="${(x-5).toFixed(1)}" y="${(y-5).toFixed(1)}" width="10" height="10" rx="1.5" fill="${col}" stroke="#080b10" stroke-width="1.3" data-tt="bb" data-idx="${idx}" style="cursor:pointer" />`;
+    return `<line x1="${x.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${col}" stroke-width="1.5" opacity="0.85" />${marker}`;
+  }).join('');
+
+  const yTitle = STATE.sedYMode === 'mag' ? 'AB Magnitude (MW-dereddened)' : 'Flux Density F_ν (µJy, MW-dereddened)';
+  return `
+    <svg id="sed-svg" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
+      ${gridX}
+      ${gridY}
+      <rect x="${pad.l}" y="${pad.t}" width="${pw}" height="${ph}" fill="none" stroke="rgba(210,224,245,0.18)" />
+      ${featLines}
+      ${rawEls}
+      ${binPath}
+      ${binEls}
+      ${bbEls}
+      <text x="${pad.l + pw / 2}" y="${H - 8}" text-anchor="middle" fill="#9aa7ba" font-family="IBM Plex Sans, sans-serif" font-size="12">Observed Wavelength λ (µm, log scale)</text>
+      <text x="18" y="${pad.t + ph / 2}" text-anchor="middle" fill="#9aa7ba" font-family="IBM Plex Sans, sans-serif" font-size="12" transform="rotate(-90 18 ${pad.t + ph / 2})">${yTitle}</text>
+    </svg>
+  `;
+}
+
+/* --- Render P(z) Posterior SVG --- */
+function buildPzSvg(c) {
+  const pz = c.pz;
+  if (!pz || !pz.z.length) return `<div style="padding:36px;text-align:center;color:var(--ink-muted)">No photo-z posterior available.</div>`;
+  const W = 860, H = 310;
+  const pad = { l: 60, r: 24, t: 24, b: 44 };
+  const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+
+  const zMax = Math.max(...pz.z, 0.25);
+  const pMax = Math.max(...pz.p, 1e-4) * 1.12;
+  const xMap = z => pad.l + (z / zMax) * pw;
+  const yMap = p => pad.t + ((pMax - p) / pMax) * ph;
+  const col = CAT_META[c.category].color;
+
+  const linePts = pz.z.map((z, i) => `${xMap(z).toFixed(1)},${yMap(pz.p[i]).toFixed(1)}`).join(' ');
+  const areaPts = `${xMap(pz.z[0]).toFixed(1)},${(H - pad.b).toFixed(1)} ${linePts} ${xMap(pz.z[pz.z.length - 1]).toFixed(1)},${(H - pad.b).toFixed(1)}`;
+
+  const zLim = c.category === 'UCD' ? 0.020 : 0.035;
+  const xZLim = xMap(zLim);
+  const x16 = c.z_16 != null ? xMap(Math.min(c.z_16, zMax)) : null;
+  const x84 = c.z_84 != null ? xMap(Math.min(c.z_84, zMax)) : null;
+  const xMed = c.z_best != null ? xMap(Math.min(c.z_best, zMax)) : null;
+
+  const xTicks = [0, 0.02, 0.05, 0.10, 0.15, 0.20, 0.25];
+  const gridX = xTicks.map(zv => {
+    const x = xMap(zv);
+    return `<line x1="${x.toFixed(1)}" y1="${pad.t}" x2="${x.toFixed(1)}" y2="${H - pad.b}" stroke="rgba(210,224,245,0.08)" />
+            <text x="${x.toFixed(1)}" y="${H - pad.b + 17}" text-anchor="middle" fill="#8896aa" font-family="JetBrains Mono, monospace" font-size="11">${zv.toFixed(2)}</text>`;
+  }).join('');
+
+  return `
+    <svg id="pz-svg" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="pzGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="${col}" stop-opacity="0.45" />
+          <stop offset="100%" stop-color="${col}" stop-opacity="0.02" />
+        </linearGradient>
+      </defs>
+      ${gridX}
+      ${x16 != null && x84 != null ? `<rect x="${x16.toFixed(1)}" y="${pad.t}" width="${Math.max(2, x84 - x16).toFixed(1)}" height="${ph}" fill="${col}" opacity="0.11" />` : ''}
+      <polygon points="${areaPts}" fill="url(#pzGrad)" />
+      <polyline points="${linePts}" fill="none" stroke="${col}" stroke-width="2.4" />
+      <line x1="${xZLim.toFixed(1)}" y1="${pad.t}" x2="${xZLim.toFixed(1)}" y2="${H - pad.b}" stroke="#e06d53" stroke-dasharray="5 4" stroke-width="1.5" />
+      <text x="${(xZLim + 5).toFixed(1)}" y="${pad.t + 14}" fill="#e06d53" font-family="JetBrains Mono, monospace" font-size="10.5">Horizon z = ${zLim.toFixed(3)}</text>
+      ${xMed != null ? `<line x1="${xMed.toFixed(1)}" y1="${pad.t}" x2="${xMed.toFixed(1)}" y2="${H - pad.b}" stroke="#ece8df" stroke-width="1.6" />
+        <text x="${(xMed + 5).toFixed(1)}" y="${pad.t + 29}" fill="#ece8df" font-family="JetBrains Mono, monospace" font-size="10.5">z_med = ${c.z_best.toFixed(4)} (${fmt(c.z_16,3)}–${fmt(c.z_84,3)})</text>` : ''}
+      <rect x="${pad.l}" y="${pad.t}" width="${pw}" height="${ph}" fill="none" stroke="rgba(210,224,245,0.18)" />
+      <text x="${W - pad.r - 8}" y="${pad.t + 16}" text-anchor="end" fill="#9aa7ba" font-family="JetBrains Mono, monospace" font-size="10.5">Tail P(z &gt; 0.25) = ${fmtPct(pz.p_gt_0p25, 1)}</text>
+      <text x="${pad.l + pw / 2}" y="${H - 8}" text-anchor="middle" fill="#9aa7ba" font-family="IBM Plex Sans, sans-serif" font-size="12">Photometric Redshift z (102-Ch SPHEREx + Optical + Euclid EAZY)</text>
+      <text x="18" y="${pad.t + ph / 2}" text-anchor="middle" fill="#9aa7ba" font-family="IBM Plex Sans, sans-serif" font-size="12" transform="rotate(-90 18 ${pad.t + ph / 2})">Calibrated Density P(z)</text>
+      <rect id="pz-hover-band" x="${pad.l}" y="${pad.t}" width="${pw}" height="${ph}" fill="transparent" style="cursor:crosshair" />
+      <line id="pz-cursor" x1="0" y1="${pad.t}" x2="0" y2="${H - pad.b}" stroke="rgba(236,232,223,0.45)" stroke-dasharray="3 3" visibility="hidden" />
+      <circle id="pz-dot" cx="0" cy="0" r="4.5" fill="${col}" stroke="#080b10" stroke-width="1.5" visibility="hidden" />
+    </svg>
+  `;
+}
+
+/* --- Render 1-D DESI Rest-Frame Optical Spectrum SVG --- */
+function buildDesiSpecSvg(c) {
+  const sp = c.desi_spec;
+  if (!sp || !sp.wl_rest_a.length) return `<div style="padding:36px;text-align:center;color:var(--ink-muted)">No DESI 1-D spectrum embedded.</div>`;
+  const W = 860, H = 310;
+  const pad = { l: 60, r: 24, t: 28, b: 44 };
+  const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+
+  const wMin = 3700, wMax = 6850;
+  const sortedF = [...sp.flux_flam].sort((a, b) => a - b);
+  const fLo = Math.min(0, sortedF[Math.floor(sortedF.length * 0.02)] * 1.15);
+  const fHi = sortedF[Math.floor(sortedF.length * 0.99)] * 1.18;
+  const xMap = w => pad.l + ((w - wMin) / (wMax - wMin)) * pw;
+  const yMap = f => pad.t + ((fHi - Math.max(fLo, Math.min(fHi, f))) / (fHi - fLo)) * ph;
+
+  const linePts = sp.wl_rest_a.map((w, i) => `${xMap(w).toFixed(1)},${yMap(sp.flux_flam[i]).toFixed(1)}`).join(' ');
+  const lines = [
+    { wl: 3934, lbl: 'Ca K' }, { wl: 3969, lbl: 'H' }, { wl: 4102, lbl: 'Hδ' },
+    { wl: 4304, lbl: 'G' }, { wl: 4861, lbl: 'Hβ' }, { wl: 5007, lbl: '[OIII]' },
+    { wl: 5175, lbl: 'Mg b' }, { wl: 6563, lbl: 'Hα' },
+  ];
+  const featEls = lines.map((l, idx) => {
+    const x = xMap(l.wl);
+    const yTxt = idx % 2 === 0 ? pad.t - 8 : pad.t + 12;
+    return `<line x1="${x.toFixed(1)}" y1="${pad.t}" x2="${x.toFixed(1)}" y2="${H - pad.b}" stroke="rgba(229,169,60,0.28)" stroke-dasharray="3 3" />
+            <text x="${x.toFixed(1)}" y="${yTxt}" text-anchor="middle" fill="#e5a93c" font-family="JetBrains Mono, monospace" font-size="9.5">${l.lbl}</text>`;
+  }).join('');
+
+  const xTicks = [4000, 4500, 5000, 5500, 6000, 6500];
+  const gridX = xTicks.map(wv => {
+    const x = xMap(wv);
+    return `<line x1="${x.toFixed(1)}" y1="${pad.t}" x2="${x.toFixed(1)}" y2="${H - pad.b}" stroke="rgba(210,224,245,0.08)" />
+            <text x="${x.toFixed(1)}" y="${H - pad.b + 17}" text-anchor="middle" fill="#8896aa" font-family="JetBrains Mono, monospace" font-size="11">${wv}</text>`;
+  }).join('');
+
+  const si = c.spec_indices || {};
+  return `
+    <div class="spec-badge-bar" style="padding:10px 12px 0">
+      <span class="badge badge-cE_Spec">z_spec = ${fmt(c.z_best, 5)}</span>
+      <span class="badge">D_n4000 = ${fmt(si.dn4000, 2)}</span>
+      <span class="badge">EW(Hδ abs) = ${fmt(si.ew_hdelta_abs_a, 2)} Å</span>
+      <span class="badge">EW(Hα em) = ${fmt(si.ew_halpha_em_a, 2)} Å</span>
+      <span class="badge">EW([O III]) = ${fmt(si.ew_oiii_em_a, 2)} Å</span>
+    </div>
+    <svg id="desi-svg" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
+      ${gridX}
+      ${featEls}
+      <polyline points="${linePts}" fill="none" stroke="#e06d53" stroke-width="1.65" />
+      <rect x="${pad.l}" y="${pad.t}" width="${pw}" height="${ph}" fill="none" stroke="rgba(210,224,245,0.18)" />
+      <text x="${pad.l + pw / 2}" y="${H - 8}" text-anchor="middle" fill="#9aa7ba" font-family="IBM Plex Sans, sans-serif" font-size="12">Rest-Frame Wavelength λ_rest (Å) · DESI DR1 Coadd</text>
+      <text x="18" y="${pad.t + ph / 2}" text-anchor="middle" fill="#9aa7ba" font-family="IBM Plex Sans, sans-serif" font-size="12" transform="rotate(-90 18 ${pad.t + ph / 2})">Flux (10⁻¹⁷ erg s⁻¹ cm⁻² Å⁻¹)</text>
+      <rect id="desi-hover-band" x="${pad.l}" y="${pad.t}" width="${pw}" height="${ph}" fill="transparent" style="cursor:crosshair" />
+      <line id="desi-cursor" x1="0" y1="${pad.t}" x2="0" y2="${H - pad.b}" stroke="rgba(236,232,223,0.45)" stroke-dasharray="3 3" visibility="hidden" />
+    </svg>
+  `;
+}
+
+/* --- Render Clickable (M_V, R_e) Population Context Plane --- */
+function buildContextSvg(activeCand) {
+  const W = 860, H = 335;
+  const pad = { l: 64, r: 28, t: 22, b: 46 };
+  const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+
+  // M_V from -9.5 (right) to -19.2 (left, brighter left!)
+  const mvMin = -19.2, mvMax = -9.5;
+  const reMin = Math.log10(6), reMax = Math.log10(1300);
+  const xMap = mv => pad.l + ((mv - mvMin) / (mvMax - mvMin)) * pw;
+  const yMap = re => pad.t + ((reMax - Math.log10(Math.max(re, 6.5))) / (reMax - reMin)) * ph;
+
+  const xTicks = [-19, -18, -17, -16, -15, -14, -13, -12, -11, -10];
+  const yTicks = [10, 30, 100, 300, 1000];
+
+  const gridX = xTicks.map(v => {
+    const x = xMap(v);
+    return `<line x1="${x.toFixed(1)}" y1="${pad.t}" x2="${x.toFixed(1)}" y2="${H - pad.b}" stroke="rgba(210,224,245,0.08)" />
+            <text x="${x.toFixed(1)}" y="${H - pad.b + 17}" text-anchor="middle" fill="#8896aa" font-family="JetBrains Mono, monospace" font-size="11">${v}</text>`;
+  }).join('');
+  const gridY = yTicks.map(v => {
+    const y = yMap(v);
+    return `<line x1="${pad.l}" y1="${y.toFixed(1)}" x2="${W - pad.r}" y2="${y.toFixed(1)}" stroke="rgba(210,224,245,0.08)" />
+            <text x="${pad.l - 9}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="#8896aa" font-family="JetBrains Mono, monospace" font-size="11">${v}</text>`;
+  }).join('');
+
+  // Regime boxes: UCD [-14, -10] x [10, 100] pc; cE [-18.5, -14.0] x [80, 600] pc
+  const ucdBox = `<rect x="${xMap(-14).toFixed(1)}" y="${yMap(100).toFixed(1)}" width="${(xMap(-10) - xMap(-14)).toFixed(1)}" height="${(yMap(10) - yMap(100)).toFixed(1)}" fill="rgba(58,209,182,0.08)" stroke="rgba(58,209,182,0.45)" stroke-dasharray="5 4" rx="4" />
+    <text x="${(xMap(-10) - 8).toFixed(1)}" y="${(yMap(100) + 15).toFixed(1)}" text-anchor="end" fill="#3ad1b6" font-family="JetBrains Mono, monospace" font-size="10.5">UCD Regime</text>`;
+  const ceBox = `<rect x="${xMap(-18.5).toFixed(1)}" y="${yMap(600).toFixed(1)}" width="${(xMap(-14.0) - xMap(-18.5)).toFixed(1)}" height="${(yMap(80) - yMap(600)).toFixed(1)}" fill="rgba(229,169,60,0.08)" stroke="rgba(229,169,60,0.48)" stroke-dasharray="5 4" rx="4" />
+    <text x="${(xMap(-18.5) + 8).toFixed(1)}" y="${(yMap(80) - 7).toFixed(1)}" text-anchor="start" fill="#e5a93c" font-family="JetBrains Mono, monospace" font-size="10.5">M32-like cE Regime</text>`;
+
+  // Reference literature anchors
+  const refs = [
+    { name: 'M32', mv: -16.4, re: 110 },
+    { name: 'M60-UCD1', mv: -14.2, re: 24 },
+    { name: 'ω Cen', mv: -10.3, re: 8 },
+  ];
+  const refEls = refs.map(r => {
+    const x = xMap(r.mv), y = yMap(r.re);
+    return `<g opacity="0.72">
+      <path d="M${x} ${y-5} L${x+5} ${y} L${x} ${y+5} L${x-5} ${y} Z" fill="none" stroke="#ece8df" stroke-width="1.3" />
+      <text x="${(x + 8).toFixed(1)}" y="${(y + 3.5).toFixed(1)}" fill="#b6c2d2" font-family="JetBrains Mono, monospace" font-size="10">${r.name}</text>
+    </g>`;
+  }).join('');
+
+  // All 17 candidates
+  const dotEls = ATLAS_DATA.candidates.map(c => {
+    if (c.mv_abs == null || c.re_pc == null) return '';
+    const x = Math.max(pad.l + 4, Math.min(W - pad.r - 4, xMap(c.mv_abs)));
+    const y = Math.max(pad.t + 4, Math.min(H - pad.b - 4, yMap(c.re_pc)));
+    const isAct = c.id === activeCand.id;
+    const col = CAT_META[c.category].color;
+    return `
+      ${isAct ? `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="12" fill="none" stroke="#ece8df" stroke-width="1.6" stroke-dasharray="3 2" />` : ''}
+      <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${isAct ? 7 : 5.2}" fill="${col}" stroke="${isAct ? '#ffffff' : '#080b10'}" stroke-width="${isAct ? 2 : 1.3}" data-ctx-id="${esc(c.id)}" style="cursor:pointer" />
+    `;
+  }).join('');
+
+  return `
+    <svg id="context-svg" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
+      ${gridX}${gridY}
+      ${ucdBox}${ceBox}
+      ${refEls}
+      ${dotEls}
+      <rect x="${pad.l}" y="${pad.t}" width="${pw}" height="${ph}" fill="none" stroke="rgba(210,224,245,0.18)" />
+      <text x="${pad.l + pw / 2}" y="${H - 8}" text-anchor="middle" fill="#9aa7ba" font-family="IBM Plex Sans, sans-serif" font-size="12">Absolute V-Band Magnitude M_V (mag · brighter to left) — Click any dot to inspect</text>
+      <text x="18" y="${pad.t + ph / 2}" text-anchor="middle" fill="#9aa7ba" font-family="IBM Plex Sans, sans-serif" font-size="12" transform="rotate(-90 18 ${pad.t + ph / 2})">Effective Radius R_e (pc)</text>
+    </svg>
+  `;
+}
+
+/* --- Render Host-Proximity Tangent-Plane Radar SVG --- */
+function buildHostRadarSvg(c) {
+  const hosts = c.nearby_hosts ? c.nearby_hosts.hosts : [];
+  const S = 324, cx = 162, cy = 162, R = 132;
+  const maxD = Math.max(
+    600,
+    ...hosts.map(h => Math.hypot(h.dx_kpc, h.dy_kpc) + h.r_vir_kpc * 0.45)
+  ) * 1.14;
+  const scale = R / maxD;
+
+  // Concentric distance rings with labels neatly along bottom-right 45-deg axis
+  const ringStep = maxD <= 1200 ? 300 : (maxD <= 2600 ? 500 : (maxD <= 5000 ? 1000 : 2000));
+  const rings = [];
+  for (let rk = ringStep; rk < maxD * 0.96; rk += ringStep) {
+    const rpx = rk * scale;
+    const lx = cx + rpx * 0.707;
+    const ly = cy + rpx * 0.707;
+    rings.push(`
+      <circle cx="${cx}" cy="${cy}" r="${rpx.toFixed(1)}" fill="none" stroke="rgba(210,224,245,0.10)" stroke-dasharray="3 4" />
+      <rect x="${(lx - 22).toFixed(1)}" y="${(ly - 7).toFixed(1)}" width="44" height="13" rx="3" fill="rgba(10,15,24,0.82)" />
+      <text x="${lx.toFixed(1)}" y="${(ly + 3).toFixed(1)}" text-anchor="middle" fill="#77869e" font-family="JetBrains Mono, monospace" font-size="9">${fmtKpc(rk)}</text>
+    `);
+  }
+
+  // Compute host coordinates + compact #1..#6 badge positions with symmetric AABB repulsion
+  const hostNodes = hosts.map((h, i) => {
+    const hx = cx - h.dx_kpc * scale;
+    const hy = cy - h.dy_kpc * scale;
+    const rVirPx = Math.max(4, h.r_vir_kpc * scale);
+    const dotR = Math.max(4, Math.min(8, (h.log_mstar - 9.0) * 2.3));
+    const ang = Math.atan2(hy - cy, hx - cx) + (i % 2 === 0 ? 0.12 : -0.12);
+    return {
+      h, i, hx, hy, rVirPx, dotR,
+      lx: Math.max(24, Math.min(S - 24, hx + Math.cos(ang) * (dotR + 15))),
+      ly: Math.max(24, Math.min(S - 24, hy + Math.sin(ang) * (dotR + 15))),
+    };
+  });
+  for (let iter = 0; iter < 24; iter++) {
+    for (let a = 0; a < hostNodes.length; a++) {
+      for (let b = a + 1; b < hostNodes.length; b++) {
+        const na = hostNodes[a], nb = hostNodes[b];
+        const dx = nb.lx - na.lx, dy = nb.ly - na.ly;
+        const ox = 28 - Math.abs(dx), oy = 19 - Math.abs(dy);
+        if (ox > 0 && oy > 0) {
+          if (ox < oy) {
+            const s = (dx >= 0 ? 1 : -1) * (ox * 0.55 + 0.5);
+            na.lx -= s; nb.lx += s;
+          } else {
+            const s = (dy >= 0 ? 1 : -1) * (oy * 0.55 + 0.5);
+            na.ly -= s; nb.ly += s;
+          }
+          na.lx = Math.max(24, Math.min(S - 24, na.lx));
+          na.ly = Math.max(24, Math.min(S - 24, na.ly));
+          nb.lx = Math.max(24, Math.min(S - 24, nb.lx));
+          nb.ly = Math.max(24, Math.min(S - 24, nb.ly));
+        }
+      }
+    }
+  }
+
+  const hostEls = hostNodes.map(({ h, i, hx, hy, rVirPx, dotR, lx, ly }) => {
+    const isHl = STATE.hoverHostIdx === i;
+    const strokeCol = isHl ? '#ffffff' : (i === 0 ? '#e5a93c' : '#6cb4ee');
+    const pillBg = isHl ? '#1f2d46' : 'rgba(10,15,24,0.90)';
+    return `
+      <g class="radar-host" data-hidx="${i}" style="cursor:pointer">
+        <line x1="${cx}" y1="${cy}" x2="${hx.toFixed(1)}" y2="${hy.toFixed(1)}" stroke="${isHl ? 'rgba(236,232,223,0.52)' : 'rgba(210,224,245,0.12)'}" stroke-width="${isHl ? 1.5 : 0.9}" />
+        <circle cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="${rVirPx.toFixed(1)}" fill="${i === 0 ? 'rgba(229,169,60,0.11)' : 'rgba(108,180,238,0.08)'}" stroke="${strokeCol}" stroke-dasharray="2 2" stroke-width="${isHl ? 1.6 : 1}" opacity="${isHl ? 0.98 : 0.68}" />
+        <circle cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="${dotR.toFixed(1)}" fill="${strokeCol}" stroke="#080b10" stroke-width="1.2" />
+        <line x1="${hx.toFixed(1)}" y1="${hy.toFixed(1)}" x2="${lx.toFixed(1)}" y2="${ly.toFixed(1)}" stroke="${strokeCol}" stroke-width="0.7" opacity="0.45" />
+        <rect x="${(lx - 12).toFixed(1)}" y="${(ly - 8).toFixed(1)}" width="24" height="15" rx="4" fill="${pillBg}" stroke="${strokeCol}" stroke-width="${isHl ? 1.2 : 0.8}" />
+        <text x="${lx.toFixed(1)}" y="${(ly + 3).toFixed(1)}" text-anchor="middle" fill="${isHl ? '#ffffff' : strokeCol}" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600">#${i + 1}</text>
+      </g>
+    `;
+  }).join('');
+
+  const cCol = CAT_META[c.category].color;
+  return `
+    <svg id="host-radar-svg" viewBox="0 0 ${S} ${S}" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="${cx}" cy="${cy}" r="${R}" fill="rgba(16,24,38,0.65)" stroke="rgba(210,224,245,0.16)" />
+      <line x1="${cx - R}" y1="${cy}" x2="${cx + R}" y2="${cy}" stroke="rgba(210,224,245,0.07)" />
+      <line x1="${cx}" y1="${cy - R}" x2="${cx}" y2="${cy + R}" stroke="rgba(210,224,245,0.07)" />
+      ${rings.join('')}
+      ${hostEls}
+      <!-- Candidate at center -->
+      <circle cx="${cx}" cy="${cy}" r="9.5" fill="none" stroke="${cCol}" stroke-width="1.2" opacity="0.58" />
+      <circle cx="${cx}" cy="${cy}" r="4.2" fill="${cCol}" stroke="#080b10" stroke-width="1.4" />
+      <text x="${cx}" y="18" text-anchor="middle" fill="#9aa7ba" font-family="JetBrains Mono, monospace" font-size="10">N</text>
+      <text x="${cx}" y="${S - 9}" text-anchor="middle" fill="#68758a" font-family="JetBrains Mono, monospace" font-size="10">S</text>
+      <text x="15" y="${cy + 3.5}" text-anchor="middle" fill="#9aa7ba" font-family="JetBrains Mono, monospace" font-size="10">E</text>
+      <text x="${S - 15}" y="${cy + 3.5}" text-anchor="middle" fill="#68758a" font-family="JetBrains Mono, monospace" font-size="10">W</text>
+    </svg>
+    <div class="radar-caption">Dashed halos = host R_vir to scale · Hover #1–#6 for full telemetry</div>
+  `;
+}
+
+/* --- Render Main Stage --- */
+function renderStage(c, filtered) {
+  const stage = document.getElementById('main-stage');
+  if (!c) {
+    stage.innerHTML = `<div class="panel" style="text-align:center;padding:48px;color:var(--ink-muted)">Select a candidate from the roster to inspect its multi-wavelength cutouts, SED, and host environment.</div>`;
+    return;
+  }
+
+  const idx = filtered.findIndex(x => x.id === c.id);
+  const cat = CAT_META[c.category];
+  const hasEuc = Boolean(c.images.euclid_rgb);
+  const eucSrc = STATE.euclidMode === 'vis' ? c.images.euclid_vis : c.images.euclid_rgb;
+  const optSrc = STATE.legacyMode === 'wide' ? c.images.opt_wide : c.images.opt_close;
+  const optFov = STATE.legacyMode === 'wide' ? 120 : 15;
+  const optBar = STATE.legacyMode === 'wide' ? 20 : 2;
+  const optLayerLbl = (c.images.opt_layer || 'ls-dr10').toUpperCase().replace('-', ' ');
+  const probClass = c.category === 'UCD' ? 'highlight-ucd' : (c.category === 'cE_Euclid' ? 'highlight-ce' : 'highlight-spec');
+
+  const pzTabLabel = c.category === 'cE_Spec' ? '1-D DESI Spectrum' : 'Redshift P(z) Posterior';
+  const spxMeta = c.sed.spherex;
+  const spxMetaTxt = spxMeta
+    ? `SPHEREx NIR-deblended (${spxMeta.n_used} exp · ${spxMeta.n_neighbors} neighbors · S/N₁.₅=${fmt(spxMeta.snr_1p5um, 1)})`
+    : (c.category === 'cE_Spec' ? 'Broadband Legacy + unWISE SED · See 1-D DESI Spectrum tab' : 'No SPHEREx extraction');
+
+  const hosts = c.nearby_hosts ? c.nearby_hosts.hosts : [];
+  const hostRows = hosts.map((h, i) => {
+    const rCls = h.r_over_rvir >= 3.0 ? 'rvir-safe' : (h.r_over_rvir >= 1.5 ? 'rvir-mid' : 'rvir-near');
+    return `
+      <tr data-hidx="${i}" class="${STATE.hoverHostIdx === i ? 'hl' : ''}">
+        <td class="host-name-cell">#${i + 1} ${esc(h.host_name)}<span class="host-src-sub">${esc(h.host_source)}</span></td>
+        <td class="mono">${fmt(h.dist_mpc, 1)} Mpc<br><span style="color:var(--ink-muted);font-size:10px">z=${fmt(h.z_host, 4)}</span></td>
+        <td class="mono">${fmt(h.log_mstar, 2)}<br><span style="color:var(--ink-muted);font-size:10px">R_vir ${fmt(h.r_vir_kpc, 0)} kpc</span></td>
+        <td class="mono">${fmtKpc(h.r_proj_kpc)} <span style="color:var(--ink-muted);font-size:10px">(${fmt(h.sep_arcmin, 1)}′)</span><br><span class="rvir-pill ${rCls}" style="margin-top:3px;display:inline-block">${fmt(h.r_over_rvir, 2)} R_vir</span></td>
+        <td class="mono">${fmt(h.dv_kms, 0)}<br><span style="color:var(--ink-muted);font-size:10px">km/s</span></td>
+        <td><a class="mini-link" href="${esc(h.ls_url)}" target="_blank" rel="noopener noreferrer">LS ↗</a></td>
+      </tr>
+    `;
+  }).join('');
+
+  stage.innerHTML = `
+    <!-- Hero Header -->
+    <section class="hero-header">
+      <div>
+        <div class="hero-pills">
+          <span class="badge badge-${c.category}">${esc(c.tier_label)}</span>
+          <span class="badge">${esc(c.stage)}</span>
+          <span class="badge">${esc(c.pop_class)}</span>
+          <span class="badge">${esc(c.hemisphere)} Sky</span>
+        </div>
+        <div class="hero-title-row">
+          <h2 class="hero-id">${esc(c.id)}</h2>
+          <button class="copy-btn" id="copy-id-btn">Copy ID</button>
+          <button class="copy-btn" id="copy-coord-btn">Copy RA/Dec</button>
+        </div>
+        <div class="hero-coords">
+          <span>J2000: <strong>${fmt(c.ra, 6)}°, ${c.dec >= 0 ? '+' : ''}${fmt(c.dec, 6)}°</strong></span>
+          <span>(${raDecToSexagesimal(c.ra, c.dec)})</span>
+          ${c.euclid_object_id ? `<span>Euclid MER: <strong>${esc(c.euclid_object_id)}</strong></span>` : ''}
+        </div>
+      </div>
+      <div class="hero-links">
+        <div class="nav-step-group">
+          <button class="nav-step-btn" id="prev-btn" title="Previous candidate (←)">← Prev</button>
+          <button class="nav-step-btn" id="next-btn" title="Next candidate (→)">Next →</button>
+        </div>
+        <a class="ext-btn primary" href="${esc(c.links.legacy_closeup)}" target="_blank" rel="noopener noreferrer">LegacySurvey Viewer ↗</a>
+        <a class="ext-btn" href="${esc(c.links.legacy_wide)}" target="_blank" rel="noopener noreferrer">LS Wide (2′) ↗</a>
+        <a class="ext-btn" href="${esc(c.links.simbad)}" target="_blank" rel="noopener noreferrer">SIMBAD ↗</a>
+        <a class="ext-btn" href="${esc(c.links.esasky)}" target="_blank" rel="noopener noreferrer">ESA Sky ↗</a>
+      </div>
+    </section>
+
+    <!-- Dual 3-Color Imaging Workbench -->
+    <section class="panel">
+      <div class="panel-head">
+        <h3 class="panel-title">Three-Color Space &amp; Ground Cutouts <span class="panel-subtitle">North UP · East LEFT · Matched 15″ × 15″ scale</span></h3>
+        <div class="chart-controls">
+          <button class="toggle-chip ${STATE.showCrosshair ? 'active' : ''}" id="toggle-crosshair">Crosshair: ${STATE.showCrosshair ? 'ON' : 'OFF'}</button>
+        </div>
+      </div>
+      <div class="imaging-grid">
+        <!-- Euclid Panel -->
+        <div class="cutout-card">
+          <div class="cutout-head">
+            <div>
+              <span class="cutout-label">Euclid DR1 Space Imaging</span>
+              <span class="cutout-band-note">${hasEuc ? (STATE.euclidMode === 'rgb' ? 'R=H_E · G=(Y+J)/2 · B=VIS (0.10″/px)' : 'High-Res VIS Mono (0.10″/px, arcsinh)') : 'No Euclid DR1 Q1 footprint overlap'}</span>
+            </div>
+            ${hasEuc ? `
+              <div class="seg-group">
+                <button class="seg-btn ${STATE.euclidMode === 'rgb' ? 'active' : ''}" data-euc="rgb">3-Color RGB</button>
+                <button class="seg-btn ${STATE.euclidMode === 'vis' ? 'active' : ''}" data-euc="vis">0.1″ VIS</button>
+              </div>
+            ` : ''}
+          </div>
+          <div class="cutout-viewport">
+            ${hasEuc ? `
+              <img src="${eucSrc}" alt="Euclid DR1 cutout of ${esc(c.id)}">
+              ${cutoutOverlaySvg(15, 2, c.z_best, STATE.showCrosshair)}
+            ` : `
+              <div class="cutout-empty">
+                <div class="cutout-empty-title">Outside Euclid DR1 Q1 Coverage</div>
+                <div class="cutout-empty-desc">This all-sky DESI DR1 spectroscopically confirmed lonely cE lies outside the initial 63 deg² Euclid Q1 quick release.</div>
+                <a class="ext-btn" href="${esc(c.links.esasky)}" target="_blank" rel="noopener noreferrer">Inspect Field in ESA Sky ↗</a>
+              </div>
+            `}
+          </div>
+          <div class="cutout-foot">
+            <span>${hasEuc ? `R_e = ${fmt(c.re_arcsec, 3)}″ (${fmt(c.re_pc, 0)} pc)` : 'LS shape_r = ' + fmt(c.re_arcsec, 2) + '″ (' + fmt(c.re_pc, 0) + ' pc)'}</span>
+            <span>${c.n_sersic != null ? `Sersic n=${fmt(c.n_sersic, 2)} · q=${fmt(c.q_axis, 2)}` : 'Ground-based structural prior'}</span>
+          </div>
+        </div>
+
+        <!-- Legacy Survey Panel -->
+        <div class="cutout-card">
+          <div class="cutout-head">
+            <div>
+              <span class="cutout-label">Legacy Survey Three-Color Optical</span>
+              <span class="cutout-band-note">${optLayerLbl} · g/r/z RGB (${STATE.legacyMode === 'wide' ? '0.60″/px wide' : '0.10″/px close-up'})</span>
+            </div>
+            <div class="seg-group">
+              <button class="seg-btn ${STATE.legacyMode === 'close' ? 'active' : ''}" data-leg="close">15″ Close-Up</button>
+              <button class="seg-btn ${STATE.legacyMode === 'wide' ? 'active' : ''}" data-leg="wide">2′ Wide</button>
+            </div>
+          </div>
+          <div class="cutout-viewport">
+            ${optSrc ? `
+              <img src="${optSrc}" alt="Legacy Survey cutout of ${esc(c.id)}">
+              ${cutoutOverlaySvg(optFov, optBar, c.z_best, STATE.showCrosshair)}
+            ` : `<div class="cutout-empty"><div class="cutout-empty-title">Optical Cutout Unavailable</div></div>`}
+          </div>
+          <div class="cutout-foot">
+            <span>g − r = ${fmt(c.g_minus_r, 3)} mag${c.ye_minus_he != null ? ` · Y_E − H_E = ${fmt(c.ye_minus_he, 3)}` : ''}</span>
+            <a href="${esc(STATE.legacyMode === 'wide' ? c.links.legacy_wide : c.links.legacy_closeup)}" target="_blank" rel="noopener noreferrer">Open Interactive Viewer ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Structured Key Telemetry Cards -->
+    <section class="telemetry-grid">
+      <div class="tele-card">
+        <h4 class="tele-card-title">Photometry &amp; Colors</h4>
+        <div class="kv-list">
+          <div class="kv-row"><span class="kv-k">Primary (${esc(c.mag_band)})</span><span class="kv-v">${fmt(c.mag_primary, 2)} mag</span></div>
+          <div class="kv-row"><span class="kv-k">Euclid I_E</span><span class="kv-v">${c.ie_mag != null ? fmt(c.ie_mag, 2) + ' mag' : '—'}</span></div>
+          <div class="kv-row"><span class="kv-k">Optical (g − r)</span><span class="kv-v">${fmt(c.g_minus_r, 3)} mag</span></div>
+          <div class="kv-row"><span class="kv-k">NIR (Y_E − H_E)</span><span class="kv-v">${c.ye_minus_he != null ? fmt(c.ye_minus_he, 3) + ' mag' : '—'}</span></div>
+          <div class="kv-row"><span class="kv-k">SED Bands + SPX</span><span class="kv-v">${c.sed.broadband.length} bb${spxMeta ? ' + ' + spxMeta.raw.length + ' ch' : ''}</span></div>
+        </div>
+      </div>
+
+      <div class="tele-card">
+        <h4 class="tele-card-title">Redshift &amp; Posterior</h4>
+        <div class="kv-list">
+          <div class="kv-row"><span class="kv-k">Method</span><span class="kv-v" style="font-size:11px">${esc(c.z_type)}</span></div>
+          <div class="kv-row"><span class="kv-k">${c.category === 'cE_Spec' ? 'z_spec' : 'z_med (16–84%)'}</span><span class="kv-v">${c.category === 'cE_Spec' ? fmt(c.z_best, 5) : `${fmt(c.z_best, 4)} (${fmt(c.z_16, 3)}–${fmt(c.z_84, 3)})`}</span></div>
+          <div class="kv-row"><span class="kv-k">${esc(c.p_primary_label)}</span><span class="kv-v ${probClass}">${c.category === 'cE_Spec' ? '100% (Spec)' : fmtPct(c.p_primary, 1)}</span></div>
+          <div class="kv-row"><span class="kv-k">${esc(c.p_lowz_label)}</span><span class="kv-v">${fmtPct(c.p_lowz, 1)}</span></div>
+          <div class="kv-row"><span class="kv-k">${c.spec_indices ? 'D_n4000 / EW(Hδ)' : 'Δχ² (Star − Gal)'}</span><span class="kv-v">${c.spec_indices ? `${fmt(c.spec_indices.dn4000, 2)} / ${fmt(c.spec_indices.ew_hdelta_abs_a, 1)} Å` : (c.dchi2_star != null ? '+' + fmt(c.dchi2_star, 1) : '—')}</span></div>
+        </div>
+      </div>
+
+      <div class="tele-card">
+        <h4 class="tele-card-title">Structure &amp; Stellar Physics</h4>
+        <div class="kv-list">
+          <div class="kv-row"><span class="kv-k">R_e (angular / phys)</span><span class="kv-v">${fmt(c.re_arcsec, 3)}″ / ${fmt(c.re_pc, 0)} pc</span></div>
+          <div class="kv-row"><span class="kv-k">Sersic n / Axis q</span><span class="kv-v">${c.n_sersic != null ? `${fmt(c.n_sersic, 2)} / ${fmt(c.q_axis, 2)}` : 'LS profile'}</span></div>
+          <div class="kv-row"><span class="kv-k">Absolute M_V</span><span class="kv-v">${fmt(c.mv_abs, 2)} mag</span></div>
+          <div class="kv-row"><span class="kv-k">log(M_* / M_☉)</span><span class="kv-v">${c.log_mstar != null ? fmt(c.log_mstar, 2) : '—'}</span></div>
+          <div class="kv-row"><span class="kv-k">${c.disp_7yr_mas != null ? '7-yr Astrom. Disp.' : 'Σ_* (M_☉/pc²)'}</span><span class="kv-v">${c.disp_7yr_mas != null ? fmt(c.disp_7yr_mas, 1) + ' mas' : (c.sigma_star != null ? fmt(c.sigma_star, 0) : '—')}</span></div>
+        </div>
+      </div>
+
+      <div class="tele-card">
+        <h4 class="tele-card-title">Host Isolation Telemetry</h4>
+        <div class="kv-list">
+          <div class="kv-row"><span class="kv-k">Nearest Host</span><span class="kv-v" style="font-size:11.5px">${esc(c.nearest_host_name || '—')}</span></div>
+          <div class="kv-row"><span class="kv-k">Projected R_proj</span><span class="kv-v highlight-ucd">${fmtKpc(c.r_host_nearest_kpc)}</span></div>
+          <div class="kv-row"><span class="kv-k">Virial Ratio</span><span class="kv-v">${fmt(c.r_host_nearest_rvir, 2)} R_vir</span></div>
+          <div class="kv-row"><span class="kv-k">Host Δv</span><span class="kv-v">${hosts[0] ? fmt(hosts[0].dv_kms, 0) + ' km/s' : '—'}</span></div>
+          <div class="kv-row"><span class="kv-k">${c.spec_indices ? 'DESI Dwarfs <500kpc' : 'Host Catalog'}</span><span class="kv-v">${c.spec_indices ? `${c.spec_indices.desi_n_dwarf_500kpc} (min ${fmtKpc(c.spec_indices.desi_min_dwarf_kpc)})` : esc(hosts[0] ? hosts[0].host_source : 'Unified 3-D')}</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Multi-Wavelength SED / Spectrum / Context Workbench -->
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h3 class="panel-title">Spectral Energy Distribution &amp; Diagnostics</h3>
+          <span class="panel-subtitle">${esc(spxMetaTxt)}</span>
+        </div>
+        <div class="chart-controls">
+          <div class="seg-group">
+            <button class="seg-btn ${STATE.sedTab === 'sed' ? 'active' : ''}" data-sedtab="sed">Overall SED</button>
+            <button class="seg-btn ${STATE.sedTab === 'pz_spec' ? 'active' : ''}" data-sedtab="pz_spec">${pzTabLabel}</button>
+            <button class="seg-btn ${STATE.sedTab === 'context' ? 'active' : ''}" data-sedtab="context">(M_V, R_e) Context</button>
+          </div>
+          ${STATE.sedTab === 'sed' ? `
+            <div class="seg-group">
+              <button class="seg-btn ${STATE.sedYMode === 'flux' ? 'active' : ''}" data-ymode="flux">F_ν (µJy)</button>
+              <button class="seg-btn ${STATE.sedYMode === 'mag' ? 'active' : ''}" data-ymode="mag">AB Mag</button>
+            </div>
+            ${spxMeta ? `
+              <button class="toggle-chip ${STATE.showRawSpx ? 'active' : ''}" id="toggle-raw-spx">102-Ch Raw</button>
+              <button class="toggle-chip ${STATE.showBinnedSpx ? 'active' : ''}" id="toggle-bin-spx">15-Bin Curve</button>
+            ` : ''}
+          ` : ''}
+        </div>
+      </div>
+
+      <div class="svg-stage" id="sed-stage">
+        ${STATE.sedTab === 'sed' ? buildSedSvg(c) : (STATE.sedTab === 'pz_spec' ? (c.category === 'cE_Spec' ? buildDesiSpecSvg(c) : buildPzSvg(c)) : buildContextSvg(c))}
+      </div>
+
+      ${STATE.sedTab === 'sed' ? `
+        <div class="chart-legend">
+          <span class="leg-item"><span class="leg-swatch" style="background:#6cb4ee"></span>Optical (Legacy / PS1)</span>
+          <span class="leg-item"><span class="leg-swatch" style="background:#e5a93c;transform:rotate(45deg)"></span>Euclid DR1 (VIS, Y, J, H)</span>
+          <span class="leg-item"><span class="leg-swatch" style="background:#d97aa6;clip-path:polygon(50% 0,100% 100%,0 100%)"></span>unWISE (W1, W2)</span>
+          ${spxMeta ? `<span class="leg-item"><span class="leg-line" style="background:#3ad1b6"></span>SPHEREx 15-Bin Deblended</span>
+          <span class="leg-item"><span class="leg-swatch" style="background:rgba(58,209,182,0.5);border-radius:50%"></span>SPHEREx Individual Channels (${spxMeta.raw.length})</span>` : ''}
+        </div>
+      ` : (STATE.sedTab === 'context' ? `
+        <div class="chart-legend">
+          <span class="leg-item"><span class="leg-swatch" style="background:#3ad1b6;border-radius:50%"></span>Lonely UCDs (6)</span>
+          <span class="leg-item"><span class="leg-swatch" style="background:#e5a93c;border-radius:50%"></span>Euclid+SPHEREx cEs (5)</span>
+          <span class="leg-item"><span class="leg-swatch" style="background:#e06d53;border-radius:50%"></span>DESI Spec-Confirmed cEs (6)</span>
+          <span class="leg-item"><span class="leg-swatch" style="border:1.5px solid #ece8df;transform:rotate(45deg)"></span>Literature Anchors (M32, M60-UCD1, ω Cen)</span>
+        </div>
+      ` : '')}
+    </section>
+
+    <!-- Nearby Potential Host Galaxies Workbench -->
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h3 class="panel-title">Relation to Nearby Potential Massive Host Galaxies</h3>
+          <span class="panel-subtitle">${esc(c.nearby_hosts ? c.nearby_hosts.mode : '')} · Unified Stage 7B + 2MRS 3-D Catalog (42,925 hosts)</span>
+        </div>
+        <span class="badge">Hover host dot or row to cross-highlight</span>
+      </div>
+      <div class="hosts-grid">
+        <div class="radar-wrap" id="host-radar-wrap">${buildHostRadarSvg(c)}</div>
+        <div class="hosts-table-wrap">
+          <table class="hosts-table">
+            <thead>
+              <tr>
+                <th>Nearby Host Galaxy</th>
+                <th>Dist / z</th>
+                <th>log M_* / R_vir</th>
+                <th>R_proj / Virial Ratio</th>
+                <th>|Δv|</th>
+                <th>Viewer</th>
+              </tr>
+            </thead>
+            <tbody id="hosts-tbody">${hostRows}</tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <footer class="atlas-footer">
+      <span>BubbleTea DR4 Self-Contained Atlas · Generated ${esc(ATLAS_DATA.generated_utc)}</span>
+      <span>100% Local-File Compatible · Gaia DR4 · Euclid DR1 Q1 · SPHEREx 102-Ch · Legacy DR10 · DESI DR1</span>
+    </footer>
+  `;
+
+  bindStageEvents(c, filtered, idx);
+}
+
+/* --- Bind Interactive Listeners inside Stage --- */
+function bindStageEvents(c, filtered, idx) {
+  const prevBtn = document.getElementById('prev-btn');
+  const nextBtn = document.getElementById('next-btn');
+  if (prevBtn) prevBtn.addEventListener('click', () => stepCandidate(-1));
+  if (nextBtn) nextBtn.addEventListener('click', () => stepCandidate(1));
+
+  const copyId = document.getElementById('copy-id-btn');
+  if (copyId) copyId.addEventListener('click', () => copyText(c.id, copyId, 'Copy ID'));
+  const copyCoord = document.getElementById('copy-coord-btn');
+  if (copyCoord) copyCoord.addEventListener('click', () => copyText(`${c.ra.toFixed(6)} ${c.dec.toFixed(6)}`, copyCoord, 'Copy RA/Dec'));
+
+  const chBtn = document.getElementById('toggle-crosshair');
+  if (chBtn) chBtn.addEventListener('click', () => { STATE.showCrosshair = !STATE.showCrosshair; renderAll(); });
+
+  document.querySelectorAll('[data-euc]').forEach(b => b.addEventListener('click', () => {
+    STATE.euclidMode = b.dataset.euc; renderAll();
+  }));
+  document.querySelectorAll('[data-leg]').forEach(b => b.addEventListener('click', () => {
+    STATE.legacyMode = b.dataset.leg; renderAll();
+  }));
+  document.querySelectorAll('[data-sedtab]').forEach(b => b.addEventListener('click', () => {
+    STATE.sedTab = b.dataset.sedtab; renderAll();
+  }));
+  document.querySelectorAll('[data-ymode]').forEach(b => b.addEventListener('click', () => {
+    STATE.sedYMode = b.dataset.ymode; renderAll();
+  }));
+  const rawBtn = document.getElementById('toggle-raw-spx');
+  if (rawBtn) rawBtn.addEventListener('click', () => { STATE.showRawSpx = !STATE.showRawSpx; renderAll(); });
+  const binBtn = document.getElementById('toggle-bin-spx');
+  if (binBtn) binBtn.addEventListener('click', () => { STATE.showBinnedSpx = !STATE.showBinnedSpx; renderAll(); });
+
+  // SED point tooltips
+  const sedSvg = document.getElementById('sed-svg');
+  if (sedSvg) {
+    const rawSpx = (c.sed.spherex && STATE.showRawSpx) ? c.sed.spherex.raw.filter(p => p.flux_ujy > 0) : [];
+    const binSpx = (c.sed.spherex && STATE.showBinnedSpx) ? c.sed.spherex.binned.filter(p => p.flux_ujy > 0) : [];
+    const z = c.z_best || 0;
+    sedSvg.querySelectorAll('[data-tt]').forEach(el => {
+      el.addEventListener('mouseenter', e => {
+        const kind = el.dataset.tt;
+        const i = Number(el.dataset.idx);
+        if (kind === 'bb') {
+          const p = c.sed.broadband[i];
+          showTooltip(e, `<div class="tt-title">${esc(p.band)} (${esc(p.survey)})</div>
+            <div class="tt-line">λ_obs: <strong>${p.wl_um.toFixed(3)} µm</strong> (rest ${(p.wl_um/(1+z)).toFixed(3)} µm)</div>
+            <div class="tt-line">F_ν: <strong>${p.flux_ujy.toFixed(2)} ± ${p.err_ujy.toFixed(2)} µJy</strong></div>
+            <div class="tt-line">AB Mag: <strong>${p.ab_mag.toFixed(2)}</strong> · S/N: <strong>${p.snr.toFixed(1)}</strong></div>`);
+        } else if (kind === 'bin') {
+          const p = binSpx[i];
+          const mag = (23.9 - 2.5 * Math.log10(p.flux_ujy)).toFixed(2);
+          showTooltip(e, `<div class="tt-title">SPHEREx 15-Bin (${p.n_ch} ch)</div>
+            <div class="tt-line">λ_obs: <strong>${p.wl_um.toFixed(3)} µm</strong> (rest ${(p.wl_um/(1+z)).toFixed(3)} µm)</div>
+            <div class="tt-line">F_ν: <strong>${p.flux_ujy.toFixed(2)} ± ${p.err_ujy.toFixed(2)} µJy</strong></div>
+            <div class="tt-line">AB Mag: <strong>${mag}</strong> · S/N: <strong>${p.snr.toFixed(1)}</strong></div>`);
+        } else if (kind === 'raw') {
+          const p = rawSpx[i];
+          const snr = (p.flux_ujy / Math.max(p.err_ujy, 1e-6)).toFixed(1);
+          showTooltip(e, `<div class="tt-title">SPHEREx Channel (Det ${p.det})</div>
+            <div class="tt-line">λ_obs: <strong>${p.wl_um.toFixed(4)} µm</strong></div>
+            <div class="tt-line">F_ν: <strong>${p.flux_ujy.toFixed(2)} ± ${p.err_ujy.toFixed(2)} µJy</strong> (S/N ${snr})</div>`);
+        }
+      });
+      el.addEventListener('mousemove', moveTooltip);
+      el.addEventListener('mouseleave', hideTooltip);
+    });
+  }
+
+  // P(z) interactive crosshair scrub
+  const pzBand = document.getElementById('pz-hover-band');
+  if (pzBand && c.pz) {
+    const cursor = document.getElementById('pz-cursor');
+    const dot = document.getElementById('pz-dot');
+    const zMax = Math.max(...c.pz.z, 0.25);
+    const pMax = Math.max(...c.pz.p, 1e-4) * 1.12;
+    const padL = 60, pw = 860 - 60 - 24, padT = 24, ph = 310 - 24 - 44;
+    pzBand.addEventListener('mousemove', e => {
+      const rect = pzBand.getBoundingClientRect();
+      const frac = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      const zEst = frac * zMax;
+      let bestI = 0, bestD = 999;
+      c.pz.z.forEach((zv, i) => { const d = Math.abs(zv - zEst); if (d < bestD) { bestD = d; bestI = i; } });
+      const zv = c.pz.z[bestI], pv = c.pz.p[bestI];
+      const sx = padL + (zv / zMax) * pw;
+      const sy = padT + ((pMax - pv) / pMax) * ph;
+      cursor.setAttribute('x1', sx); cursor.setAttribute('x2', sx); cursor.setAttribute('visibility', 'visible');
+      dot.setAttribute('cx', sx); dot.setAttribute('cy', sy); dot.setAttribute('visibility', 'visible');
+      const dMpc = (C_KMS * zv / H0).toFixed(1);
+      showTooltip(e, `<div class="tt-title">Redshift Posterior P(z)</div>
+        <div class="tt-line">z = <strong>${zv.toFixed(4)}</strong> (D ≈ ${dMpc} Mpc)</div>
+        <div class="tt-line">Density P(z) = <strong>${pv.toFixed(2)}</strong></div>`);
+    });
+    pzBand.addEventListener('mouseleave', () => {
+      cursor.setAttribute('visibility', 'hidden'); dot.setAttribute('visibility', 'hidden'); hideTooltip();
+    });
+  }
+
+  // DESI 1-D spectrum scrub
+  const desiBand = document.getElementById('desi-hover-band');
+  if (desiBand && c.desi_spec) {
+    const cursor = document.getElementById('desi-cursor');
+    const padL = 60, pw = 860 - 60 - 24;
+    desiBand.addEventListener('mousemove', e => {
+      const rect = desiBand.getBoundingClientRect();
+      const frac = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      const wEst = 3700 + frac * (6850 - 3700);
+      let bestI = 0, bestD = 9999;
+      c.desi_spec.wl_rest_a.forEach((wv, i) => { const d = Math.abs(wv - wEst); if (d < bestD) { bestD = d; bestI = i; } });
+      const wv = c.desi_spec.wl_rest_a[bestI], fv = c.desi_spec.flux_flam[bestI];
+      const sx = padL + ((wv - 3700) / (6850 - 3700)) * pw;
+      cursor.setAttribute('x1', sx); cursor.setAttribute('x2', sx); cursor.setAttribute('visibility', 'visible');
+      showTooltip(e, `<div class="tt-title">DESI DR1 Rest-Frame Spectrum</div>
+        <div class="tt-line">λ_rest = <strong>${wv.toFixed(1)} Å</strong></div>
+        <div class="tt-line">Flux = <strong>${fv.toFixed(2)}</strong> × 10⁻¹⁷ erg/s/cm²/Å</div>`);
+    });
+    desiBand.addEventListener('mouseleave', () => { cursor.setAttribute('visibility', 'hidden'); hideTooltip(); });
+  }
+
+  // Clickable (M_V, R_e) context dots
+  const ctxSvg = document.getElementById('context-svg');
+  if (ctxSvg) {
+    ctxSvg.querySelectorAll('[data-ctx-id]').forEach(dot => {
+      const target = ATLAS_DATA.candidates.find(x => x.id === dot.dataset.ctxId);
+      if (!target) return;
+      dot.addEventListener('mouseenter', e => {
+        showTooltip(e, `<div class="tt-title">${esc(target.short_label)} · ${esc(CAT_META[target.category].short)}</div>
+          <div class="tt-line">M_V = <strong>${fmt(target.mv_abs, 2)}</strong> · R_e = <strong>${fmt(target.re_pc, 0)} pc</strong></div>
+          <div class="tt-line">z = <strong>${fmt(target.z_best, 4)}</strong> · R_host = <strong>${fmtKpc(target.r_host_nearest_kpc)}</strong></div>
+          <div class="tt-line" style="color:var(--accent-ucd)">Click to inspect candidate →</div>`);
+      });
+      dot.addEventListener('mousemove', moveTooltip);
+      dot.addEventListener('mouseleave', hideTooltip);
+      dot.addEventListener('click', () => {
+        hideTooltip();
+        STATE.filter = 'ALL';
+        STATE.query = '';
+        document.getElementById('search-input').value = '';
+        STATE.selectedId = target.id;
+        renderAll();
+      });
+    });
+  }
+
+  // Cross-highlight between Host Radar & Host Table
+  const setHostHover = (hIdx) => {
+    if (STATE.hoverHostIdx === hIdx) return;
+    STATE.hoverHostIdx = hIdx;
+    const rWrap = document.getElementById('host-radar-wrap');
+    if (rWrap) rWrap.innerHTML = buildHostRadarSvg(c);
+    document.querySelectorAll('#hosts-tbody tr').forEach(tr => {
+      tr.classList.toggle('hl', Number(tr.dataset.hidx) === hIdx);
+    });
+    bindRadarHover(c, setHostHover);
+  };
+  bindRadarHover(c, setHostHover);
+  document.querySelectorAll('#hosts-tbody tr').forEach(tr => {
+    const hIdx = Number(tr.dataset.hidx);
+    tr.addEventListener('mouseenter', () => setHostHover(hIdx));
+    tr.addEventListener('mouseleave', () => setHostHover(null));
+  });
+}
+
+function bindRadarHover(c, setHostHover) {
+  const hosts = c.nearby_hosts ? c.nearby_hosts.hosts : [];
+  document.querySelectorAll('.radar-host').forEach(g => {
+    const hIdx = Number(g.dataset.hidx);
+    const h = hosts[hIdx];
+    g.addEventListener('mouseenter', e => {
+      setHostHover(hIdx);
+      if (h) showTooltip(e, `<div class="tt-title">#${hIdx + 1} ${esc(h.host_name)}</div>
+        <div class="tt-line">R_proj = <strong>${fmtKpc(h.r_proj_kpc)}</strong> (${fmt(h.r_over_rvir, 2)} R_vir)</div>
+        <div class="tt-line">log M_* = <strong>${fmt(h.log_mstar, 2)}</strong> · R_vir = <strong>${fmt(h.r_vir_kpc, 0)} kpc</strong></div>
+        <div class="tt-line">D = <strong>${fmt(h.dist_mpc, 1)} Mpc</strong> · |Δv| = <strong>${fmt(h.dv_kms, 0)} km/s</strong></div>`);
+    });
+    g.addEventListener('mousemove', moveTooltip);
+    g.addEventListener('mouseleave', () => { hideTooltip(); setHostHover(null); });
+  });
+}
+
+function copyText(txt, btn, origLabel) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).catch(() => {});
+  }
+  btn.textContent = 'Copied!';
+  btn.classList.add('copied');
+  setTimeout(() => { btn.textContent = origLabel; btn.classList.remove('copied'); }, 1200);
+}
+
+function stepCandidate(delta) {
+  const filtered = getFilteredCandidates();
+  if (!filtered.length) return;
+  const idx = filtered.findIndex(c => c.id === STATE.selectedId);
+  const nextIdx = (idx + delta + filtered.length) % filtered.length;
+  STATE.selectedId = filtered[nextIdx].id;
+  STATE.hoverHostIdx = null;
+  renderAll();
+  const activeCard = document.querySelector('.roster-card.active');
+  if (activeCard) activeCard.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
+
+function renderAll() {
+  renderHeader();
+  const filtered = getFilteredCandidates();
+  const current = getSelectedCandidate(filtered);
+  renderRoster(filtered, current);
+  renderStage(current, filtered);
+}
+
+// Search & Sort controls
+document.getElementById('search-input').addEventListener('input', e => {
+  STATE.query = e.target.value;
+  renderAll();
+});
+document.getElementById('sort-select').addEventListener('change', e => {
+  STATE.sort = e.target.value;
+  renderAll();
+});
+
+// Keyboard shortcuts
+document.addEventListener('keydown', e => {
+  if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT' || e.target.tagName === 'TEXTAREA')) return;
+  if (e.key === 'ArrowRight' || e.key === 'j') { e.preventDefault(); stepCandidate(1); }
+  else if (e.key === 'ArrowLeft' || e.key === 'k') { e.preventDefault(); stepCandidate(-1); }
+  else if (e.key.toLowerCase() === 'c') { STATE.showCrosshair = !STATE.showCrosshair; renderAll(); }
+  else if (e.key.toLowerCase() === 'v') { STATE.euclidMode = STATE.euclidMode === 'rgb' ? 'vis' : 'rgb'; renderAll(); }
+  else if (e.key.toLowerCase() === 'w') { STATE.legacyMode = STATE.legacyMode === 'close' ? 'wide' : 'close'; renderAll(); }
+});
+
+renderAll();
+</script>
+</body>
+</html>

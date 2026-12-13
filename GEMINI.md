@@ -178,10 +178,16 @@ massive galaxy halos.
   the close of every science stage — verifying every number against `records/`,
   every citation against ADS/arXiv, treating surprising anomalies as bugs
   first, and running explicit sensitivity & Devil's Advocate checks.
-- **Continuous intermediate diagnostics & interactive review**: Visualize early
-  and often at every stage; when thresholds or visual classifications are
-  ambiguous, build lightweight local HTML review galleries to inspect before
-  locking parameters.
+- **Continuous intermediate diagnostics & default interactive candidate viewer**:
+  Visualize early and often at every stage. Use the self-contained **Interactive
+  Candidate Atlas** (`docs/atlas/candidate_atlas.html`, generated via
+  `scripts/atlas/build_candidate_atlas_data.py`, `scripts/atlas/atlas_template.html`,
+  and `scripts/atlas/render_interactive_atlas_html.py`) as the **default
+  interactive candidate viewer** for all future UCD, `cE`, and compact-galaxy
+  candidate inspections (side-by-side 3-color Euclid DR1 + Legacy Survey cutouts
+  with VIS/wide toggles, structured telemetry cards, interactive SED + SPHEREx
+  / `P(z)` / 1-D spectrum / $(M_V, R_e)$ tabs, tangent-plane nearby-host radar
+  + table, and direct Legacy Survey viewer links).
 - **Active academic writing & complete 4-step logic loops**: In all stage
   reports, synthesis notes, and manuscript drafts, write in concise, active
   voice and complete all four steps for every physical claim: (1) physical

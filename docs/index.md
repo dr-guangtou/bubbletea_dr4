@@ -35,6 +35,15 @@ Cluster ($D < 18\,\mathrm{Mpc}$).
 ::::{grid} 1 1 2 2
 :gutter: 3
 
+:::{grid-item-card} Interactive UCD & cE Candidate Atlas
+:link: atlas/candidate_atlas.html
+:link-type: url
+
+Self-contained visual console for all **17 active lonely UCD & M32-like cE candidates**:
+3-color Euclid DR1 + Legacy DR10 cutouts, 102-ch SPHEREx SEDs, DESI 1-D spectra,
+nearby massive host proximity radar, and direct Legacy Survey viewer links.
+:::
+
 :::{grid-item-card} Knowledgebase & DR4 Physics
 :link: knowledgebase/index
 :link-type: doc
