@@ -1,0 +1,76 @@
+# Stage 10 (Option 1): Lonely M32-Like cE Space-Density & Completeness Configuration
+# Locked after PI sign-off on 2026-12-13 (branch: stage10_lonely_ce_space_density).
+
+run_id: "s10_lonely_ce_space_density_v1"
+date_locked: "2026-12-13"
+
+cosmology:
+  h0_kms_mpc: 70.0
+  omega_m: 0.30
+  omega_lambda: 0.70
+
+ce_definition:
+  z_min: 0.002
+  z_max: 0.035
+  full_box:
+    mv_min: -19.5
+    mv_max: -14.0
+    re_pc_min: 80.0
+    re_pc_max: 650.0
+    label: "Stage 9 Full cE Box"
+  luminous_passive_psb_subbox:
+    mv_min: -19.5
+    mv_max: -15.5
+    re_pc_min: 80.0
+    re_pc_max: 650.0
+    g_minus_r_min: 0.35
+    label: "Luminous M32-Like Passive+PSB Sub-Box"
+
+footprints:
+  euclid_moc_order9: "~/data/euclid/hats_cache/euclid_dr1_mer_wide_order9_moc.fits"
+  desi_dr1_tiles_url: "https://data.desi.lbl.gov/public/dr1/spectro/redux/iron/tiles-iron.csv"
+  desi_tile_radius_deg: 1.627
+  track2_baseline_mask: "is_lonely_strict_1p5rvir"
+  track2_sensitivity_mask: "is_lonely_primary"
+  track1_baseline_mask: "is_lonely_primary"
+  track1_sensitivity_mask: "is_lonely_strict_1p5rvir"
+
+isolation_3d:
+  min_host_log_mstar: 9.7
+  tier_a_rproj_kpc: 500.0
+  tier_a_rvir_mult: 1.5
+  tier_ab_rproj_kpc: 300.0
+  tier_ab_rvir_mult: 1.0
+  track1_dv_kms: 1000.0
+  track2_dv_kms: 4500.0
+  mc_points_per_z_bin: 15000
+  mc_z_bins: 18
+  mc_seed: 20261213
+
+track2_selection:
+  ie_mag_lim: 19.5
+  semimajor_px_min: 2.0
+  semimajor_px_max: 20.0
+  mumax_minus_mag_min: -2.35
+  mumax_minus_mag_max: -0.25
+  ellipticity_max: 0.35
+  phz_max_faint: 0.10
+  phz_max_mid: 0.12
+  ie_phz_bypass_s09c2: 16.5
+  ye_he_flux_ratio_min: 0.79
+  ye_he_flux_ratio_max: 1.75
+  sersic_re_min_arcsec: 0.06
+  sersic_re_max_arcsec: 2.50
+  sersic_q_min: 0.55
+  vis_c13_min: 0.25
+  decam_gr_min: 0.30
+  decam_gr_max: 1.05
+  decam_rz_min: 0.15
+  decam_rz_max: 0.78
+  ps1_gr_min: 0.25
+  ps1_gr_max: 1.10
+  vis_2d_re_min_arcsec: 0.08
+  vis_2d_q_min: 0.55
+  vis_2d_resid_max: 0.35
+  p_ce_gold_min: 0.30
+  p_ce_silver_min: 0.12

@@ -3,7 +3,7 @@
 Bulk catalogs, HATS caches, image cutouts, and intermediate products are stored
 **outside Git** under `~/data/gaia/storage/` (configurable via the
 `BUBBLETEA_DR4_DATA` environment variable), strictly respecting the **30 GB**
-cumulative disk cap across `~/data/gaia/` (`7.47 GiB` total as of 2026-12-13,
+cumulative disk cap across `~/data/gaia/` (`7.48 GiB` total as of 2026-12-13,
 leaving `22.5 GiB` free headroom). A hard **100 MB** pre-commit hook
 enforces repository cleanliness.
 
@@ -21,6 +21,7 @@ enforces repository cleanliness.
 | `s07_allsky/` | Phase 7A order-6 density/crowding/dust map, Phase 7B `9,816`-host $D \le 50\,\mathrm{Mpc}$ atlas & locked mask, Phase 7C.1 vetted faint anchor, Phase 7D `1,810 deg²` Euclid audit, Phase 7E `550`-tile all-sky archive (`6.85M` rows) & `203,891`-row 5-survey cross-matched catalog, Phase 7F Top 3 full-depth SPHEREx | `records/s07_allsky_census/`, `manifests/provenance.csv` |
 | `s08_faint_census/` | Stage 8A expanded Tier 1+2 Euclid VIS 2-D fits & `96`-exp NIR-deblended SPHEREx verification (`+2` new premier UCDs); Stage 8B faint ($G \le 21.5$) space-density products | `records/s08_faint_census/` |
 | `s09_lonely_ce/` | Unified `42,925`-host 3-D catalog (`2MRS` + cleaned Stage 7B), Track 1 DESI DR1 1-D spectra (`track1_desi_spectra/`), Track 2 `112`-cell Euclid DR1 MER sweep (`261,918` rows), VIS 2-D fits, and `64`-exp SPHEREx `EAZY` cache | `records/s09_lonely_ce/` |
+| `s10_ce_space_density/` | Official DESI DR1 `tiles-iron.csv`, `1,594`-host DESI NGC completeness patch, `1,440`-row real Euclid $\times$ DESI $z \le 0.045$ calibration table, `443`-`cE` Gaia+DESI cross-match cache, and VIS 2-D injection receipt (`2.1 MB` total) | `records/s10_ce_space_density/` |
 | `atlas/` | Cached 4-band Euclid & Legacy Survey cutouts and `1.35 MB` 17-candidate JSON payload (`candidate_atlas_data_v1.json`) compiled into `docs/atlas/candidate_atlas.html` | `scripts/atlas/` |
 | `cutouts/` & `cache/` | Legacy Survey DR10 / Euclid VIS cutouts and local LSDB HATS partition caches | Reproducible from queries |
 | `manifests/` | Lock-safe SHA-256 `provenance.csv` ledger | Managed by `bubbletea_dr4.provenance` |

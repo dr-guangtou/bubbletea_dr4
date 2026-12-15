@@ -1045,3 +1045,94 @@ Sweeping `dr1.mer_catalogue_wide_survey` directly across all `1,809.5 deg²` of 
 </div>
 
 </div>
+
+---
+
+## Stage 10 — Lonely M32-Like `cE` Volume Space Density & End-to-End Completeness ($z \le 0.035$)
+
+<div class="claim_list">
+
+<div class="claim_card">
+<div class="claim_header">
+  <div class="claim_title_group">
+    <span class="claim_id">E037</span>
+    <span class="claim_title">Exact Order-9/Order-8 sky areas, 3-D lonely volume filling fraction &amp; 2MRS completeness sensitivity</span>
+  </div>
+  <span class="claim_status">Verified</span>
+</div>
+<div class="claim_body">
+
+Intersecting the official Order-9 Euclid DR1 MER-wide MOC (`2,095.45 deg²`) with our locked Stage 7B mask yields `1,672.87 deg²` strict `1.5 R_vir` (`1,328.33` S + `344.54` N) and `1,811.22 deg²` primary (`1.0 R_vir`), while Order-8 empirical VIS+NISP swept source occupancy in `s09c_1` measures **`1,605.20 deg²`** strict (`1,738.81 deg²` primary; `~3.2%` VIS-only / NISP-masked difference). Intersecting the exact Order-9 DESI DR1 `BRIGHT` tile MOC (`10,376.15 deg²` from `tiles-iron.csv`, $r = 1.627^\circ$) yields **`8,869.34 deg²`** in `is_lonely_primary` (`7,679.71 deg²` strict; `193.40 deg²` joint Euclid $\times$ DESI strict overlap). Vectorized Monte Carlo evaluation (`15,000` points $\times$ `18` shells in $z \in [0.002, 0.035]$) against `42,053` massive hosts ($\log M_* \ge 9.7$) measures volume-weighted **$\langle f_{\mathrm{lonely,3D}}\rangle = 0.8919$** (Track 2 Tier A, $|\Delta v| \le 4{,}500\,\mathrm{km\,s}^{-1}$) and **`0.9576`** (Track 1 Tier A, $|\Delta v| \le 1{,}000\,\mathrm{km\,s}^{-1}$). Benchmarking 2MRS $K_s \le 11.75$ completeness against `1,594` DESI DR1 $\log M_* \ge 9.7$ hosts across a clean `~1,130 deg²` NGC patch shifts $\langle f_{\mathrm{lonely,3D}}\rangle$ by only **`-3.9%`** ($|\Delta v| \le 4{,}500$) and **`-0.95%`** ($|\Delta v| \le 1{,}000$).
+
+</div>
+<div class="claim_meta">
+  <span class="claim_meta_item"><span class="claim_meta_label">Record</span> <a class="record_badge" href="../records/s10_ce_space_density/s10a_exact_sky_areas.csv" title="records/s10_ce_space_density/s10a_exact_sky_areas.csv">s10a_areas.csv</a></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Record</span> <a class="record_badge" href="../records/s10_ce_space_density/s10b_lonely_3d_volume_fraction.csv" title="records/s10_ce_space_density/s10b_lonely_3d_volume_fraction.csv">s10b_f3d.csv</a></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Record</span> <a class="record_badge" href="../records/s10_ce_space_density/s10b_2mrs_completeness_sensitivity.csv" title="records/s10_ce_space_density/s10b_2mrs_completeness_sensitivity.csv">s10b_2mrs.csv</a></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Script</span> <code>compute_s10a_exact_areas_and_3d_volume.py</code></span>
+</div>
+</div>
+
+<div class="claim_card">
+<div class="claim_header">
+  <div class="claim_title_group">
+    <span class="claim_id">E038</span>
+    <span class="claim_title">Track 2 end-to-end Euclid DR1 + 102-ch SPHEREx completeness on real high-<em>n</em> cEs &amp; 480 non-emission mocks</span>
+  </div>
+  <span class="claim_status">Verified</span>
+</div>
+<div class="claim_body">
+
+Cross-matching `4,073` DESI DR1 $z \le 0.045$ galaxies inside the Euclid DR1 MOC to Euclid MER+PHZ+Morphology+Gaia (`1,440` matches, zero pre-cuts) separates `76` diffuse exponential dwarfs ($n < 2$) from **`17` resolved high-$n$ M32-like `cE`s** ($n_{\mathrm{VIS}} \ge 2.0$, $M_{I_E} \le -15.5$, $R_e \le 650\,\mathrm{pc}$): empirical pass rates are `100%` for `flag_vis & 256`, `spurious_flag`, `semimajor_axis`, `Y_E - H_E`, `VIS Sersic + C13`, and synthetic VIS 2-D smooth modeling (`10/10`, median $R_e$ ratio `0.964`), `94.1%` Gaia veto, `88.2%` ellipticity, **`70.6%` `mumax_minus_mag`** (`100%` for $R_e \le 0.85''$, `16.7%` for $R_e > 0.85''$), and **`47.1%` Euclid `PHZ` gate** (`46.2%` at $18.0 < I_E \le 19.5$). Forward-modeling `480` pure non-emission synthetic `cE` SEDs (`Quenched_PSB`, `Passive_Mid`, `Passive_Old`) through the exact Stage 9 broadband (`gamma = 0.65`) $\to$ 102-ch SPHEREx (`gamma = 1.0`) pipelines measures `EAZY -> SPHEREx` Gold+Silver recovery of `18.8%–36.9%` at $R_e = 120\,\mathrm{pc}$, `8.8%–25.6%` at $250\,\mathrm{pc}$, and `2.5%–13.8%` at $420\,\mathrm{pc}$, pinpointing `s09c_2`'s broadband `re_pc_est(z_med) <= 900 pc` gate as the primary completeness bottleneck for extended old passive `cE`s.
+
+</div>
+<div class="claim_meta">
+  <span class="claim_meta_item"><span class="claim_meta_label">Record</span> <a class="record_badge" href="../records/s10_ce_space_density/s10c_track2_cut_by_cut_completeness.csv" title="records/s10_ce_space_density/s10c_track2_cut_by_cut_completeness.csv">s10c_t2_cuts.csv</a></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Record</span> <a class="record_badge" href="../records/s10_ce_space_density/s10c_track2_eazy_vis_mock_grid.csv" title="records/s10_ce_space_density/s10c_track2_eazy_vis_mock_grid.csv">s10c_t2_mocks.csv</a></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Script</span> <code>calibrate_s10c_track2_completeness.py</code></span>
+</div>
+</div>
+
+<div class="claim_card">
+<div class="claim_header">
+  <div class="claim_title_group">
+    <span class="claim_id">E039</span>
+    <span class="claim_title">Track 1 empirical Gaia DR4 <code>v1.2+</code> &times; DESI DR1 compact-galaxy completeness on 443 published cEs</span>
+  </div>
+  <span class="claim_status">Verified</span>
+</div>
+<div class="claim_body">
+
+Cross-matching all `443` published confirmed `cE`s against the exact Order-9 DESI DR1 `BRIGHT` tile MOC (`348 / 443` covered; `72` at $z \le 0.035, r \le 19.5$; `314` across all $z$ with $r \le 19.5$), `desi_dr1_zcat`, and `gaia_dr4_all_source` directly quantifies Track 1's dual selection filter: Gaia DR4 detects **`83.3%`** (`60/72`) at $z \le 0.035$ (`84.1%` all $z$), but Gaia's `~0.6"` window offset ($G - r = +2.1$ to $+4.0\,\mathrm{mag}$) limits Stage 7E `v1.2+` Tier 1+2 recall to **`27.8%`** (`20/72` at $z \le 0.035$; `34.7%` all $z$; `46.0%` in $r = 17.3\text{–}18.0$). Inside DESI DR1 `BRIGHT`, `47.2%` (`34/72` at $z \le 0.035$; `42.4%` all $z$) receive primary DESI `GALAXY` spectra, yielding an empirical joint Track 1 completeness of **`9.72%`** at $z \le 0.035$ (`16.56%` all $z$; **`19.34%`** across $r = 16.5\text{–}18.0$).
+
+</div>
+<div class="claim_meta">
+  <span class="claim_meta_item"><span class="claim_meta_label">Record</span> <a class="record_badge" href="../records/s10_ce_space_density/s10c_track1_completeness_summary.csv" title="records/s10_ce_space_density/s10c_track1_completeness_summary.csv">s10c_t1_summary.csv</a></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Record</span> <a class="record_badge" href="../records/s10_ce_space_density/s10c_track1_completeness_bins.csv" title="records/s10_ce_space_density/s10c_track1_completeness_bins.csv">s10c_t1_bins.csv</a></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Script</span> <code>calibrate_s10c_track1_completeness.py</code></span>
+</div>
+</div>
+
+<div class="claim_card">
+<div class="claim_header">
+  <div class="claim_title_group">
+    <span class="claim_id">E040</span>
+    <span class="claim_title">Completeness-corrected lonely M32-like cE space density (<em>z</em> &le; 0.035) &amp; Track 1 / Track 2 concordance</span>
+  </div>
+  <span class="claim_status">Verified</span>
+</div>
+<div class="claim_body">
+
+Integrating exact areas, 3-D volume filling fractions, and empirical completeness across $z \in [0.002, 0.035]$ yields a Track 2 Full Stage 9 `cE`-box ($-19.5 \le M_V \le -14.0$, $80 \le R_e \le 650\,\mathrm{pc}$) Posterior-probability-weighted space density of **`1.43 × 10⁻⁴ Mpc⁻³`** (`95% CI: [0.08, 4.86] × 10⁻⁴`; $\sum P_{\mathrm{cE}} = 2.182$, $V_{\mathrm{eff,post}} = 15{,}230\,\mathrm{Mpc}^3$), in **`5%`** agreement with Gold+Silver Poisson (`N = 5`: **`1.36 × 10⁻⁴`**, `[0.44, 3.17] × 10⁻⁴`) and Gold-only Poisson (`N = 4`: **`1.43 × 10⁻⁴`**, `[0.39, 3.67] × 10⁻⁴`) — representing **`0.58%`** of all Baldry et al. (2012) GAMA field galaxies in $10^{8.0\text{–}9.5}\,M_\odot$ (`2.46 × 10⁻² Mpc⁻³`). In the strict Luminous Passive+PSB sub-box ($M_V \le -15.5, g-r \ge 0.35$, `N = 2` Gold, $\sum P = 1.099$), $\Phi_{\mathrm{lonely,cE}} = 7.12 \times 10^{-5}\,\mathrm{Mpc}^{-3}$ Posterior-weighted (`5.56 × 10⁻⁵` Poisson; **`0.29%`** of field galaxies). At $M_V \le -17.0$, completely disjoint Track 1 (`N = 6` in `8,869.3 deg²`, raw floor `> 2.11 × 10⁻⁶ Mpc⁻³`) gives **`2.17 × 10⁻⁵ Mpc⁻³`** (`[0.80, 4.73] × 10⁻⁵`, $z \le 0.035$ recall; `1.09 × 10⁻⁵` $r$-bin recall), agreeing within **`0.83×–1.65×`** with Track 2 (`1.80 × 10⁻⁵` Posterior-weighted, `2.83 × 10⁻⁵` Poisson). Sensitivity checks show area/isolation/2MRS variations are `<= 12%`, while $R_e$-prior and age-mix variations define a transparent `±0.23 dex` systematic envelope.
+
+</div>
+<div class="claim_meta">
+  <span class="claim_meta_item"><span class="claim_meta_label">Record</span> <a class="record_badge" href="../records/s10_ce_space_density/s10d_lonely_ce_space_density_summary.csv" title="records/s10_ce_space_density/s10d_lonely_ce_space_density_summary.csv">s10d_density.csv</a></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Record</span> <a class="record_badge" href="../records/s10_ce_space_density/s10d_space_density_sensitivity_matrix.csv" title="records/s10_ce_space_density/s10d_space_density_sensitivity_matrix.csv">s10d_sensitivity.csv</a></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Record</span> <a class="record_badge" href="../records/s10_ce_space_density/s10d_literature_benchmarks.csv" title="records/s10_ce_space_density/s10d_literature_benchmarks.csv">s10d_lit_bench.csv</a></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Config</span> <code>s10_space_density_v1.yaml</code></span>
+  <span class="claim_meta_item"><span class="claim_meta_label">Script</span> <code>compute_s10d_lonely_ce_space_density.py</code></span>
+</div>
+</div>
+
+</div>

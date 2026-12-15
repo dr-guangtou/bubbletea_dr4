@@ -15,6 +15,7 @@ Current milestone status and chronological analysis reports for `bubbletea_dr4`.
 | **S07** | All-sky density/dust mask (`22,828 deg²`), $D \le 50\,\mathrm{Mpc}$ host atlas, multi-tier Gaia scorer `v1.2+` & 5-survey sweep ($G \le 21.5$) + Phase 7F Top 3 | Done (2026-12-11) | {doc}`reports/2026-12-10_s07_allsky_lonely_census`, `E025`–`E031` |
 | **S08** | Exhaustive Tier 2 + next-tier Euclid/NIR-SPHEREx expansion (`+2` new premier UCDs) & faint ($G \le 21.5$, $D \le 30\,\mathrm{Mpc}$) lonely-UCD space density | Done (2026-12-11) | {doc}`reports/2026-12-11_s08_faint_density_and_euclid_expansion`, `E032`–`E033` |
 | **S09** | Lonely M32-like compact elliptical (`cE`) discovery census ($z \le 0.035$): `42,925`-host 3-D isolation, all-sky Track 1 DESI audit (`+6` spec-confirmed) & Track 2 Euclid DR1 + 102-ch SPHEREx (`+5` Gold/Silver) | Done (2026-12-12) | {doc}`reports/2026-12-12_s09_lonely_ce_m32_census`, `E034`–`E036` |
+| **S10** | Lonely M32-like `cE` volume space density & end-to-end completeness ($z \le 0.035$): Order-9/Order-8 areas, MC $f_{\mathrm{lonely,3D}}(z)$, 2MRS sensitivity, empirical Track 2 & Track 1 completeness, and literature comparison | Done (2026-12-13) | {doc}`reports/2026-12-13_s10_lonely_ce_space_density`, `E037`–`E040` |
 | **Atlas** | Self-contained Interactive UCD & `cE` Candidate Atlas (`17` active lonely candidates: 3-color Euclid & Legacy cutouts, 102-ch SPHEREx SEDs, `P(z)` / 1-D DESI spectra, host radar + Legacy viewer links); adopted as default viewer | Done (2026-12-13) | `docs/atlas/candidate_atlas.html` (`1.43 MB`), `scripts/atlas/` |
 
 ## Milestone Reports
@@ -32,4 +33,5 @@ reports/2026-12-09_s06_photoz_and_2d_structure
 reports/2026-12-10_s07_allsky_lonely_census
 reports/2026-12-11_s08_faint_density_and_euclid_expansion
 reports/2026-12-12_s09_lonely_ce_m32_census
+reports/2026-12-13_s10_lonely_ce_space_density
 ```

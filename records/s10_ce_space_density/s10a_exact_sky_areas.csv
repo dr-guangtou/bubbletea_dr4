@@ -1,0 +1,31 @@
+region,resolution,area_deg2,sky_fraction,role
+allsky_lonely_primary_1p0rvir,Order-6_MOC,22827.95,0.553365,Stage 7E parent lonely mask
+allsky_lonely_strict_1p5rvir,Order-6_MOC,20056.6,0.486186,Stage 7E strict lonely mask
+euclid_dr1_total_wide,Order-9_MOC,2095.45,0.050795,Full Euclid DR1 MER-wide footprint
+euclid_dr1_lonely_strict_1p5rvir,Order-9_MOC,1672.87,0.040552,Track 2 HEADLINE baseline (Order-9 MOC)
+euclid_dr1_lonely_strict_south,Order-9_MOC,1328.33,0.0322,Track 2 South strict (DECam optical)
+euclid_dr1_lonely_strict_north,Order-9_MOC,344.54,0.008352,Track 2 North strict (PS1 optical)
+euclid_dr1_lonely_primary_1p0rvir,Order-9_MOC,1811.22,0.043905,Track 2 primary sensitivity (Order-9 MOC)
+euclid_dr1_lonely_primary_south,Order-9_MOC,1424.67,0.034535,Track 2 South primary
+euclid_dr1_lonely_primary_north,Order-9_MOC,386.55,0.00937,Track 2 North primary
+euclid_dr1_lonely_strict_1p5rvir,Order-8_s09c1_sources,1605.2,0.038911,Track 2 HEADLINE verified swept VIS+NISP area (Order-8)
+euclid_dr1_lonely_strict_queried_ord6,Order-9_MOC,1594.74,0.038658,Order-9 MOC inside queried in_euclid_dr1 Order-6 cells
+euclid_dr1_lonely_primary_queried_ord6,Order-9_MOC,1727.73,0.041881,Order-9 MOC inside queried primary Order-6 cells
+euclid_dr1_lonely_strict_south,Order-8_s09c1_sources,1228.25,0.029774,Empirical Order-8 South check
+euclid_dr1_lonely_strict_north,Order-8_s09c1_sources,312.53,0.007576,Empirical Order-8 North check
+euclid_dr1_lonely_primary_1p0rvir,Order-8_s09c1_sources,1738.81,0.04215,Empirical Order-8 primary check
+euclid_dr1_lonely_strict_1p5rvir,Order-6_raster,1670.19,0.040487,Stage 8B/9C Order-6 reference (boundary overcount)
+euclid_dr1_lonely_strict_south,Order-6_raster,1326.08,0.032145,Stage 8B Order-6 South reference
+euclid_dr1_lonely_strict_north,Order-6_raster,344.11,0.008341,Stage 8B Order-6 North reference
+euclid_dr1_lonely_primary_1p0rvir,Order-6_raster,1809.52,0.043864,Stage 9C Order-6 primary reference
+desi_dr1_bright_total,Order-9_tile_MOC,10376.15,0.251525,Full DESI DR1 BRIGHT (BGS/MWS) tile footprint
+desi_dr1_all_total,Order-9_tile_MOC,13778.97,0.334012,Full DESI DR1 BRIGHT+DARK tile footprint
+desi_dr1_bright_lonely_primary,Order-9_tile_MOC,8869.34,0.214999,Track 1 HEADLINE baseline (DESI BRIGHT x primary)
+desi_dr1_bright_lonely_strict,Order-9_tile_MOC,7679.71,0.186161,Track 1 strict 1.5 R_vir sensitivity
+desi_dr1_bright_lonely_primary_legacy,Order-9_tile_MOC,6317.66,0.153145,Track 1 overlap with Legacy DR10.1
+desi_dr1_all_lonely_primary,Order-9_tile_MOC,11331.49,0.274683,DESI DR1 ALL programs x primary
+desi_dr1_all_lonely_strict,Order-9_tile_MOC,9717.12,0.23555,DESI DR1 ALL programs x strict
+desi_dr1_hats_lonely_primary,Order-6_HATS_MOC,12397.21,0.300517,LSDB HATS Order-6 cross-check (boundary overcount)
+desi_dr1_hats_lonely_strict,Order-6_HATS_MOC,10611.19,0.257222,LSDB HATS Order-6 strict cross-check
+euclid_x_desi_bright_lonely_strict,Order-9_MOC,193.4,0.004688,Joint Euclid DR1 x DESI BRIGHT strict overlap
+euclid_x_desi_bright_lonely_primary,Order-9_MOC,224.71,0.005447,Joint Euclid DR1 x DESI BRIGHT primary overlap

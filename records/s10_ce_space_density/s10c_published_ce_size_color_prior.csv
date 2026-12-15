@@ -1,0 +1,17 @@
+metric,value
+n_total_published_ce,443.0
+n_with_g_minus_r,397.0
+f_pass_decam_gr_0p30_1p05,0.9446
+f_pass_ps1_gr_0p25_1p10,0.9597
+f_pass_passive_psb_gr_ge_0p35,0.9597
+f_pass_passive_gr_ge_0p55,0.8564
+gr_p10,0.48
+gr_p50,0.75
+gr_p90,0.93
+n_with_re_pc,45.0
+f_re_in_ce_box_80_650pc,1.0
+re_pc_p25,210.0
+re_pc_p50,329.8
+re_pc_p75,440.0
+n_z_le_0p035,109.0
+mv_p50_all,-18.73

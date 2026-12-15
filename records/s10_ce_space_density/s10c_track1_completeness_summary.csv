@@ -1,0 +1,8 @@
+subset,n_ce,f_gaia_detected,f_gaia_s07e_tier12,f_gaia_s07e_tier1,f_desi_any_spec,f_desi_gal_spec,f_track1_joint_s07e_x_desi,f_desi_given_s07e
+all_published_ce_z_le_0p035,109,0.7706,0.2385,0.0459,0.3303,0.3211,0.0642,0.2692
+published_ce_z_le_0p035_r_le_19p5,100,0.81,0.25,0.05,0.36,0.35,0.07,0.28
+published_ce_z_le_0p035_in_desi_bright,79,0.7722,0.2658,0.0506,0.443,0.4304,0.0886,0.3333
+published_ce_z_le_0p035_r_le_19p5_in_desi_bright,72,0.8333,0.2778,0.0556,0.4861,0.4722,0.0972,0.35
+published_ce_all_z_in_desi_bright,348,0.8362,0.3534,0.1121,0.4282,0.4224,0.1695,0.4797
+published_ce_all_z_r_le_19p5_in_desi_bright,314,0.8408,0.3471,0.1146,0.4299,0.4236,0.1656,0.4771
+published_ce_all_z_r_le_19p5_in_desi_all,367,0.8365,0.3215,0.109,0.3706,0.3651,0.1417,0.4407
