@@ -409,9 +409,12 @@ Each stage runs on its own feature branch, validates on a sub-minute pilot
 first, records measured numbers and runtime in `docs/notes/stage{N}_*.md`, and
 must pass explicit verification gates before proceeding.
 
-### Stage 0 — Repository Setup & Agreement (Current)
-* Clean git repo at `~/data/gaia/bubbletea_dr4/`, bulk storage at
-  `~/data/gaia/storage/`.
+### Stage 0 — Repository Setup & Agreement (Done; Migrated to Dropbox/GitHub 2026-12-15)
+* Clean git repo (originally initialized at `~/data/gaia/bubbletea_dr4/`,
+  migrated 2026-12-15 to `~/Dropbox/work/project/bubbletea_dr4/` and pushed to
+  GitHub), bulk storage at `~/data/gaia/storage/`, and external `uv` virtual
+  environment at `~/data/gaia/venvs/bubbletea_dr4` via
+  `UV_PROJECT_ENVIRONMENT`.
 * Agree on `docs/SPEC.md` with the PI.
 * Smoke-test `uv` environment, `lsdb` reading a tiny slice of `gaia_dr4`,
   `gaia_dr4_all_source`, `legacysurvey_dr10.1`, and authenticated ESA DR4 TAP.

@@ -21,6 +21,7 @@ import io
 import json
 import logging
 import math
+import os
 import time
 import warnings
 from pathlib import Path
@@ -52,7 +53,9 @@ logger = logging.getLogger(__name__)
 warnings.filterwarnings("ignore", category=FITSFixedWarning)
 warnings.filterwarnings("ignore", category=VerifyWarning)
 
-STORAGE_DIR = Path("/Users/shuang/data/gaia/storage")
+STORAGE_DIR = Path(
+    os.environ.get("BUBBLETEA_DR4_DATA", str(Path.home() / "data" / "gaia" / "storage"))
+).expanduser()
 SPHEREX_DIR = STORAGE_DIR / "s05_spherex"
 BUNDLES_ROOT = SPHEREX_DIR / "bundles"
 RESULTS_DIR = SPHEREX_DIR / "results"

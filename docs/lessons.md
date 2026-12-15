@@ -137,3 +137,10 @@ Append-only log of scientific, data-access, and engineering lessons.
 3. **Order-9 Euclid MOC (`1,672.9 deg²`) vs. Order-8 VIS+NISP swept occupancy (`1,605.2 deg²`):** The `4.0%` gap arises from boundary padding and `~3.2%` VIS-only / NISP-masked Euclid tiles where `flux_y/h_templfit > 0` returns zero sources; similarly, `gaia_dr4_all_source` omits `phot_bp_mean_mag`/`phot_rp_mean_mag` unless reconstructed from `bp_rp` for `compute_dr4_derived_features()`.
 **Context:** Discovered and quantitatively verified during Stage 10 (`scripts/s10_ce_space_density/`, `E037`–`E040`, `tests/test_ce_space_density.py`).
 **Recommendation:** Always split high-$n$ compact ellipticals from $n < 2$ diffuse dwarfs when calibrating Euclid completeness, always inspect emission-line equivalent widths of synthetic EAZY templates before building quiescent mocks, evaluate future broadband shortlist physical-size gates at `z_map` (and relax `PHZ <= 0.20`), and report Order-8 verified swept VIS+NISP area alongside Order-9 MOC bounds.
+
+---
+
+## 2026-12-15: Dropbox-Backed Repository Migration & External `uv` Virtual Environment
+**Lesson:** Dropbox does not honor `.gitignore`, so placing a `1.5 GB` `.venv/` (tens of thousands of small files) or `86 MB` Sphinx `_build/` output directly inside a Dropbox-backed Git repository causes heavy background sync churn even when Git stays lean (`83 MB` tracked).
+**Context:** Migrated the `bubbletea_dr4` Git repository from local-only `~/data/gaia/bubbletea_dr4/` to `~/Dropbox/work/project/bubbletea_dr4/` (`origin = git@github.com:dr-guangtou/bubbletea_dr4.git`) while keeping all `5.7 GB` of bulk science data in `~/data/gaia/storage/`.
+**Recommendation:** Always set `UV_PROJECT_ENVIRONMENT="$HOME/data/gaia/venvs/bubbletea_dr4"` before running `uv sync` / `uv run` in this repository (never create `.venv/` inside Dropbox), standardize Sphinx builds to `_build/html/`, and tag local build/cache folders (`_build`, `.ruff_cache`, `.pytest_cache`) with `xattr -w com.dropbox.ignored 1` on macOS.

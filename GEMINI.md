@@ -27,9 +27,17 @@ massive galaxy halos.
   `docs/todo.md`. Log mistakes and rationale in `docs/lessons.md` and review it
   at session start. Review 3–5 similar existing files before writing new code,
   and perform an elegance check on non-trivial changes.
-- **Python tooling**: Manage dependencies exclusively with `uv` (`sync`,
-  `lock`, `add`/`remove`; never `pip`, `poetry`, or `conda`). Enforce linting
-  and formatting with `pre-commit` + `Ruff` as the single source of truth.
+- **Python tooling & external virtualenv (Dropbox-safe)**: Manage dependencies
+  exclusively with `uv` (`sync`, `lock`, `add`/`remove`; never `pip`, `poetry`,
+  or `conda`). Because this repository lives inside Dropbox
+  (`~/Dropbox/work/project/bubbletea_dr4/`), **always** keep the `uv` virtual
+  environment outside Dropbox by setting
+  `UV_PROJECT_ENVIRONMENT="$HOME/data/gaia/venvs/bubbletea_dr4"` for every
+  `uv sync` / `uv run` command — **never** create a `.venv/` inside the
+  repository directory. Mark local build/cache directories (`_build/`,
+  `.ruff_cache/`, `.pytest_cache/`) with `xattr -w com.dropbox.ignored 1` on
+  macOS so Dropbox does not sync build churn. Enforce linting and formatting
+  with `pre-commit` + `Ruff` as the single source of truth.
 
 ## Project-Specific Ground Rules
 
@@ -138,8 +146,10 @@ massive galaxy halos.
 - **Hard size limit**: Never track or commit any file larger than **100 MB**
   (enforced via `.gitignore` and `.pre-commit-config.yaml`). Keep bulk Gaia
   DR4 / Legacy Survey Parquet slices, FITS catalogs, cutouts, and caches
-  outside Git under `~/data/gaia/storage/` (resolved via
-  `bubbletea_dr4.config.STORAGE_DIR` / `BUBBLETEA_DR4_DATA`).
+  outside Git and Dropbox under `~/data/gaia/storage/` (resolved via
+  `bubbletea_dr4.config.STORAGE_DIR` / `BUBBLETEA_DR4_DATA`), and keep the
+  local Python environment under `~/data/gaia/venvs/bubbletea_dr4` via
+  `UV_PROJECT_ENVIRONMENT`.
 - **Cumulative sandbox disk cap (30 GB)**: Monitor cumulative disk usage across
   `~/data/gaia/` before and after every major data download. If total volume
   exceeds **30 GB**, pause immediately and notify the PI before downloading
