@@ -1,11 +1,14 @@
 # Data Organization & Provenance
 
 Bulk catalogs, HATS caches, image cutouts, and intermediate products are stored
-**outside Git** under `~/data/gaia/storage/` (configurable via the
-`BUBBLETEA_DR4_DATA` environment variable), strictly respecting the **30 GB**
-cumulative disk cap across `~/data/gaia/` (`7.48 GiB` total as of 2026-12-13,
-leaving `22.5 GiB` free headroom). A hard **100 MB** pre-commit hook
-enforces repository cleanliness.
+**outside Git and Dropbox** under `~/data/gaia/storage/` (configurable via the
+`BUBBLETEA_DR4_DATA` environment variable), with the local `uv` virtual
+environment placed alongside them at `~/data/gaia/venvs/bubbletea_dr4`
+(`UV_PROJECT_ENVIRONMENT`), strictly respecting the **30 GB** cumulative disk
+cap across `~/data/gaia/` (`7.18 GiB` total as of 2026-12-15: `5.71 GiB`
+storage + `1.47 GiB` external venv after migrating the repository to
+`~/Dropbox/work/project/bubbletea_dr4/`, leaving `22.82 GiB` free headroom). A
+hard **100 MB** pre-commit hook enforces repository cleanliness.
 
 ## External Storage Layout (`~/data/gaia/storage/`)
 

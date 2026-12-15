@@ -33,15 +33,20 @@ framework**:
 - [CLAUDE.md](CLAUDE.md) / [AGENTS.md](AGENTS.md) — Project rules and coding
   conventions.
 
-## Data Storage
+## Data Storage & External Environment
 
-Bulk downloaded catalogs, HATS caches, and cutouts live outside git in
-`~/data/gaia/storage/` (configurable via the `BUBBLETEA_DR4_DATA` environment
-variable).
+- Bulk downloaded catalogs, HATS caches, and cutouts live outside Git and
+  Dropbox in `~/data/gaia/storage/` (configurable via the `BUBBLETEA_DR4_DATA`
+  environment variable).
+- To avoid syncing virtual-environment files through Dropbox, keep the `uv`
+  environment outside the repository at
+  `~/data/gaia/venvs/bubbletea_dr4` via `UV_PROJECT_ENVIRONMENT`.
 
 ## Quick Start
 
 ```bash
-uv sync --all-extras
+export UV_PROJECT_ENVIRONMENT="$HOME/data/gaia/venvs/bubbletea_dr4"
+uv sync --locked
 uv run pre-commit run --all-files
+uv run pytest
 ```

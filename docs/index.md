@@ -205,12 +205,13 @@ Build the static HTML documentation from the repository root with warnings
 treated as errors:
 
 ```sh
+export UV_PROJECT_ENVIRONMENT="$HOME/data/gaia/venvs/bubbletea_dr4"
 uv sync --locked
-rm -rf docs/_build && uv run --locked sphinx-build -E -W --keep-going -b html docs docs/_build/html
-uv run python -m http.server 8772 --directory docs/_build/html --bind 127.0.0.1
+rm -rf _build && uv run --locked sphinx-build -E -W --keep-going -b html docs _build/html
+uv run python -m http.server 8772 --directory _build/html --bind 127.0.0.1
 ```
 
-The single entry point is `docs/_build/html/index.html`.
+The single entry point is `_build/html/index.html`.
 
 ```{toctree}
 :maxdepth: 2
