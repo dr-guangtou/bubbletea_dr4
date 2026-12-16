@@ -38,7 +38,7 @@ We completed **Stage 5A** (Gaia DR4 DataLink `EPOCH_ASTROMETRY` calibration, Euc
 
 **Objective:** Vet all `14` Euclid-South `Option E_core` bright survivors plus the `31` highest-priority remaining bright Stage 4B L4 survivors (`45` total) using live DR4 `EPOCH_ASTROMETRY`, the Fornax-calibrated `euclid_ellipticity <= 0.18` bound, and multi-scale imaging (`24"` Legacy DR10, `120"` environment, `10"` Euclid VIS).
 
-**Method:** Running `scripts/s05_verification/run_s05a_datalink_and_qa.py` fetched `45 / 45` `EPOCH_ASTROMETRY` time series (`0` failures) and multi-scale cutouts under `/Users/shuang/data/gaia/storage/qa/s05_bright_candidates/`. Following visual inspection of `4875395468510753280` (`e = 0.202`, clearly elongated higher-redshift galaxy), we tightened `selector_euclid_v1.yaml` to `ellipticity_max: 0.18` (preserving `44 / 44 = 100%` of Option E confirmed Fornax UCDs, whose maximum ellipticity is `0.167`).
+**Method:** Running `scripts/s05_verification/run_s05a_datalink_and_qa.py` fetched `45 / 45` `EPOCH_ASTROMETRY` time series (`0` failures) and multi-scale cutouts under `~/data/gaia/storage/qa/s05_bright_candidates/`. Following visual inspection of `4875395468510753280` (`e = 0.202`, clearly elongated higher-redshift galaxy), we tightened `selector_euclid_v1.yaml` to `ellipticity_max: 0.18` (preserving `44 / 44 = 100%` of Option E confirmed Fornax UCDs, whose maximum ellipticity is `0.167`).
 
 ```{figure} ../../../figures/s05_verification/fig02_s05a_top_bright_mosaic.png
 :width: 100%

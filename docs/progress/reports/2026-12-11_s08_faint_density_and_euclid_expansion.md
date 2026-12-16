@@ -1,4 +1,4 @@
-# Stage 8 — Next-Tier Euclid + NIR-Deblended SPHEREx Expansion & Faint ($G \le 21.5$) Lonely-UCD Space Density
+# Stage 8 — Next-Tier Euclid + NIR-Deblended SPHEREx Expansion & Faint (G ≤ 21.5) Lonely-UCD Space Density
 
 **Date:** 2026-12-11 · **Branch:** `stage8_faint_density_and_euclid_expansion` · **Evidence:** `E032`–`E033`
 

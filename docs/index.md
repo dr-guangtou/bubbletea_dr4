@@ -211,7 +211,10 @@ rm -rf _build && uv run --locked sphinx-build -E -W --keep-going -b html docs _b
 uv run python -m http.server 8772 --directory _build/html --bind 127.0.0.1
 ```
 
-The single entry point is `_build/html/index.html`.
+The single entry point is `_build/html/index.html`. Pushes to `main` automatically
+rebuild and publish this site to GitHub Pages at
+[dr-guangtou.github.io/bubbletea_dr4](https://dr-guangtou.github.io/bubbletea_dr4/)
+via `.github/workflows/docs.yml`.
 
 ```{toctree}
 :maxdepth: 2

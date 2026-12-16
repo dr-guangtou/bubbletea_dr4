@@ -6,6 +6,14 @@ using **Gaia DR4** astrometry, photometry, environment diagnostics, and
 wide-field imaging (**Legacy Surveys DR10.1 + unWISE**, with optional **DESI**
 and **SDSS** spectroscopic verification).
 
+## Online Documentation
+
+- **Documentation Portal (GitHub Pages):** https://dr-guangtou.github.io/bubbletea_dr4/
+- **Interactive UCD & cE Candidate Atlas:** https://dr-guangtou.github.io/bubbletea_dr4/atlas/candidate_atlas.html
+
+The HTML portal is automatically built from `docs/` via
+[`.github/workflows/docs.yml`](.github/workflows/docs.yml) on pushes to `main`.
+
 ## Architecture
 
 This repository is designed as a **general-purpose Gaia DR4 + UCD research

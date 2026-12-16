@@ -1,4 +1,4 @@
-# Stage 9 — Lonely M32-Like Compact Elliptical (`cE`) Discovery Census ($z \le 0.035$)
+# Stage 9 — Lonely M32-Like Compact Elliptical (`cE`) Discovery Census (z ≤ 0.035)
 
 **Date:** 2026-12-12 · **Branch:** `stage9_lonely_ce_m32_search` · **Evidence:** `E034`–`E036`
 
