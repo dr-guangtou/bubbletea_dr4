@@ -5,7 +5,7 @@ from pathlib import Path
 
 project = "bubbletea_dr4"
 copyright = "2026, bubbletea_dr4 contributors"
-extensions = ["myst_parser", "sphinx.ext.mathjax", "sphinx_design"]
+extensions = ["myst_parser", "sphinx.ext.githubpages", "sphinx.ext.mathjax", "sphinx_design"]
 source_suffix = {".md": "markdown"}
 root_doc = "index"
 language = "en"
@@ -20,6 +20,7 @@ mathjax_config_path = "mathjax_config.js"
 
 html_theme = "furo"
 html_title = "bubbletea_dr4"
+html_baseurl = "https://dr-guangtou.github.io/bubbletea_dr4/"
 html_static_path = ["_static"]
 templates_path = ["_templates"]
 html_css_files = ["note_style.css"]

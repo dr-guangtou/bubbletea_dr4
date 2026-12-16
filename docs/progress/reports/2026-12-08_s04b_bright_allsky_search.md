@@ -23,7 +23,7 @@ We executed the complete **Stage 4B** all-sky bright ($14.0 \le G_{\mathrm{v3.5}
 
 **Measurement:** Every single tile (`119 / 119` Gaia DR4; `383 / 383` Legacy DR10.1) completed with zero dropped partitions and total cumulative disk usage of **`1.322 GiB / 30.0 GiB`**. The sky density of bright `Option D` survivors (`5,134 / 14,850.2 = 0.346 deg^-2`) matches the Stage 4A `327.3 deg²` pilot rate (`0.315 deg^-2`) to within `10%`, confirming uniform all-sky stability.
 
-**Consequence:** Both `s04b_bright_option_d_v1.parquet` (`5,134` rows) and the `119 + 383` tile caches are permanently stored under `/Users/shuang/data/gaia/storage/s04_bright/`, providing a reproducible bright parent catalog for Layer L4 vetoes and Stage 5 verification.
+**Consequence:** Both `s04b_bright_option_d_v1.parquet` (`5,134` rows) and the `119 + 383` tile caches are permanently stored under `~/data/gaia/storage/s04_bright/`, providing a reproducible bright parent catalog for Layer L4 vetoes and Stage 5 verification.
 
 ---
 
